@@ -1,0 +1,6 @@
+{
+  "type": "current_user_permission_check",
+  "status": "PASSED",
+  "required": true,
+  "blocking": true
+}

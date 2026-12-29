@@ -1,0 +1,6 @@
+{
+  "type": "type",
+  "message": "message",
+  "close_source_branch": true,
+  "merge_strategy": "merge_commit"
+}

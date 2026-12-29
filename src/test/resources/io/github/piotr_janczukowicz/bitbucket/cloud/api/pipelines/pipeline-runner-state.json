@@ -1,0 +1,11 @@
+{
+  "type": "type",
+  "status": "UNREGISTERED",
+  "version": {
+    "type": "type",
+    "version": "version",
+    "current": "current"
+  },
+  "updated_on": "2026-01-01T00:00:00Z",
+  "cordoned": true
+}

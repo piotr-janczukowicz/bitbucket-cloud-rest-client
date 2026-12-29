@@ -1,0 +1,47 @@
+{
+  "id": "id",
+  "pagination": {
+    "next_cursor": "next_cursor",
+    "has_more": true
+  },
+  "repositories": [
+    {
+      "url": "url",
+      "host": "host",
+      "ns": "ns",
+      "name": "name"
+    }
+  ],
+  "matched_files": [
+    {
+      "path": "path",
+      "name": "name",
+      "language": "language",
+      "url": "url",
+      "repositoryId": "repositoryId",
+      "version": "version",
+      "branch_or_tag_name": "branch_or_tag_name",
+      "is_default_branch": true,
+      "matched_chunks": [
+        {
+          "source_code": "source_code",
+          "line_range": {
+            "start": 1,
+            "end": 1
+          },
+          "matched_line_numbers": [
+            1
+          ],
+          "matched_ranges": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "total_count": 1
+  }
+}

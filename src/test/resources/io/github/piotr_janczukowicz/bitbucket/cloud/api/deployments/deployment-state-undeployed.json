@@ -1,0 +1,5 @@
+{
+  "type": "deployment_state_undeployed",
+  "name": "UNDEPLOYED",
+  "trigger_url": "trigger_url"
+}

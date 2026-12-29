@@ -1,0 +1,11 @@
+{
+  "type": "type",
+  "self": {
+    "type": "type",
+    "href": "href"
+  },
+  "steps": {
+    "type": "type",
+    "href": "href"
+  }
+}

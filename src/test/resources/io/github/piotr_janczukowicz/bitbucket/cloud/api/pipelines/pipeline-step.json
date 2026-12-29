@@ -1,0 +1,28 @@
+{
+  "type": "type",
+  "uuid": "uuid",
+  "started_on": "2026-01-01T00:00:00Z",
+  "completed_on": "2026-01-01T00:00:00Z",
+  "state": {
+    "type": "pipeline_step_state_pending",
+    "name": "PENDING"
+  },
+  "image": {
+    "name": "name",
+    "username": "username",
+    "password": "password",
+    "email": "email"
+  },
+  "setup_commands": [
+    {
+      "name": "name",
+      "command": "command"
+    }
+  ],
+  "script_commands": [
+    {
+      "name": "name",
+      "command": "command"
+    }
+  ]
+}

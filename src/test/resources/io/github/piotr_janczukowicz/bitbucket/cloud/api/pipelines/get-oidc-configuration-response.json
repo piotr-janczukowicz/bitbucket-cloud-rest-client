@@ -1,0 +1,16 @@
+{
+  "issuer": "issuer",
+  "jwks_uri": "jwks_uri",
+  "response_types_supported": [
+    "response_types_supported"
+  ],
+  "subject_types_supported": [
+    "subject_types_supported"
+  ],
+  "id_token_signing_alg_values_supported": [
+    "id_token_signing_alg_values_supported"
+  ],
+  "claims_supported": [
+    "claims_supported"
+  ]
+}

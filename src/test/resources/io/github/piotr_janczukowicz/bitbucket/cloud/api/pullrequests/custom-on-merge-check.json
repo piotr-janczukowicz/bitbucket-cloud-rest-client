@@ -1,0 +1,11 @@
+{
+  "type": "custom_on_merge_check",
+  "status": "PASSED",
+  "required": true,
+  "blocking": true,
+  "check": {
+    "key": "value"
+  },
+  "uuid": "uuid",
+  "message": "message"
+}

@@ -1,0 +1,27 @@
+{
+  "type": "type",
+  "links": {
+    "self": {
+      "href": "href",
+      "name": "name"
+    }
+  },
+  "branch_types": [
+    {
+      "enabled": true,
+      "kind": "feature",
+      "prefix": "prefix"
+    }
+  ],
+  "development": {
+    "is_valid": true,
+    "name": "name",
+    "use_mainbranch": true
+  },
+  "production": {
+    "is_valid": true,
+    "name": "name",
+    "use_mainbranch": true,
+    "enabled": true
+  }
+}

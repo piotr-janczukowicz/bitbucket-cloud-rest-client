@@ -1,0 +1,37 @@
+{
+  "page": 1,
+  "values": [
+    {
+      "type": "type",
+      "uuid": "uuid",
+      "name": "name",
+      "labels": [
+        "label"
+      ],
+      "state": {
+        "type": "type",
+        "status": "UNREGISTERED",
+        "version": {
+          "type": "type",
+          "version": "version",
+          "current": "current"
+        },
+        "updated_on": "2026-01-01T00:00:00Z",
+        "cordoned": true
+      },
+      "created_on": "2026-01-01T00:00:00Z",
+      "updated_on": "2026-01-01T00:00:00Z",
+      "oauth_client": {
+        "type": "type",
+        "id": "id",
+        "secret": "secret",
+        "token_endpoint": "token_endpoint",
+        "audience": "audience"
+      }
+    }
+  ],
+  "size": 1,
+  "pagelen": 1,
+  "next": "next",
+  "previous": "previous"
+}

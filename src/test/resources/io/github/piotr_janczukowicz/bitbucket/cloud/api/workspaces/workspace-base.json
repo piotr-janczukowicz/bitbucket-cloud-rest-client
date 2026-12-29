@@ -1,0 +1,15 @@
+{
+  "type": "type",
+  "links": {
+    "avatar": {
+      "href": "href",
+      "name": "name"
+    },
+    "self": {
+      "href": "href",
+      "name": "name"
+    }
+  },
+  "uuid": "uuid",
+  "slug": "slug"
+}

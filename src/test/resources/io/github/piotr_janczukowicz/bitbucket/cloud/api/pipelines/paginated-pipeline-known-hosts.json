@@ -1,0 +1,21 @@
+{
+  "page": 1,
+  "values": [
+    {
+      "type": "type",
+      "uuid": "uuid",
+      "hostname": "hostname",
+      "public_key": {
+        "type": "type",
+        "key_type": "key_type",
+        "key": "key",
+        "md5_fingerprint": "md5_fingerprint",
+        "sha256_fingerprint": "sha256_fingerprint"
+      }
+    }
+  ],
+  "size": 1,
+  "pagelen": 1,
+  "next": "next",
+  "previous": "previous"
+}

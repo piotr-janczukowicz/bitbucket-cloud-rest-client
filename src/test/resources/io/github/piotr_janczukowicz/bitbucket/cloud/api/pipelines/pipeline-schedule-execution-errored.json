@@ -1,0 +1,8 @@
+{
+  "type": "pipeline_schedule_execution_errored",
+  "error": {
+    "type": "type",
+    "key": "key",
+    "message": "message"
+  }
+}

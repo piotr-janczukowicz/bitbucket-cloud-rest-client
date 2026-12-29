@@ -1,0 +1,15 @@
+{
+  "type": "standard_merge_check",
+  "status": "PASSED",
+  "required": true,
+  "blocking": true,
+  "check": {
+    "key": "value"
+  },
+  "requirement": {
+    "key": "value"
+  },
+  "observed": {
+    "key": "value"
+  }
+}

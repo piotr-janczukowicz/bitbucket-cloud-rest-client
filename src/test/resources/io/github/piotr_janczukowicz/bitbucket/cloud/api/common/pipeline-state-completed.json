@@ -1,0 +1,13 @@
+{
+  "type": "pipeline_state_completed",
+  "name": "COMPLETED",
+  "result": {
+    "type": "pipeline_state_completed_error",
+    "name": "ERROR",
+    "error": {
+      "type": "type",
+      "key": "key",
+      "message": "message"
+    }
+  }
+}

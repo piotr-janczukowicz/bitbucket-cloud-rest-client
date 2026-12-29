@@ -1,0 +1,36 @@
+{
+  "type": "type",
+  "user": {
+    "type": "type",
+    "links": {
+      "avatar": {
+        "href": "href",
+        "name": "name"
+      },
+      "self": {
+        "href": "href",
+        "name": "name"
+      },
+      "html": {
+        "href": "href",
+        "name": "name"
+      },
+      "members": {
+        "href": "href",
+        "name": "name"
+      },
+      "projects": {
+        "href": "href",
+        "name": "name"
+      },
+      "repositories": {
+        "href": "href",
+        "name": "name"
+      }
+    },
+    "created_on": "2026-01-01T00:00:00Z",
+    "display_name": "display_name",
+    "uuid": "uuid"
+  },
+  "created_on": "2026-01-01T00:00:00Z"
+}
