@@ -8,6 +8,8 @@ pagination and rate-limit handling built in.
 ![Java 21](https://img.shields.io/badge/Java-21-orange.svg)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Build](https://github.com/piotr-janczukowicz/bitbucket-cloud-rest-client/actions/workflows/main.yml/badge.svg)](https://github.com/piotr-janczukowicz/bitbucket-cloud-rest-client/actions/workflows/main.yml)
+[![Codacy Coverage](https://app.codacy.com/project/badge/Coverage/e5eb274b8e3943cca8ab036b45d3b6c0)](https://app.codacy.com/gh/piotr-janczukowicz/bitbucket-cloud-rest-client/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_coverage)
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/e5eb274b8e3943cca8ab036b45d3b6c0)](https://app.codacy.com/gh/piotr-janczukowicz/bitbucket-cloud-rest-client/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 
 **API version:** `2.0`
 
