@@ -11,8 +11,6 @@ pagination and rate-limit handling built in.
 [![Codacy Coverage](https://app.codacy.com/project/badge/Coverage/e5eb274b8e3943cca8ab036b45d3b6c0)](https://app.codacy.com/gh/piotr-janczukowicz/bitbucket-cloud-rest-client/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_coverage)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/e5eb274b8e3943cca8ab036b45d3b6c0)](https://app.codacy.com/gh/piotr-janczukowicz/bitbucket-cloud-rest-client/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 
-**API version:** `2.0`
-
 ## Why this library
 
 - **Typed.** Every area of the API has a `Bitbucket*Api` class, and every request and answer has a typed record, filter
