@@ -1,0 +1,11 @@
+{
+  "context": 1,
+  "path": [
+    "path"
+  ],
+  "ignore_whitespace": true,
+  "binary": true,
+  "renames": true,
+  "merge": true,
+  "topic": true
+}

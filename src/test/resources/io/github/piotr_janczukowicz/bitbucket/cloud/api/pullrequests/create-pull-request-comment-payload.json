@@ -1,0 +1,892 @@
+{
+  "type": "type",
+  "id": 3000000000,
+  "created_on": "2026-01-01T00:00:00Z",
+  "updated_on": "2026-01-01T00:00:00Z",
+  "content": {
+    "raw": "raw",
+    "markup": "markdown",
+    "html": "html"
+  },
+  "user": {
+    "type": "type",
+    "links": {
+      "avatar": {
+        "href": "href",
+        "name": "name"
+      },
+      "self": {
+        "href": "href",
+        "name": "name"
+      },
+      "html": {
+        "href": "href",
+        "name": "name"
+      },
+      "members": {
+        "href": "href",
+        "name": "name"
+      },
+      "projects": {
+        "href": "href",
+        "name": "name"
+      },
+      "repositories": {
+        "href": "href",
+        "name": "name"
+      }
+    },
+    "created_on": "2026-01-01T00:00:00Z",
+    "display_name": "display_name",
+    "uuid": "uuid"
+  },
+  "deleted": true,
+  "parent": {
+    "type": "snippet_comment",
+    "id": 3000000000,
+    "created_on": "2026-01-01T00:00:00Z",
+    "updated_on": "2026-01-01T00:00:00Z",
+    "content": {
+      "raw": "raw",
+      "markup": "markdown",
+      "html": "html"
+    },
+    "user": {
+      "type": "type",
+      "links": {
+        "avatar": {
+          "href": "href",
+          "name": "name"
+        },
+        "self": {
+          "href": "href",
+          "name": "name"
+        },
+        "html": {
+          "href": "href",
+          "name": "name"
+        },
+        "members": {
+          "href": "href",
+          "name": "name"
+        },
+        "projects": {
+          "href": "href",
+          "name": "name"
+        },
+        "repositories": {
+          "href": "href",
+          "name": "name"
+        }
+      },
+      "created_on": "2026-01-01T00:00:00Z",
+      "display_name": "display_name",
+      "uuid": "uuid"
+    },
+    "deleted": true,
+    "inline": {
+      "from": 1,
+      "to": 1,
+      "start_from": 1,
+      "start_to": 1,
+      "path": "path"
+    },
+    "links": {
+      "self": {
+        "href": "href",
+        "name": "name"
+      },
+      "html": {
+        "href": "href",
+        "name": "name"
+      },
+      "code": {
+        "href": "href",
+        "name": "name"
+      }
+    },
+    "snippet": {
+      "type": "type",
+      "id": "id",
+      "title": "title",
+      "scm": "git",
+      "created_on": "2026-01-01T00:00:00Z",
+      "updated_on": "2026-01-01T00:00:00Z",
+      "owner": {
+        "type": "type",
+        "links": {
+          "avatar": {
+            "href": "href",
+            "name": "name"
+          },
+          "self": {
+            "href": "href",
+            "name": "name"
+          },
+          "html": {
+            "href": "href",
+            "name": "name"
+          },
+          "members": {
+            "href": "href",
+            "name": "name"
+          },
+          "projects": {
+            "href": "href",
+            "name": "name"
+          },
+          "repositories": {
+            "href": "href",
+            "name": "name"
+          }
+        },
+        "created_on": "2026-01-01T00:00:00Z",
+        "display_name": "display_name",
+        "uuid": "uuid"
+      },
+      "creator": {
+        "type": "type",
+        "links": {
+          "avatar": {
+            "href": "href",
+            "name": "name"
+          },
+          "self": {
+            "href": "href",
+            "name": "name"
+          },
+          "html": {
+            "href": "href",
+            "name": "name"
+          },
+          "members": {
+            "href": "href",
+            "name": "name"
+          },
+          "projects": {
+            "href": "href",
+            "name": "name"
+          },
+          "repositories": {
+            "href": "href",
+            "name": "name"
+          }
+        },
+        "created_on": "2026-01-01T00:00:00Z",
+        "display_name": "display_name",
+        "uuid": "uuid"
+      },
+      "is_private": true,
+      "files": {
+        "key": {
+          "links": {
+            "self": {
+              "href": "href",
+              "name": "name"
+            },
+            "html": {
+              "href": "href",
+              "name": "name"
+            }
+          }
+        }
+      }
+    }
+  },
+  "inline": {
+    "from": 1,
+    "to": 1,
+    "start_from": 1,
+    "start_to": 1,
+    "path": "path"
+  },
+  "links": {
+    "self": {
+      "href": "href",
+      "name": "name"
+    },
+    "html": {
+      "href": "href",
+      "name": "name"
+    },
+    "code": {
+      "href": "href",
+      "name": "name"
+    }
+  },
+  "pullrequest": {
+    "type": "type",
+    "links": {
+      "self": {
+        "href": "href",
+        "name": "name"
+      },
+      "html": {
+        "href": "href",
+        "name": "name"
+      },
+      "commits": {
+        "href": "href",
+        "name": "name"
+      },
+      "approve": {
+        "href": "href",
+        "name": "name"
+      },
+      "diff": {
+        "href": "href",
+        "name": "name"
+      },
+      "diffstat": {
+        "href": "href",
+        "name": "name"
+      },
+      "comments": {
+        "href": "href",
+        "name": "name"
+      },
+      "activity": {
+        "href": "href",
+        "name": "name"
+      },
+      "merge": {
+        "href": "href",
+        "name": "name"
+      },
+      "decline": {
+        "href": "href",
+        "name": "name"
+      },
+      "mergeability_checks": {
+        "href": "href",
+        "name": "name"
+      }
+    },
+    "id": 3000000000,
+    "title": "title",
+    "rendered": {
+      "title": {
+        "raw": "raw",
+        "markup": "markdown",
+        "html": "html"
+      },
+      "description": {
+        "raw": "raw",
+        "markup": "markdown",
+        "html": "html"
+      },
+      "reason": {
+        "raw": "raw",
+        "markup": "markdown",
+        "html": "html"
+      }
+    },
+    "summary": {
+      "raw": "raw",
+      "markup": "markdown",
+      "html": "html"
+    },
+    "state": "OPEN",
+    "author": {
+      "type": "type",
+      "links": {
+        "avatar": {
+          "href": "href",
+          "name": "name"
+        },
+        "self": {
+          "href": "href",
+          "name": "name"
+        },
+        "html": {
+          "href": "href",
+          "name": "name"
+        },
+        "members": {
+          "href": "href",
+          "name": "name"
+        },
+        "projects": {
+          "href": "href",
+          "name": "name"
+        },
+        "repositories": {
+          "href": "href",
+          "name": "name"
+        }
+      },
+      "created_on": "2026-01-01T00:00:00Z",
+      "display_name": "display_name",
+      "uuid": "uuid"
+    },
+    "source": {
+      "repository": {
+        "type": "repository",
+        "links": {
+          "self": {
+            "href": "href",
+            "name": "name"
+          },
+          "html": {
+            "href": "href",
+            "name": "name"
+          },
+          "avatar": {
+            "href": "href",
+            "name": "name"
+          },
+          "pullrequests": {
+            "href": "href",
+            "name": "name"
+          },
+          "commits": {
+            "href": "href",
+            "name": "name"
+          },
+          "forks": {
+            "href": "href",
+            "name": "name"
+          },
+          "watchers": {
+            "href": "href",
+            "name": "name"
+          },
+          "downloads": {
+            "href": "href",
+            "name": "name"
+          },
+          "clone": [
+            {
+              "href": "href",
+              "name": "name"
+            }
+          ],
+          "hooks": {
+            "href": "href",
+            "name": "name"
+          }
+        },
+        "uuid": "uuid",
+        "full_name": "full_name",
+        "is_private": true,
+        "scm": "git",
+        "owner": {
+          "type": "type",
+          "links": {
+            "avatar": {
+              "href": "href",
+              "name": "name"
+            },
+            "self": {
+              "href": "href",
+              "name": "name"
+            },
+            "html": {
+              "href": "href",
+              "name": "name"
+            },
+            "members": {
+              "href": "href",
+              "name": "name"
+            },
+            "projects": {
+              "href": "href",
+              "name": "name"
+            },
+            "repositories": {
+              "href": "href",
+              "name": "name"
+            }
+          },
+          "created_on": "2026-01-01T00:00:00Z",
+          "display_name": "display_name",
+          "uuid": "uuid"
+        },
+        "name": "name",
+        "description": "description",
+        "created_on": "2026-01-01T00:00:00Z",
+        "updated_on": "2026-01-01T00:00:00Z",
+        "size": 3000000000,
+        "language": "language",
+        "has_issues": true,
+        "has_wiki": true,
+        "fork_policy": "allow_forks",
+        "enforced_signed_commits": true,
+        "project": {
+          "type": "type",
+          "links": {
+            "html": {
+              "href": "href",
+              "name": "name"
+            },
+            "avatar": {
+              "href": "href",
+              "name": "name"
+            }
+          },
+          "uuid": "uuid",
+          "key": "key",
+          "owner": {
+            "type": "type",
+            "links": {
+              "avatar": {
+                "href": "href",
+                "name": "name"
+              },
+              "self": {
+                "href": "href",
+                "name": "name"
+              },
+              "html": {
+                "href": "href",
+                "name": "name"
+              },
+              "members": {
+                "href": "href",
+                "name": "name"
+              },
+              "projects": {
+                "href": "href",
+                "name": "name"
+              },
+              "repositories": {
+                "href": "href",
+                "name": "name"
+              }
+            },
+            "created_on": "2026-01-01T00:00:00Z",
+            "display_name": "display_name",
+            "uuid": "uuid"
+          },
+          "name": "name",
+          "description": "description",
+          "is_private": true,
+          "created_on": "2026-01-01T00:00:00Z",
+          "updated_on": "2026-01-01T00:00:00Z",
+          "has_publicly_visible_repos": true,
+          "enforced_signed_commits": true
+        },
+        "workspace": {
+          "type": "workspace",
+          "links": {
+            "avatar": {
+              "href": "href",
+              "name": "name"
+            },
+            "html": {
+              "href": "href",
+              "name": "name"
+            },
+            "members": {
+              "href": "href",
+              "name": "name"
+            },
+            "owners": {
+              "href": "href",
+              "name": "name"
+            },
+            "projects": {
+              "href": "href",
+              "name": "name"
+            },
+            "repositories": {
+              "href": "href",
+              "name": "name"
+            },
+            "snippets": {
+              "href": "href",
+              "name": "name"
+            },
+            "self": {
+              "href": "href",
+              "name": "name"
+            }
+          },
+          "uuid": "uuid",
+          "name": "name",
+          "slug": "slug",
+          "is_private": true,
+          "is_personal": true,
+          "enforced_signed_commits": true,
+          "is_privacy_enforced": true,
+          "forking_mode": "allow_forks",
+          "created_on": "2026-01-01T00:00:00Z",
+          "updated_on": "2026-01-01T00:00:00Z"
+        }
+      },
+      "branch": {
+        "name": "name",
+        "merge_strategies": [
+          "merge_commit"
+        ],
+        "default_merge_strategy": "default_merge_strategy"
+      },
+      "commit": {
+        "hash": "0123456789abcdef0123456789abcdef01234567"
+      }
+    },
+    "destination": {
+      "repository": {
+        "type": "repository",
+        "links": {
+          "self": {
+            "href": "href",
+            "name": "name"
+          },
+          "html": {
+            "href": "href",
+            "name": "name"
+          },
+          "avatar": {
+            "href": "href",
+            "name": "name"
+          },
+          "pullrequests": {
+            "href": "href",
+            "name": "name"
+          },
+          "commits": {
+            "href": "href",
+            "name": "name"
+          },
+          "forks": {
+            "href": "href",
+            "name": "name"
+          },
+          "watchers": {
+            "href": "href",
+            "name": "name"
+          },
+          "downloads": {
+            "href": "href",
+            "name": "name"
+          },
+          "clone": [
+            {
+              "href": "href",
+              "name": "name"
+            }
+          ],
+          "hooks": {
+            "href": "href",
+            "name": "name"
+          }
+        },
+        "uuid": "uuid",
+        "full_name": "full_name",
+        "is_private": true,
+        "scm": "git",
+        "owner": {
+          "type": "type",
+          "links": {
+            "avatar": {
+              "href": "href",
+              "name": "name"
+            },
+            "self": {
+              "href": "href",
+              "name": "name"
+            },
+            "html": {
+              "href": "href",
+              "name": "name"
+            },
+            "members": {
+              "href": "href",
+              "name": "name"
+            },
+            "projects": {
+              "href": "href",
+              "name": "name"
+            },
+            "repositories": {
+              "href": "href",
+              "name": "name"
+            }
+          },
+          "created_on": "2026-01-01T00:00:00Z",
+          "display_name": "display_name",
+          "uuid": "uuid"
+        },
+        "name": "name",
+        "description": "description",
+        "created_on": "2026-01-01T00:00:00Z",
+        "updated_on": "2026-01-01T00:00:00Z",
+        "size": 3000000000,
+        "language": "language",
+        "has_issues": true,
+        "has_wiki": true,
+        "fork_policy": "allow_forks",
+        "enforced_signed_commits": true,
+        "project": {
+          "type": "type",
+          "links": {
+            "html": {
+              "href": "href",
+              "name": "name"
+            },
+            "avatar": {
+              "href": "href",
+              "name": "name"
+            }
+          },
+          "uuid": "uuid",
+          "key": "key",
+          "owner": {
+            "type": "type",
+            "links": {
+              "avatar": {
+                "href": "href",
+                "name": "name"
+              },
+              "self": {
+                "href": "href",
+                "name": "name"
+              },
+              "html": {
+                "href": "href",
+                "name": "name"
+              },
+              "members": {
+                "href": "href",
+                "name": "name"
+              },
+              "projects": {
+                "href": "href",
+                "name": "name"
+              },
+              "repositories": {
+                "href": "href",
+                "name": "name"
+              }
+            },
+            "created_on": "2026-01-01T00:00:00Z",
+            "display_name": "display_name",
+            "uuid": "uuid"
+          },
+          "name": "name",
+          "description": "description",
+          "is_private": true,
+          "created_on": "2026-01-01T00:00:00Z",
+          "updated_on": "2026-01-01T00:00:00Z",
+          "has_publicly_visible_repos": true,
+          "enforced_signed_commits": true
+        },
+        "workspace": {
+          "type": "workspace",
+          "links": {
+            "avatar": {
+              "href": "href",
+              "name": "name"
+            },
+            "html": {
+              "href": "href",
+              "name": "name"
+            },
+            "members": {
+              "href": "href",
+              "name": "name"
+            },
+            "owners": {
+              "href": "href",
+              "name": "name"
+            },
+            "projects": {
+              "href": "href",
+              "name": "name"
+            },
+            "repositories": {
+              "href": "href",
+              "name": "name"
+            },
+            "snippets": {
+              "href": "href",
+              "name": "name"
+            },
+            "self": {
+              "href": "href",
+              "name": "name"
+            }
+          },
+          "uuid": "uuid",
+          "name": "name",
+          "slug": "slug",
+          "is_private": true,
+          "is_personal": true,
+          "enforced_signed_commits": true,
+          "is_privacy_enforced": true,
+          "forking_mode": "allow_forks",
+          "created_on": "2026-01-01T00:00:00Z",
+          "updated_on": "2026-01-01T00:00:00Z"
+        }
+      },
+      "branch": {
+        "name": "name",
+        "merge_strategies": [
+          "merge_commit"
+        ],
+        "default_merge_strategy": "default_merge_strategy"
+      },
+      "commit": {
+        "hash": "0123456789abcdef0123456789abcdef01234567"
+      }
+    },
+    "merge_commit": {
+      "hash": "0123456789abcdef0123456789abcdef01234567"
+    },
+    "comment_count": 1,
+    "task_count": 1,
+    "close_source_branch": true,
+    "closed_by": {
+      "type": "type",
+      "links": {
+        "avatar": {
+          "href": "href",
+          "name": "name"
+        },
+        "self": {
+          "href": "href",
+          "name": "name"
+        },
+        "html": {
+          "href": "href",
+          "name": "name"
+        },
+        "members": {
+          "href": "href",
+          "name": "name"
+        },
+        "projects": {
+          "href": "href",
+          "name": "name"
+        },
+        "repositories": {
+          "href": "href",
+          "name": "name"
+        }
+      },
+      "created_on": "2026-01-01T00:00:00Z",
+      "display_name": "display_name",
+      "uuid": "uuid"
+    },
+    "reason": "reason",
+    "created_on": "2026-01-01T00:00:00Z",
+    "updated_on": "2026-01-01T00:00:00Z",
+    "closed_on": "2026-01-01T00:00:00Z",
+    "reviewers": [
+      {
+        "type": "type",
+        "links": {
+          "avatar": {
+            "href": "href",
+            "name": "name"
+          },
+          "self": {
+            "href": "href",
+            "name": "name"
+          },
+          "html": {
+            "href": "href",
+            "name": "name"
+          },
+          "members": {
+            "href": "href",
+            "name": "name"
+          },
+          "projects": {
+            "href": "href",
+            "name": "name"
+          },
+          "repositories": {
+            "href": "href",
+            "name": "name"
+          }
+        },
+        "created_on": "2026-01-01T00:00:00Z",
+        "display_name": "display_name",
+        "uuid": "uuid"
+      }
+    ],
+    "participants": [
+      {
+        "type": "type",
+        "user": {
+          "type": "type",
+          "links": {
+            "avatar": {
+              "href": "href",
+              "name": "name"
+            },
+            "self": {
+              "href": "href",
+              "name": "name"
+            },
+            "html": {
+              "href": "href",
+              "name": "name"
+            },
+            "members": {
+              "href": "href",
+              "name": "name"
+            },
+            "projects": {
+              "href": "href",
+              "name": "name"
+            },
+            "repositories": {
+              "href": "href",
+              "name": "name"
+            }
+          },
+          "created_on": "2026-01-01T00:00:00Z",
+          "display_name": "display_name",
+          "uuid": "uuid"
+        },
+        "role": "PARTICIPANT",
+        "approved": true,
+        "state": "approved",
+        "participated_on": "2026-01-01T00:00:00Z"
+      }
+    ],
+    "draft": true,
+    "queued": true,
+    "description": "description"
+  },
+  "resolution": {
+    "type": "type",
+    "user": {
+      "type": "type",
+      "links": {
+        "avatar": {
+          "href": "href",
+          "name": "name"
+        },
+        "self": {
+          "href": "href",
+          "name": "name"
+        },
+        "html": {
+          "href": "href",
+          "name": "name"
+        },
+        "members": {
+          "href": "href",
+          "name": "name"
+        },
+        "projects": {
+          "href": "href",
+          "name": "name"
+        },
+        "repositories": {
+          "href": "href",
+          "name": "name"
+        }
+      },
+      "created_on": "2026-01-01T00:00:00Z",
+      "display_name": "display_name",
+      "uuid": "uuid"
+    },
+    "created_on": "2026-01-01T00:00:00Z"
+  },
+  "pending": true
+}

@@ -1,0 +1,103 @@
+{
+  "type": "type",
+  "owner": {
+    "type": "type",
+    "links": {
+      "avatar": {
+        "href": "href",
+        "name": "name"
+      },
+      "self": {
+        "href": "href",
+        "name": "name"
+      },
+      "html": {
+        "href": "href",
+        "name": "name"
+      },
+      "members": {
+        "href": "href",
+        "name": "name"
+      },
+      "projects": {
+        "href": "href",
+        "name": "name"
+      },
+      "repositories": {
+        "href": "href",
+        "name": "name"
+      }
+    },
+    "created_on": "2026-01-01T00:00:00Z",
+    "display_name": "display_name",
+    "uuid": "uuid"
+  },
+  "key": "key",
+  "key_id": "key_id",
+  "fingerprint": "fingerprint",
+  "parent_fingerprint": "parent_fingerprint",
+  "name": "name",
+  "expires_on": "2026-01-01T00:00:00Z",
+  "created_on": "2026-01-01T00:00:00Z",
+  "added_on": "2026-01-01T00:00:00Z",
+  "last_used": "2026-01-01T00:00:00Z",
+  "subkeys": [
+    {
+      "type": "type",
+      "owner": {
+        "type": "type",
+        "links": {
+          "avatar": {
+            "href": "href",
+            "name": "name"
+          },
+          "self": {
+            "href": "href",
+            "name": "name"
+          },
+          "html": {
+            "href": "href",
+            "name": "name"
+          },
+          "members": {
+            "href": "href",
+            "name": "name"
+          },
+          "projects": {
+            "href": "href",
+            "name": "name"
+          },
+          "repositories": {
+            "href": "href",
+            "name": "name"
+          }
+        },
+        "created_on": "2026-01-01T00:00:00Z",
+        "display_name": "display_name",
+        "uuid": "uuid"
+      },
+      "key": "key",
+      "key_id": "key_id",
+      "fingerprint": "fingerprint",
+      "parent_fingerprint": "parent_fingerprint",
+      "name": "name",
+      "expires_on": "2026-01-01T00:00:00Z",
+      "created_on": "2026-01-01T00:00:00Z",
+      "added_on": "2026-01-01T00:00:00Z",
+      "last_used": "2026-01-01T00:00:00Z",
+      "subkeys": [],
+      "links": {
+        "self": {
+          "href": "href",
+          "name": "name"
+        }
+      }
+    }
+  ],
+  "links": {
+    "self": {
+      "href": "href",
+      "name": "name"
+    }
+  }
+}

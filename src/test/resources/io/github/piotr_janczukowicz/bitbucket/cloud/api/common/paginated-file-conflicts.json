@@ -1,0 +1,15 @@
+{
+  "size": 1,
+  "page": 1,
+  "pagelen": 1,
+  "next": "next",
+  "previous": "previous",
+  "values": [
+    {
+      "type": "type",
+      "path": "path",
+      "scenario": "delete_modify",
+      "message": "message"
+    }
+  ]
+}

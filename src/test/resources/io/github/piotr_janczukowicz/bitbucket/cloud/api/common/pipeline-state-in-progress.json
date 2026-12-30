@@ -1,0 +1,8 @@
+{
+  "type": "pipeline_state_in_progress",
+  "name": "IN_PROGRESS",
+  "stage": {
+    "type": "pipeline_state_in_progress_running",
+    "name": "RUNNING"
+  }
+}

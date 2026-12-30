@@ -1,0 +1,9 @@
+{
+  "ignore_whitespace": true,
+  "merge": true,
+  "path": [
+    "path"
+  ],
+  "renames": true,
+  "topic": true
+}

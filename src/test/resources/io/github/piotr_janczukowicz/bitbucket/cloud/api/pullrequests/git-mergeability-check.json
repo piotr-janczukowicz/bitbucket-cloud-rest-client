@@ -1,0 +1,10 @@
+{
+  "type": "git_mergeability_check",
+  "status": "PASSED",
+  "required": true,
+  "blocking": true,
+  "reason": "clean",
+  "links": {
+    "key": "value"
+  }
+}

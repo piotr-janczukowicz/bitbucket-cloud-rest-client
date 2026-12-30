@@ -1,0 +1,181 @@
+{
+  "type": "type",
+  "links": {
+    "self": {
+      "href": "href",
+      "name": "name"
+    },
+    "commits": {
+      "href": "href",
+      "name": "name"
+    },
+    "html": {
+      "href": "href",
+      "name": "name"
+    }
+  },
+  "name": "name",
+  "target": {
+    "type": "commit",
+    "hash": "0123456789abcdef0123456789abcdef01234567",
+    "date": "2026-01-01T00:00:00Z",
+    "author": {
+      "type": "type",
+      "raw": "raw",
+      "user": {
+        "type": "type",
+        "links": {
+          "avatar": {
+            "href": "href",
+            "name": "name"
+          },
+          "self": {
+            "href": "href",
+            "name": "name"
+          },
+          "html": {
+            "href": "href",
+            "name": "name"
+          },
+          "members": {
+            "href": "href",
+            "name": "name"
+          },
+          "projects": {
+            "href": "href",
+            "name": "name"
+          },
+          "repositories": {
+            "href": "href",
+            "name": "name"
+          }
+        },
+        "created_on": "2026-01-01T00:00:00Z",
+        "display_name": "display_name",
+        "uuid": "uuid"
+      }
+    },
+    "committer": {
+      "type": "type",
+      "raw": "raw",
+      "user": {
+        "type": "type",
+        "links": {
+          "avatar": {
+            "href": "href",
+            "name": "name"
+          },
+          "self": {
+            "href": "href",
+            "name": "name"
+          },
+          "html": {
+            "href": "href",
+            "name": "name"
+          },
+          "members": {
+            "href": "href",
+            "name": "name"
+          },
+          "projects": {
+            "href": "href",
+            "name": "name"
+          },
+          "repositories": {
+            "href": "href",
+            "name": "name"
+          }
+        },
+        "created_on": "2026-01-01T00:00:00Z",
+        "display_name": "display_name",
+        "uuid": "uuid"
+      }
+    },
+    "message": "message",
+    "summary": {
+      "raw": "raw",
+      "markup": "markdown",
+      "html": "html"
+    },
+    "parents": [],
+    "participants": [
+      {
+        "type": "type",
+        "user": {
+          "type": "type",
+          "links": {
+            "avatar": {
+              "href": "href",
+              "name": "name"
+            },
+            "self": {
+              "href": "href",
+              "name": "name"
+            },
+            "html": {
+              "href": "href",
+              "name": "name"
+            },
+            "members": {
+              "href": "href",
+              "name": "name"
+            },
+            "projects": {
+              "href": "href",
+              "name": "name"
+            },
+            "repositories": {
+              "href": "href",
+              "name": "name"
+            }
+          },
+          "created_on": "2026-01-01T00:00:00Z",
+          "display_name": "display_name",
+          "uuid": "uuid"
+        },
+        "role": "PARTICIPANT",
+        "approved": true,
+        "state": "approved",
+        "participated_on": "2026-01-01T00:00:00Z"
+      }
+    ]
+  },
+  "message": "message",
+  "date": "2026-01-01T00:00:00Z",
+  "tagger": {
+    "type": "type",
+    "raw": "raw",
+    "user": {
+      "type": "type",
+      "links": {
+        "avatar": {
+          "href": "href",
+          "name": "name"
+        },
+        "self": {
+          "href": "href",
+          "name": "name"
+        },
+        "html": {
+          "href": "href",
+          "name": "name"
+        },
+        "members": {
+          "href": "href",
+          "name": "name"
+        },
+        "projects": {
+          "href": "href",
+          "name": "name"
+        },
+        "repositories": {
+          "href": "href",
+          "name": "name"
+        }
+      },
+      "created_on": "2026-01-01T00:00:00Z",
+      "display_name": "display_name",
+      "uuid": "uuid"
+    }
+  }
+}

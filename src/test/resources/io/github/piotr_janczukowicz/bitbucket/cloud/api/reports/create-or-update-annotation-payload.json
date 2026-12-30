@@ -1,0 +1,15 @@
+{
+  "type": "type",
+  "external_id": "external_id",
+  "uuid": "uuid",
+  "annotation_type": "VULNERABILITY",
+  "path": "path",
+  "line": 1,
+  "summary": "summary",
+  "details": "details",
+  "result": "PASSED",
+  "severity": "CRITICAL",
+  "link": "link",
+  "created_on": "2026-01-01T00:00:00Z",
+  "updated_on": "2026-01-01T00:00:00Z"
+}

@@ -1,0 +1,12 @@
+{
+  "keys": [
+    {
+      "kty": "kty",
+      "kid": "kid",
+      "use": "use",
+      "alg": "alg",
+      "n": "n",
+      "e": "e"
+    }
+  ]
+}

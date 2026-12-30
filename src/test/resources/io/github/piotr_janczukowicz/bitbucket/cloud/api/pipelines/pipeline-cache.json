@@ -1,0 +1,11 @@
+{
+  "type": "type",
+  "uuid": "uuid",
+  "pipeline_uuid": "pipeline_uuid",
+  "step_uuid": "step_uuid",
+  "name": "name",
+  "key_hash": "key_hash",
+  "path": "path",
+  "file_size_bytes": 3000000000,
+  "created_on": "2026-01-01T00:00:00Z"
+}

@@ -1,0 +1,10 @@
+{
+  "avatar": {
+    "href": "href",
+    "name": "name"
+  },
+  "self": {
+    "href": "href",
+    "name": "name"
+  }
+}

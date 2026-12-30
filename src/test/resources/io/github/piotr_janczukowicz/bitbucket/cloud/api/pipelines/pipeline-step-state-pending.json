@@ -1,0 +1,7 @@
+{
+  "type": "pipeline_step_state_pending",
+  "name": "PENDING",
+  "stage": {
+    "name": "PAUSED"
+  }
+}

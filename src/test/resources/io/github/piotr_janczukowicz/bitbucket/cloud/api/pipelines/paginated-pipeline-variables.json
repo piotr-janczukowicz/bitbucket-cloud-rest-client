@@ -1,0 +1,16 @@
+{
+  "page": 1,
+  "values": [
+    {
+      "type": "type",
+      "uuid": "uuid",
+      "key": "key",
+      "value": "value",
+      "secured": true
+    }
+  ],
+  "size": 1,
+  "pagelen": 1,
+  "next": "next",
+  "previous": "previous"
+}

@@ -1,0 +1,7 @@
+{
+  "type": "type",
+  "id": "id",
+  "secret": "secret",
+  "token_endpoint": "token_endpoint",
+  "audience": "audience"
+}

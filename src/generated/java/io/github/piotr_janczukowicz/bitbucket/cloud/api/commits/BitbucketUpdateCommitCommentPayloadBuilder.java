@@ -1,0 +1,114 @@
+package io.github.piotr_janczukowicz.bitbucket.cloud.api.commits;
+
+import io.github.piotr_janczukowicz.annotation.Generated;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketAccount;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketComment;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommit;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommitCommentContent;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommitCommentInline;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommitCommentLinks;
+import java.time.Instant;
+import java.util.Map;
+
+@Generated
+public final class BitbucketUpdateCommitCommentPayloadBuilder {
+
+    private String type;
+    private Long id;
+    private Instant createdOn;
+    private Instant updatedOn;
+    private BitbucketCommitCommentContent content;
+    private BitbucketAccount user;
+    private Boolean deleted;
+    private BitbucketComment parent;
+    private BitbucketCommitCommentInline inline;
+    private BitbucketCommitCommentLinks links;
+    private BitbucketCommit commit;
+    private Map<String, Object> additionalProperties;
+
+    private BitbucketUpdateCommitCommentPayloadBuilder() {}
+
+    public static BitbucketUpdateCommitCommentPayloadBuilder builder() {
+        return new BitbucketUpdateCommitCommentPayloadBuilder();
+    }
+
+    public static BitbucketUpdateCommitCommentPayloadBuilder builder(final BitbucketUpdateCommitCommentPayload from) {
+        return new BitbucketUpdateCommitCommentPayloadBuilder()
+                .type(from.type())
+                .id(from.id())
+                .createdOn(from.createdOn())
+                .updatedOn(from.updatedOn())
+                .content(from.content())
+                .user(from.user())
+                .deleted(from.deleted())
+                .parent(from.parent())
+                .inline(from.inline())
+                .links(from.links())
+                .commit(from.commit())
+                .additionalProperties(from.additionalProperties());
+    }
+
+    public BitbucketUpdateCommitCommentPayloadBuilder type(final String type) {
+        this.type = type;
+        return this;
+    }
+
+    public BitbucketUpdateCommitCommentPayloadBuilder id(final Long id) {
+        this.id = id;
+        return this;
+    }
+
+    public BitbucketUpdateCommitCommentPayloadBuilder createdOn(final Instant createdOn) {
+        this.createdOn = createdOn;
+        return this;
+    }
+
+    public BitbucketUpdateCommitCommentPayloadBuilder updatedOn(final Instant updatedOn) {
+        this.updatedOn = updatedOn;
+        return this;
+    }
+
+    public BitbucketUpdateCommitCommentPayloadBuilder content(final BitbucketCommitCommentContent content) {
+        this.content = content;
+        return this;
+    }
+
+    public BitbucketUpdateCommitCommentPayloadBuilder user(final BitbucketAccount user) {
+        this.user = user;
+        return this;
+    }
+
+    public BitbucketUpdateCommitCommentPayloadBuilder deleted(final Boolean deleted) {
+        this.deleted = deleted;
+        return this;
+    }
+
+    public BitbucketUpdateCommitCommentPayloadBuilder parent(final BitbucketComment parent) {
+        this.parent = parent;
+        return this;
+    }
+
+    public BitbucketUpdateCommitCommentPayloadBuilder inline(final BitbucketCommitCommentInline inline) {
+        this.inline = inline;
+        return this;
+    }
+
+    public BitbucketUpdateCommitCommentPayloadBuilder links(final BitbucketCommitCommentLinks links) {
+        this.links = links;
+        return this;
+    }
+
+    public BitbucketUpdateCommitCommentPayloadBuilder commit(final BitbucketCommit commit) {
+        this.commit = commit;
+        return this;
+    }
+
+    public BitbucketUpdateCommitCommentPayloadBuilder additionalProperties(final Map<String, Object> additionalProperties) {
+        this.additionalProperties = additionalProperties;
+        return this;
+    }
+
+    public BitbucketUpdateCommitCommentPayload build() {
+        return new BitbucketUpdateCommitCommentPayload(type, id, createdOn, updatedOn, content, user, deleted, parent, inline, links, commit, additionalProperties);
+    }
+}

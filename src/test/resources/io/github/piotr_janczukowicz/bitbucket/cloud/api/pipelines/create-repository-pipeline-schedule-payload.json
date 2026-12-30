@@ -1,0 +1,14 @@
+{
+  "type": "type",
+  "target": {
+    "type": "pipeline_ref_target",
+    "selector": {
+      "type": "branches",
+      "pattern": "pattern"
+    },
+    "ref_name": "ref_name",
+    "ref_type": "branch"
+  },
+  "enabled": true,
+  "cron_pattern": "cron_pattern"
+}

@@ -1,0 +1,15 @@
+{
+  "query": {
+    "search_term": "search_term",
+    "filters": {
+      "key": "value"
+    }
+  },
+  "config": {
+    "max_results": 1
+  },
+  "request_id": "request_id",
+  "pagination": {
+    "next_cursor": "next_cursor"
+  }
+}

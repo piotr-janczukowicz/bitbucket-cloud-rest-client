@@ -1,0 +1,28 @@
+{
+  "size": 1,
+  "page": 1,
+  "pagelen": 1,
+  "next": "next",
+  "previous": "previous",
+  "values": [
+    {
+      "type": "type",
+      "administrator": true,
+      "workspace": {
+        "type": "type",
+        "links": {
+          "avatar": {
+            "href": "href",
+            "name": "name"
+          },
+          "self": {
+            "href": "href",
+            "name": "name"
+          }
+        },
+        "uuid": "uuid",
+        "slug": "slug"
+      }
+    }
+  ]
+}

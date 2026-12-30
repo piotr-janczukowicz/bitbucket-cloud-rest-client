@@ -1,0 +1,12 @@
+{
+  "links": {
+    "self": {
+      "href": "href",
+      "name": "name"
+    },
+    "html": {
+      "href": "href",
+      "name": "name"
+    }
+  }
+}

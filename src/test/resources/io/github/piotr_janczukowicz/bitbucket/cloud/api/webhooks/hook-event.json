@@ -1,0 +1,6 @@
+{
+  "event": "issue:comment_created",
+  "category": "category",
+  "label": "label",
+  "description": "description"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "merge_queue_check",
+  "status": "PASSED",
+  "required": true,
+  "blocking": true,
+  "queued": true,
+  "merge_queue": {
+    "type": "type",
+    "uuid": "uuid",
+    "name": "name",
+    "state": "state"
+  }
+}

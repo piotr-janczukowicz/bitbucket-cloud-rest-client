@@ -1,0 +1,14 @@
+{
+  "page": 1,
+  "size": 1,
+  "pagelen": 1,
+  "values": [
+    {
+      "type": "type",
+      "uuid": "uuid",
+      "name": "name",
+      "state": "state"
+    }
+  ],
+  "next": "next"
+}

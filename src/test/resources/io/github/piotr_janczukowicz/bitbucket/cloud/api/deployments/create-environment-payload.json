@@ -1,0 +1,23 @@
+{
+  "type": "type",
+  "uuid": "uuid",
+  "name": "name",
+  "environment_type": {
+    "name": "name",
+    "rank": 1
+  },
+  "slug": "slug",
+  "rank": 1,
+  "category": {
+    "name": "name"
+  },
+  "lock": {
+    "name": "name"
+  },
+  "restrictions": {
+    "admin_only": true
+  },
+  "hidden": true,
+  "environment_lock_enabled": true,
+  "deployment_gate_enabled": true
+}

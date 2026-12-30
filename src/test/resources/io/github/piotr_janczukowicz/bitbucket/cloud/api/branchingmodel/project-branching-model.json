@@ -1,0 +1,17 @@
+{
+  "type": "type",
+  "branch_types": [
+    {
+      "kind": "feature",
+      "prefix": "prefix"
+    }
+  ],
+  "development": {
+    "name": "name",
+    "use_mainbranch": true
+  },
+  "production": {
+    "name": "name",
+    "use_mainbranch": true
+  }
+}

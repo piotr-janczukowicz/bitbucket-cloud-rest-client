@@ -1,0 +1,149 @@
+{
+  "type": "type",
+  "links": {
+    "self": {
+      "href": "href",
+      "name": "name"
+    }
+  },
+  "id": 3000000000,
+  "kind": "push",
+  "branch_match_kind": "branching_model",
+  "branch_type": "feature",
+  "pattern": "pattern",
+  "pipelines_source_branches": [
+    "pipelines_source_branch"
+  ],
+  "value": 1,
+  "users": [
+    {
+      "type": "type",
+      "links": {
+        "avatar": {
+          "href": "href",
+          "name": "name"
+        },
+        "self": {
+          "href": "href",
+          "name": "name"
+        },
+        "html": {
+          "href": "href",
+          "name": "name"
+        },
+        "members": {
+          "href": "href",
+          "name": "name"
+        },
+        "projects": {
+          "href": "href",
+          "name": "name"
+        },
+        "repositories": {
+          "href": "href",
+          "name": "name"
+        }
+      },
+      "created_on": "2026-01-01T00:00:00Z",
+      "display_name": "display_name",
+      "uuid": "uuid"
+    }
+  ],
+  "groups": [
+    {
+      "type": "type",
+      "links": {
+        "self": {
+          "href": "href",
+          "name": "name"
+        },
+        "html": {
+          "href": "href",
+          "name": "name"
+        }
+      },
+      "owner": {
+        "type": "type",
+        "links": {
+          "avatar": {
+            "href": "href",
+            "name": "name"
+          },
+          "self": {
+            "href": "href",
+            "name": "name"
+          },
+          "html": {
+            "href": "href",
+            "name": "name"
+          },
+          "members": {
+            "href": "href",
+            "name": "name"
+          },
+          "projects": {
+            "href": "href",
+            "name": "name"
+          },
+          "repositories": {
+            "href": "href",
+            "name": "name"
+          }
+        },
+        "created_on": "2026-01-01T00:00:00Z",
+        "display_name": "display_name",
+        "uuid": "uuid"
+      },
+      "workspace": {
+        "type": "workspace",
+        "links": {
+          "avatar": {
+            "href": "href",
+            "name": "name"
+          },
+          "html": {
+            "href": "href",
+            "name": "name"
+          },
+          "members": {
+            "href": "href",
+            "name": "name"
+          },
+          "owners": {
+            "href": "href",
+            "name": "name"
+          },
+          "projects": {
+            "href": "href",
+            "name": "name"
+          },
+          "repositories": {
+            "href": "href",
+            "name": "name"
+          },
+          "snippets": {
+            "href": "href",
+            "name": "name"
+          },
+          "self": {
+            "href": "href",
+            "name": "name"
+          }
+        },
+        "uuid": "uuid",
+        "name": "name",
+        "slug": "slug",
+        "is_private": true,
+        "is_personal": true,
+        "enforced_signed_commits": true,
+        "is_privacy_enforced": true,
+        "forking_mode": "allow_forks",
+        "created_on": "2026-01-01T00:00:00Z",
+        "updated_on": "2026-01-01T00:00:00Z"
+      },
+      "name": "name",
+      "slug": "slug",
+      "full_slug": "full_slug"
+    }
+  ]
+}

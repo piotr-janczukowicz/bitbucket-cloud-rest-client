@@ -1,0 +1,14 @@
+{
+  "creator.uuid": "creator.uuid",
+  "target.ref_type": "BRANCH",
+  "target.ref_name": "target.ref_name",
+  "target.branch": "target.branch",
+  "target.commit.hash": "target.commit.hash",
+  "target.selector.pattern": "target.selector.pattern",
+  "target.selector.type": "BRANCH",
+  "created_on": "2026-01-01T00:00:00Z",
+  "trigger_type": "PUSH",
+  "status": "PARSING",
+  "sort": "creator.uuid",
+  "page": 1
+}

@@ -1,0 +1,31 @@
+{
+  "page": 1,
+  "values": [
+    {
+      "type": "type",
+      "uuid": "uuid",
+      "title": "title",
+      "details": "details",
+      "external_id": "external_id",
+      "reporter": "reporter",
+      "link": "link",
+      "remote_link_enabled": true,
+      "logo_url": "logo_url",
+      "report_type": "SECURITY",
+      "result": "PASSED",
+      "data": [
+        {
+          "type": "BOOLEAN",
+          "title": "title",
+          "value": "text"
+        }
+      ],
+      "created_on": "2026-01-01T00:00:00Z",
+      "updated_on": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "size": 1,
+  "pagelen": 1,
+  "next": "next",
+  "previous": "previous"
+}
