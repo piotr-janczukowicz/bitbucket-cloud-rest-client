@@ -658,14 +658,30 @@ class BitbucketWorkspacesApiIntegrationTest {
     }
 
     @Test
-    void getWorkspaceSystemGpgPublicKey_shouldReturnTheText_whenResponseIsOk() throws Exception {
-        HTTP.stub(GET, "/2.0/workspaces/workspace/settings/gpg/public-key", BitbucketApiStubSupport.okJson("echo hi"));
+    void getWorkspaceSystemGpgPublicKey_shouldReturnTheResource_whenResponseIsOk() throws Exception {
+        HTTP.stub(
+                GET,
+                "/2.0/workspaces/workspace/settings/gpg/public-key",
+                BitbucketApiStubSupport.okJson(FileUtils.readString(
+                        BitbucketGetWorkspaceSystemGpgPublicKeyResponse.class,
+                        "get-workspace-system-gpg-public-key-response.json")));
 
-        final String text = call(api -> api.getWorkspaceSystemGpgPublicKey("workspace"));
+        final Optional<BitbucketGetWorkspaceSystemGpgPublicKeyResponse> result =
+                call(api -> api.getWorkspaceSystemGpgPublicKey("workspace"));
 
-        assertThat(text).isEqualTo("echo hi");
+        assertThat(result).contains(WorkspacesCatalogFixtures.getWorkspaceSystemGpgPublicKeyResponse());
         HTTP.verifyRequested(GET, "/2.0/workspaces/workspace/settings/gpg/public-key");
         HTTP.verifyAbsentBody(GET, "/2.0/workspaces/workspace/settings/gpg/public-key");
-        HTTP.verifyHeader(GET, "/2.0/workspaces/workspace/settings/gpg/public-key", "Accept", "text/plain, */*;q=0.1");
+    }
+
+    @Test
+    void getWorkspaceSystemGpgPublicKey_shouldAnswerNotFound_whenResponseIsNotFound() throws Exception {
+        HTTP.stub(GET, "/2.0/workspaces/workspace/settings/gpg/public-key", BitbucketApiStubSupport.notFound());
+
+        final Optional<BitbucketGetWorkspaceSystemGpgPublicKeyResponse> result =
+                call(api -> api.getWorkspaceSystemGpgPublicKey("workspace"));
+
+        assertThat(result).isEmpty();
+        HTTP.verifyRequested(GET, "/2.0/workspaces/workspace/settings/gpg/public-key");
     }
 }

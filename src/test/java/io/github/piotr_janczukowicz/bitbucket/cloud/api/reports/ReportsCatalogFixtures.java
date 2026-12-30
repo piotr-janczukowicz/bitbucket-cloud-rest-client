@@ -114,7 +114,14 @@ public final class ReportsCatalogFixtures {
         return BitbucketReportDataBuilder.builder()
                 .type(BitbucketReportDataType.BOOLEAN)
                 .title("title")
-                .value(Map.of("key", "value"))
+                .value(BitbucketReportDataValue.of("text"))
+                .build();
+    }
+
+    public static BitbucketReportDataValueLink reportDataValueLink() {
+        return BitbucketReportDataValueLinkBuilder.builder()
+                .text("text")
+                .href("href")
                 .build();
     }
 }

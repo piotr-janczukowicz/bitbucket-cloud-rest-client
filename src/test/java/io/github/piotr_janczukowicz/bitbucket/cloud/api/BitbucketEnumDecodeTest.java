@@ -9,13 +9,13 @@ import io.github.piotr_janczukowicz.bitbucket.cloud.api.branchingmodel.Bitbucket
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.branchrestrictions.BitbucketBranchRestrictionBranchMatchKind;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.branchrestrictions.BitbucketBranchRestrictionBranchType;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.branchrestrictions.BitbucketBranchRestrictionKind;
-import io.github.piotr_janczukowicz.bitbucket.cloud.api.commits.BitbucketDiffStatStatus;
-import io.github.piotr_janczukowicz.bitbucket.cloud.api.commits.BitbucketFileConflictScenario;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketBranchMergeStrategy;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommitCommentContentMarkup;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommitFileAttribute;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommitStatusState;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommitSummaryMarkup;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketDiffStatStatus;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketFileConflictScenario;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketMergeQueuePullRequestStatus;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketMergeQueuePullRequestType;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketMergeQueueReferenceType;
@@ -43,6 +43,7 @@ import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPullRequ
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketRepositoryForkPolicy;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketRepositoryPermissionLevel;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketRepositoryScm;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippetCommentContentMarkup;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippetCommitSummaryMarkup;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippetScm;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketWebhookSubscriptionEvent;
@@ -64,6 +65,7 @@ import io.github.piotr_janczukowicz.bitbucket.cloud.api.pipelines.BitbucketPipel
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.pipelines.BitbucketPipelineStepStateCompletedSuccessfulName;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.pipelines.BitbucketPipelineStepStateInProgressName;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.pipelines.BitbucketPipelineStepStatePendingName;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.pipelines.BitbucketPipelineStepStatePendingStageName;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.pipelines.BitbucketPipelineStepStateReadyName;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.projects.BitbucketProjectGroupPermissionLevel;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.projects.BitbucketProjectUserPermissionLevel;
@@ -97,6 +99,7 @@ import io.github.piotr_janczukowicz.bitbucket.cloud.api.reports.BitbucketReportT
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.repositories.BitbucketRepositoryGroupPermissionLevel;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.repositories.BitbucketRepositoryUserPermissionLevel;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.webhooks.BitbucketHookEventEvent;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.workspaces.BitbucketWorkspaceMembershipPermission;
 import io.github.piotr_janczukowicz.bitbucket.test.BaseMappingTest;
 import java.nio.charset.StandardCharsets;
 import java.util.stream.Stream;
@@ -144,16 +147,6 @@ class BitbucketEnumDecodeTest extends BaseMappingTest {
                         "\"__unknown__\"",
                         BitbucketBranchRestrictionKind.UNRECOGNIZED),
                 Arguments.of(
-                        "io.github.piotr_janczukowicz.bitbucket.cloud.api.commits.BitbucketDiffStatStatus",
-                        BitbucketDiffStatStatus.class,
-                        "\"__unknown__\"",
-                        BitbucketDiffStatStatus.UNRECOGNIZED),
-                Arguments.of(
-                        "io.github.piotr_janczukowicz.bitbucket.cloud.api.commits.BitbucketFileConflictScenario",
-                        BitbucketFileConflictScenario.class,
-                        "\"__unknown__\"",
-                        BitbucketFileConflictScenario.UNRECOGNIZED),
-                Arguments.of(
                         "io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketBranchMergeStrategy",
                         BitbucketBranchMergeStrategy.class,
                         "\"__unknown__\"",
@@ -178,6 +171,16 @@ class BitbucketEnumDecodeTest extends BaseMappingTest {
                         BitbucketCommitSummaryMarkup.class,
                         "\"__unknown__\"",
                         BitbucketCommitSummaryMarkup.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketDiffStatStatus",
+                        BitbucketDiffStatStatus.class,
+                        "\"__unknown__\"",
+                        BitbucketDiffStatStatus.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketFileConflictScenario",
+                        BitbucketFileConflictScenario.class,
+                        "\"__unknown__\"",
+                        BitbucketFileConflictScenario.UNRECOGNIZED),
                 Arguments.of(
                         "io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketMergeQueuePullRequestStatus",
                         BitbucketMergeQueuePullRequestStatus.class,
@@ -314,6 +317,11 @@ class BitbucketEnumDecodeTest extends BaseMappingTest {
                         "\"__unknown__\"",
                         BitbucketRepositoryScm.UNRECOGNIZED),
                 Arguments.of(
+                        "io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippetCommentContentMarkup",
+                        BitbucketSnippetCommentContentMarkup.class,
+                        "\"__unknown__\"",
+                        BitbucketSnippetCommentContentMarkup.UNRECOGNIZED),
+                Arguments.of(
                         "io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippetCommitSummaryMarkup",
                         BitbucketSnippetCommitSummaryMarkup.class,
                         "\"__unknown__\"",
@@ -418,6 +426,11 @@ class BitbucketEnumDecodeTest extends BaseMappingTest {
                         BitbucketPipelineStepStatePendingName.class,
                         "\"__unknown__\"",
                         BitbucketPipelineStepStatePendingName.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.bitbucket.cloud.api.pipelines.BitbucketPipelineStepStatePendingStageName",
+                        BitbucketPipelineStepStatePendingStageName.class,
+                        "\"__unknown__\"",
+                        BitbucketPipelineStepStatePendingStageName.UNRECOGNIZED),
                 Arguments.of(
                         "io.github.piotr_janczukowicz.bitbucket.cloud.api.pipelines.BitbucketPipelineStepStateReadyName",
                         BitbucketPipelineStepStateReadyName.class,
@@ -582,7 +595,12 @@ class BitbucketEnumDecodeTest extends BaseMappingTest {
                         "io.github.piotr_janczukowicz.bitbucket.cloud.api.webhooks.BitbucketHookEventEvent",
                         BitbucketHookEventEvent.class,
                         "\"__unknown__\"",
-                        BitbucketHookEventEvent.UNRECOGNIZED));
+                        BitbucketHookEventEvent.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.bitbucket.cloud.api.workspaces.BitbucketWorkspaceMembershipPermission",
+                        BitbucketWorkspaceMembershipPermission.class,
+                        "\"__unknown__\"",
+                        BitbucketWorkspaceMembershipPermission.UNRECOGNIZED));
     }
 
     @MethodSource("openEnums")

@@ -17,20 +17,6 @@ class CommitsCatalogFixturesTest {
     }
 
     @Test
-    void builder_shouldEqualTheFixture_whenDiffStatIsCopied() {
-        final BitbucketDiffStat fixture = CommitsCatalogFixtures.diffStat();
-
-        assertThat(BitbucketDiffStatBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenFileConflictIsCopied() {
-        final BitbucketFileConflict fixture = CommitsCatalogFixtures.fileConflict();
-
-        assertThat(BitbucketFileConflictBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
     void builder_shouldEqualTheFixture_whenGetDiffBetweenCommitsFilterIsCopied() {
         final BitbucketGetDiffBetweenCommitsFilter fixture = CommitsCatalogFixtures.getDiffBetweenCommitsFilter();
 
@@ -76,21 +62,6 @@ class CommitsCatalogFixturesTest {
         final BitbucketPaginatedCommitComments fixture = CommitsCatalogFixtures.paginatedCommitComments();
 
         assertThat(BitbucketPaginatedCommitCommentsBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenPaginatedDiffStatsIsCopied() {
-        final BitbucketPaginatedDiffStats fixture = CommitsCatalogFixtures.paginatedDiffStats();
-
-        assertThat(BitbucketPaginatedDiffStatsBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenPaginatedFileConflictsIsCopied() {
-        final BitbucketPaginatedFileConflicts fixture = CommitsCatalogFixtures.paginatedFileConflicts();
-
-        assertThat(BitbucketPaginatedFileConflictsBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 

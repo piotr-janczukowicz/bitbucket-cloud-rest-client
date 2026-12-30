@@ -1,12 +1,8 @@
 package io.github.piotr_janczukowicz.bitbucket.cloud.api.branchingmodel;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonInclude;
+import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public record BitbucketProjectBranchingModelProduction(String name, boolean useMainbranch) {
-    public BitbucketProjectBranchingModelProduction {
-        requireNonNull(name, "name");
-    }
-}
+public record BitbucketProjectBranchingModelProduction(
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String name, boolean useMainbranch) {}

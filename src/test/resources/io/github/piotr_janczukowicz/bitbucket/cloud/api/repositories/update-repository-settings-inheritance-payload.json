@@ -1,6 +1,4 @@
 {
-  "type": "type",
-  "override_settings": {
-    "key": "value"
-  }
+  "default_merge_strategy": true,
+  "branching_model": true
 }

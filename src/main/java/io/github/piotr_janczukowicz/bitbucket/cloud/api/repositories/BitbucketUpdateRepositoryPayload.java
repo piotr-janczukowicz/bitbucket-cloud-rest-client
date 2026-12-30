@@ -10,6 +10,7 @@ import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketReposito
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketRepositoryForkPolicy;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketRepositoryLinks;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketRepositoryScm;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketWorkspace;
 import io.github.piotr_janczukowicz.util.MapUtils;
 import java.time.Instant;
 import java.util.Map;
@@ -38,6 +39,7 @@ public record BitbucketUpdateRepositoryPayload(
         @Nullable Boolean enforcedSignedCommits,
         @Nullable BitbucketProject project,
         @Nullable BitbucketBranch mainbranch,
+        @Nullable BitbucketWorkspace workspace,
         @JsonAnyGetter @JsonAnySetter Map<String, Object> additionalProperties) {
     private static final Set<String> NAMED_KEYS = Set.of(
             "type",
@@ -59,7 +61,8 @@ public record BitbucketUpdateRepositoryPayload(
             "fork_policy",
             "enforced_signed_commits",
             "project",
-            "mainbranch");
+            "mainbranch",
+            "workspace");
 
     public BitbucketUpdateRepositoryPayload {
         additionalProperties = MapUtils.orEmpty(additionalProperties);

@@ -20,32 +20,10 @@ public final class CommitsCatalogFixtures {
                 .content(CommonCatalogFixtures.commitCommentContent())
                 .user(CommonCatalogFixtures.account())
                 .deleted(true)
-                .parent(CommonCatalogFixtures.pullRequestComment())
+                .parent(CommonCatalogFixtures.snippetComment())
                 .inline(CommonCatalogFixtures.commitCommentInline())
                 .links(CommonCatalogFixtures.commitCommentLinks())
                 .commit(CommonCatalogFixtures.commit())
-                .additionalProperties(Map.of())
-                .build();
-    }
-
-    public static BitbucketDiffStat diffStat() {
-        return BitbucketDiffStatBuilder.builder()
-                .type("type")
-                .status(BitbucketDiffStatStatus.ADDED)
-                .linesAdded(1)
-                .linesRemoved(1)
-                .old(CommonCatalogFixtures.commitFile())
-                .newValue(CommonCatalogFixtures.commitFile())
-                .additionalProperties(Map.of())
-                .build();
-    }
-
-    public static BitbucketFileConflict fileConflict() {
-        return BitbucketFileConflictBuilder.builder()
-                .type("type")
-                .path("path")
-                .scenario(BitbucketFileConflictScenario.DELETE_MODIFY)
-                .message("message")
                 .additionalProperties(Map.of())
                 .build();
     }
@@ -106,28 +84,6 @@ public final class CommitsCatalogFixtures {
                 .build();
     }
 
-    public static BitbucketPaginatedDiffStats paginatedDiffStats() {
-        return BitbucketPaginatedDiffStatsBuilder.builder()
-                .size(1)
-                .page(1)
-                .pagelen(1)
-                .next("next")
-                .previous("previous")
-                .values(List.of(diffStat()))
-                .build();
-    }
-
-    public static BitbucketPaginatedFileConflicts paginatedFileConflicts() {
-        return BitbucketPaginatedFileConflictsBuilder.builder()
-                .size(1)
-                .page(1)
-                .pagelen(1)
-                .next("next")
-                .previous("previous")
-                .values(List.of(fileConflict()))
-                .build();
-    }
-
     public static BitbucketUpdateCommitCommentPayload updateCommitCommentPayload() {
         return BitbucketUpdateCommitCommentPayloadBuilder.builder()
                 .type("type")
@@ -137,7 +93,7 @@ public final class CommitsCatalogFixtures {
                 .content(CommonCatalogFixtures.commitCommentContent())
                 .user(CommonCatalogFixtures.account())
                 .deleted(true)
-                .parent(CommonCatalogFixtures.pullRequestComment())
+                .parent(CommonCatalogFixtures.snippetComment())
                 .inline(CommonCatalogFixtures.commitCommentInline())
                 .links(CommonCatalogFixtures.commitCommentLinks())
                 .commit(CommonCatalogFixtures.commit())

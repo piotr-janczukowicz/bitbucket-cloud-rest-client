@@ -16,7 +16,7 @@ class BitbucketCreateOrUpdateAnnotationPayloadTest {
         final BitbucketCreateOrUpdateAnnotationPayloadBuilder builder =
                 BitbucketCreateOrUpdateAnnotationPayloadBuilder.builder(
                                 ReportsCatalogFixtures.createOrUpdateAnnotationPayload())
-                        .line(0);
+                        .line(-1);
 
         final Throwable thrown = catchThrowable(builder::build);
 
@@ -28,7 +28,7 @@ class BitbucketCreateOrUpdateAnnotationPayloadTest {
         final BitbucketCreateOrUpdateAnnotationPayloadBuilder builder =
                 BitbucketCreateOrUpdateAnnotationPayloadBuilder.builder(
                                 ReportsCatalogFixtures.createOrUpdateAnnotationPayload())
-                        .line(1);
+                        .line(0);
 
         final Throwable thrown = catchThrowable(builder::build);
 

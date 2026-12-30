@@ -462,6 +462,15 @@ class PipelinesCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenPipelineStepStatePendingStageIsCopied() {
+        final BitbucketPipelineStepStatePendingStage fixture = PipelinesCatalogFixtures.pipelineStepStatePendingStage();
+
+        assertThat(BitbucketPipelineStepStatePendingStageBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenPipelineStepStateReadyIsCopied() {
         final BitbucketPipelineStepStateReady fixture = PipelinesCatalogFixtures.pipelineStepStateReady();
 

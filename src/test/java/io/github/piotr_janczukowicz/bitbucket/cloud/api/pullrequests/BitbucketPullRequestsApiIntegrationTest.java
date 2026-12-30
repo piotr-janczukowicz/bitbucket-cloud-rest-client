@@ -15,6 +15,8 @@ import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommentR
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommit;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommitStatus;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketDefaultReviewerAndType;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketDiffStat;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketFileConflict;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedAccounts;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedAccountsBuilder;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedChangeset;
@@ -23,6 +25,10 @@ import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginate
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedCommitStatusesBuilder;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedDefaultReviewerAndType;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedDefaultReviewerAndTypeBuilder;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedDiffStats;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedDiffStatsBuilder;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedFileConflicts;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedFileConflictsBuilder;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedPullRequests;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedPullRequestsBuilder;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketParticipant;
@@ -30,6 +36,7 @@ import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPullRequ
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPullRequestComment;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.CommonCatalogFixtures;
 import io.github.piotr_janczukowicz.bitbucket.test.BitbucketApiStubSupport;
+import io.github.piotr_janczukowicz.http.client.HttpResult;
 import io.github.piotr_janczukowicz.test.http.StubHttpServer;
 import io.github.piotr_janczukowicz.testsupport.IntegrationTest;
 import io.github.piotr_janczukowicz.testsupport.IoConsumer;
@@ -983,31 +990,53 @@ class BitbucketPullRequestsApiIntegrationTest {
     }
 
     @Test
-    void getFileConflictsForPullRequest_shouldReturnTheLocation_whenResponseIsARedirect() throws Exception {
-        HTTP.stubRedirect(
+    void listFileConflictsForPullRequest_shouldReadTheOnlyPage_whenTheBodyNamesNoNextPage() throws Exception {
+        final BitbucketPaginatedFileConflicts page = BitbucketPaginatedFileConflictsBuilder.builder(
+                        CommonCatalogFixtures.paginatedFileConflicts())
+                .next(null)
+                .build();
+        HTTP.stub(
+                GET,
                 "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/conflicts",
-                "https://bitbucket.example.test/files/1",
-                302);
+                BitbucketApiStubSupport.okJson(BitbucketApiStubSupport.json(page)));
 
-        final URI location = call(api -> api.getFileConflictsForPullRequest("workspace", "repo_slug", 3_000_000_000L));
+        final List<BitbucketFileConflict> items =
+                call(api -> api.listFileConflictsForPullRequest("workspace", "repo_slug", 3_000_000_000L)
+                        .all());
 
-        assertThat(location).hasToString("https://bitbucket.example.test/files/1");
+        assertThat(items).containsExactlyElementsOf(page.values());
+        HTTP.verifyRequested(GET, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/conflicts");
+        HTTP.verifyQueryParam(
+                GET, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/conflicts", "pagelen", "100");
+        HTTP.verifyAbsentBody(GET, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/conflicts");
     }
 
     @Test
-    void getFileConflictsForPullRequest_shouldWriteTheBytes_whenTheRedirectLeadsToAFile() throws Exception {
-        HTTP.stubRedirect(
+    void listFileConflictsForPullRequest_shouldReadTheNextPage_whenTheBodyNamesIt() throws Exception {
+        final String next = BitbucketApiStubSupport.baseUrl(HTTP)
+                + "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/conflicts?page=2";
+        final BitbucketPaginatedFileConflicts last = BitbucketPaginatedFileConflictsBuilder.builder(
+                        CommonCatalogFixtures.paginatedFileConflicts())
+                .next(null)
+                .build();
+        final BitbucketPaginatedFileConflicts first =
+                BitbucketPaginatedFileConflictsBuilder.builder(last).next(next).build();
+        HTTP.stub(
+                GET,
                 "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/conflicts",
-                HTTP.uri("/redirected.bin").toString(),
-                302);
-        HTTP.stub(GET, "/redirected.bin", StubHttpServer.status(200).body(new byte[] {1, 2, 3}));
-        final ByteArrayOutputStream out = new ByteArrayOutputStream();
+                BitbucketApiStubSupport.okJson(BitbucketApiStubSupport.json(first)),
+                BitbucketApiStubSupport.okJson(BitbucketApiStubSupport.json(last)));
 
-        run(api -> api.getFileConflictsForPullRequest("workspace", "repo_slug", 3_000_000_000L, out));
+        final List<BitbucketFileConflict> items =
+                call(api -> api.listFileConflictsForPullRequest("workspace", "repo_slug", 3_000_000_000L)
+                        .all());
 
-        assertThat(out.toByteArray()).containsExactly(1, 2, 3);
-        HTTP.verifyRequested(GET, "/redirected.bin");
-        HTTP.verifyHeader(GET, "/redirected.bin", "Accept", "*/*");
+        assertThat(items)
+                .containsExactlyElementsOf(Stream.concat(first.values().stream(), last.values().stream())
+                        .toList());
+        HTTP.verifyRequested(GET, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/conflicts", 2);
+        HTTP.verifyQueryParam(
+                GET, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/conflicts", "page", "2");
     }
 
     @Test
@@ -1069,31 +1098,53 @@ class BitbucketPullRequestsApiIntegrationTest {
     }
 
     @Test
-    void getDiffStatForPullRequest_shouldReturnTheLocation_whenResponseIsARedirect() throws Exception {
-        HTTP.stubRedirect(
+    void listDiffStatsForPullRequest_shouldReadTheOnlyPage_whenTheBodyNamesNoNextPage() throws Exception {
+        final BitbucketPaginatedDiffStats page = BitbucketPaginatedDiffStatsBuilder.builder(
+                        CommonCatalogFixtures.paginatedDiffStats())
+                .next(null)
+                .build();
+        HTTP.stub(
+                GET,
                 "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/diffstat",
-                "https://bitbucket.example.test/files/1",
-                302);
+                BitbucketApiStubSupport.okJson(BitbucketApiStubSupport.json(page)));
 
-        final URI location = call(api -> api.getDiffStatForPullRequest("workspace", "repo_slug", 3_000_000_000L));
+        final List<BitbucketDiffStat> items =
+                call(api -> api.listDiffStatsForPullRequest("workspace", "repo_slug", 3_000_000_000L)
+                        .all());
 
-        assertThat(location).hasToString("https://bitbucket.example.test/files/1");
+        assertThat(items).containsExactlyElementsOf(page.values());
+        HTTP.verifyRequested(GET, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/diffstat");
+        HTTP.verifyQueryParam(
+                GET, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/diffstat", "pagelen", "100");
+        HTTP.verifyAbsentBody(GET, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/diffstat");
     }
 
     @Test
-    void getDiffStatForPullRequest_shouldWriteTheBytes_whenTheRedirectLeadsToAFile() throws Exception {
-        HTTP.stubRedirect(
+    void listDiffStatsForPullRequest_shouldReadTheNextPage_whenTheBodyNamesIt() throws Exception {
+        final String next = BitbucketApiStubSupport.baseUrl(HTTP)
+                + "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/diffstat?page=2";
+        final BitbucketPaginatedDiffStats last = BitbucketPaginatedDiffStatsBuilder.builder(
+                        CommonCatalogFixtures.paginatedDiffStats())
+                .next(null)
+                .build();
+        final BitbucketPaginatedDiffStats first =
+                BitbucketPaginatedDiffStatsBuilder.builder(last).next(next).build();
+        HTTP.stub(
+                GET,
                 "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/diffstat",
-                HTTP.uri("/redirected.bin").toString(),
-                302);
-        HTTP.stub(GET, "/redirected.bin", StubHttpServer.status(200).body(new byte[] {1, 2, 3}));
-        final ByteArrayOutputStream out = new ByteArrayOutputStream();
+                BitbucketApiStubSupport.okJson(BitbucketApiStubSupport.json(first)),
+                BitbucketApiStubSupport.okJson(BitbucketApiStubSupport.json(last)));
 
-        run(api -> api.getDiffStatForPullRequest("workspace", "repo_slug", 3_000_000_000L, out));
+        final List<BitbucketDiffStat> items =
+                call(api -> api.listDiffStatsForPullRequest("workspace", "repo_slug", 3_000_000_000L)
+                        .all());
 
-        assertThat(out.toByteArray()).containsExactly(1, 2, 3);
-        HTTP.verifyRequested(GET, "/redirected.bin");
-        HTTP.verifyHeader(GET, "/redirected.bin", "Accept", "*/*");
+        assertThat(items)
+                .containsExactlyElementsOf(Stream.concat(first.values().stream(), last.values().stream())
+                        .toList());
+        HTTP.verifyRequested(GET, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/diffstat", 2);
+        HTTP.verifyQueryParam(
+                GET, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/diffstat", "page", "2");
     }
 
     @Test
@@ -1103,10 +1154,10 @@ class BitbucketPullRequestsApiIntegrationTest {
                 "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/merge",
                 BitbucketApiStubSupport.okJson(FileUtils.readString(BitbucketPullRequest.class, "pull-request.json")));
 
-        final Optional<BitbucketPullRequest> result = call(api -> api.mergePullRequest(
+        final HttpResult<BitbucketPullRequest> result = call(api -> api.mergePullRequest(
                 "workspace", "repo_slug", 3_000_000_000L, PullRequestsCatalogFixtures.mergePullRequestPayload()));
 
-        assertThat(result).contains(CommonCatalogFixtures.pullRequest());
+        assertThat(result.value()).contains(CommonCatalogFixtures.pullRequest());
         HTTP.verifyRequested(POST, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/merge");
         HTTP.verifyNoQueryParam(POST, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/merge", "async");
         HTTP.verifyBody(
@@ -1136,16 +1187,17 @@ class BitbucketPullRequestsApiIntegrationTest {
     }
 
     @Test
-    void mergePullRequest_shouldReturnEmpty_whenResponseIsNoContent() throws Exception {
+    void mergePullRequest_shouldReturnTheLocation_whenTheRequestIsOnlyAccepted() throws Exception {
         HTTP.stub(
                 POST,
                 "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/merge",
-                BitbucketApiStubSupport.noContent());
+                StubHttpServer.status(202).header("Location", "https://bitbucket.example.test/tasks/1"));
 
-        final Optional<BitbucketPullRequest> result = call(api -> api.mergePullRequest(
+        final HttpResult<BitbucketPullRequest> result = call(api -> api.mergePullRequest(
                 "workspace", "repo_slug", 3_000_000_000L, PullRequestsCatalogFixtures.mergePullRequestPayload()));
 
-        assertThat(result).isEmpty();
+        assertThat(result.value()).isEmpty();
+        assertThat(result.response().header("Location")).contains("https://bitbucket.example.test/tasks/1");
         HTTP.verifyRequested(POST, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/merge");
         HTTP.verifyNoQueryParam(POST, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/merge", "async");
         HTTP.verifyBody(
@@ -1166,10 +1218,10 @@ class BitbucketPullRequestsApiIntegrationTest {
                 "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/merge",
                 BitbucketApiStubSupport.okJson(FileUtils.readString(BitbucketPullRequest.class, "pull-request.json")));
 
-        final Optional<BitbucketPullRequest> result =
+        final HttpResult<BitbucketPullRequest> result =
                 call(api -> api.mergePullRequest("workspace", "repo_slug", 3_000_000_000L));
 
-        assertThat(result).contains(CommonCatalogFixtures.pullRequest());
+        assertThat(result.value()).contains(CommonCatalogFixtures.pullRequest());
         HTTP.verifyRequested(POST, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/merge");
         HTTP.verifyNoQueryParam(POST, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/merge", "async");
         HTTP.verifyAbsentBody(POST, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/merge");
@@ -1191,16 +1243,17 @@ class BitbucketPullRequestsApiIntegrationTest {
     }
 
     @Test
-    void mergePullRequestWithoutBody_shouldReturnEmpty_whenResponseIsNoContent() throws Exception {
+    void mergePullRequestWithoutBody_shouldReturnTheLocation_whenTheRequestIsOnlyAccepted() throws Exception {
         HTTP.stub(
                 POST,
                 "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/merge",
-                BitbucketApiStubSupport.noContent());
+                StubHttpServer.status(202).header("Location", "https://bitbucket.example.test/tasks/1"));
 
-        final Optional<BitbucketPullRequest> result =
+        final HttpResult<BitbucketPullRequest> result =
                 call(api -> api.mergePullRequest("workspace", "repo_slug", 3_000_000_000L));
 
-        assertThat(result).isEmpty();
+        assertThat(result.value()).isEmpty();
+        assertThat(result.response().header("Location")).contains("https://bitbucket.example.test/tasks/1");
         HTTP.verifyRequested(POST, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/merge");
         HTTP.verifyNoQueryParam(POST, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/merge", "async");
         HTTP.verifyAbsentBody(POST, "/2.0/repositories/workspace/repo_slug/pullrequests/3000000000/merge");

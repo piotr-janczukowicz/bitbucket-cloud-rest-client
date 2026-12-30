@@ -27,6 +27,7 @@ public final class BitbucketRepositoryBuilder {
     private Boolean enforcedSignedCommits;
     private BitbucketProject project;
     private BitbucketBranch mainbranch;
+    private BitbucketWorkspace workspace;
     private Map<String, Object> additionalProperties;
 
     private BitbucketRepositoryBuilder() {}
@@ -57,6 +58,7 @@ public final class BitbucketRepositoryBuilder {
                 .enforcedSignedCommits(from.enforcedSignedCommits())
                 .project(from.project())
                 .mainbranch(from.mainbranch())
+                .workspace(from.workspace())
                 .additionalProperties(from.additionalProperties());
     }
 
@@ -160,12 +162,17 @@ public final class BitbucketRepositoryBuilder {
         return this;
     }
 
+    public BitbucketRepositoryBuilder workspace(final BitbucketWorkspace workspace) {
+        this.workspace = workspace;
+        return this;
+    }
+
     public BitbucketRepositoryBuilder additionalProperties(final Map<String, Object> additionalProperties) {
         this.additionalProperties = additionalProperties;
         return this;
     }
 
     public BitbucketRepository build() {
-        return new BitbucketRepository(type, links, uuid, fullName, isPrivate, parent, scm, owner, name, description, createdOn, updatedOn, size, language, hasIssues, hasWiki, forkPolicy, enforcedSignedCommits, project, mainbranch, additionalProperties);
+        return new BitbucketRepository(type, links, uuid, fullName, isPrivate, parent, scm, owner, name, description, createdOn, updatedOn, size, language, hasIssues, hasWiki, forkPolicy, enforcedSignedCommits, project, mainbranch, workspace, additionalProperties);
     }
 }

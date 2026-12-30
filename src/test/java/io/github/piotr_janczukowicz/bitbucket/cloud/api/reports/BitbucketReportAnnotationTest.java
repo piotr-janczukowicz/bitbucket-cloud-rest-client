@@ -15,7 +15,7 @@ class BitbucketReportAnnotationTest {
     void constructor_shouldRefuse_whenLineIsBelowTheMinimum() {
         final BitbucketReportAnnotationBuilder builder = BitbucketReportAnnotationBuilder.builder(
                         ReportsCatalogFixtures.reportAnnotation())
-                .line(0);
+                .line(-1);
 
         final Throwable thrown = catchThrowable(builder::build);
 
@@ -26,7 +26,7 @@ class BitbucketReportAnnotationTest {
     void constructor_shouldAccept_whenLineIsTheMinimum() {
         final BitbucketReportAnnotationBuilder builder = BitbucketReportAnnotationBuilder.builder(
                         ReportsCatalogFixtures.reportAnnotation())
-                .line(1);
+                .line(0);
 
         final Throwable thrown = catchThrowable(builder::build);
 

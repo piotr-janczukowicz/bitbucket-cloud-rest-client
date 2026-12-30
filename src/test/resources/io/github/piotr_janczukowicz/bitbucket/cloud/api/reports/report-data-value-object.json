@@ -1,0 +1,8 @@
+{
+  "type": "BOOLEAN",
+  "title": "title",
+  "value": {
+    "text": "text",
+    "href": "href"
+  }
+}

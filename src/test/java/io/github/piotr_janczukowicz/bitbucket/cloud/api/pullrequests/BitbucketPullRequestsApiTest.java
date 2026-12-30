@@ -14,10 +14,14 @@ import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommentR
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommit;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommitStatus;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketDefaultReviewerAndType;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketDiffStat;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketFileConflict;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedAccounts;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedChangeset;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedCommitStatuses;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedDefaultReviewerAndType;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedDiffStats;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedFileConflicts;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedPullRequests;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketParticipant;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPullRequest;
@@ -28,6 +32,7 @@ import io.github.piotr_janczukowicz.bitbucket.pagination.BitbucketPageRequest;
 import io.github.piotr_janczukowicz.bitbucket.test.BitbucketApiTestClients;
 import io.github.piotr_janczukowicz.http.HttpRequest;
 import io.github.piotr_janczukowicz.http.HttpStreamResponse;
+import io.github.piotr_janczukowicz.http.client.HttpResult;
 import io.github.piotr_janczukowicz.http.transport.HttpTransport;
 import io.github.piotr_janczukowicz.test.http.HttpTransportMocks;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -1440,56 +1445,65 @@ class BitbucketPullRequestsApiTest {
     }
 
     @Test
-    void getFileConflictsForPullRequest_shouldReturnTheLocation_whenResponseIsARedirect() throws Exception {
+    void listFileConflictsForPullRequest_shouldReturnTheFirstPage_whenCalledWithTheDefaults() throws Exception {
         when(transport.execute(any()))
-                .thenReturn(response(302, null, "Location", "https://bitbucket.example.test/files/1"));
+                .thenReturn(response(
+                        200,
+                        FileUtils.readString(BitbucketPaginatedFileConflicts.class, "paginated-file-conflicts.json")));
 
-        final URI location = api().getFileConflictsForPullRequest("workspace", "repo_slug", 3_000_000_000L);
-
-        assertThat(location).hasToString("https://bitbucket.example.test/files/1");
-    }
-
-    @Test
-    void getFileConflictsForPullRequest_shouldWriteTheBytes_whenResponseIsOk() throws Exception {
-        when(transport.stream(any())).thenReturn(HttpStreamResponse.buffered(response(200, "abc")));
-        final ByteArrayOutputStream out = new ByteArrayOutputStream();
-
-        final long written = api().getFileConflictsForPullRequest("workspace", "repo_slug", 3_000_000_000L, out);
-
-        final ArgumentCaptor<HttpRequest> captured = ArgumentCaptor.forClass(HttpRequest.class);
-        verify(transport).stream(captured.capture());
+        final BitbucketPage<BitbucketFileConflict> page =
+                api().listFileConflictsForPullRequest("workspace", "repo_slug", 3_000_000_000L);
+        final HttpRequest request = BitbucketApiTestClients.singleRequest(transport);
 
         assertSoftly(softly -> {
-            softly.assertThat(written).isEqualTo(3L);
-            softly.assertThat(out).hasToString("abc");
-            softly.assertThat(captured.getValue().headers().get("Accept")).contains("*/*");
+            softly.assertThat(page.items())
+                    .containsExactlyElementsOf(
+                            CommonCatalogFixtures.paginatedFileConflicts().values());
+            softly.assertThat(BitbucketApiTestClients.line(request))
+                    .isEqualTo("GET /2.0/repositories/workspace/repo_slug/pullrequests/3000000000/conflicts");
+            softly.assertThat(request.uri()).hasParameter("pagelen", "100");
         });
     }
 
     @Test
-    void getFileConflictsForPullRequest_shouldWriteTheFile_whenTheTargetIsAPath(@TempDir final Path directory)
-            throws Exception {
-        when(transport.stream(any())).thenReturn(HttpStreamResponse.buffered(response(200, "abc")));
-        final Path target = directory.resolve("download.bin");
+    void listFileConflictsForPullRequest_shouldReturnTheFirstPage_whenAPageRequestIsGiven() throws Exception {
+        when(transport.execute(any()))
+                .thenReturn(response(
+                        200,
+                        FileUtils.readString(BitbucketPaginatedFileConflicts.class, "paginated-file-conflicts.json")));
 
-        final Path written = api().getFileConflictsForPullRequest("workspace", "repo_slug", 3_000_000_000L, target);
-
-        final ArgumentCaptor<HttpRequest> captured = ArgumentCaptor.forClass(HttpRequest.class);
-        verify(transport).stream(captured.capture());
+        final BitbucketPage<BitbucketFileConflict> page = api().listFileConflictsForPullRequest(
+                        "workspace", "repo_slug", 3_000_000_000L, BitbucketPageRequest.byPage(2));
+        final HttpRequest request = BitbucketApiTestClients.singleRequest(transport);
 
         assertSoftly(softly -> {
-            softly.assertThat(written).hasContent("abc");
-            softly.assertThat(captured.getValue().headers().get("Accept")).contains("*/*");
+            softly.assertThat(page.items())
+                    .containsExactlyElementsOf(
+                            CommonCatalogFixtures.paginatedFileConflicts().values());
+            softly.assertThat(BitbucketApiTestClients.line(request))
+                    .isEqualTo("GET /2.0/repositories/workspace/repo_slug/pullrequests/3000000000/conflicts");
+            softly.assertThat(request.uri()).hasParameter("pagelen", "2");
         });
+    }
+
+    @Test
+    void listFileConflictsForPullRequest_shouldRefuseNull_whenRequestIsNull() throws Exception {
+        final BitbucketPullRequestsApi api = api();
+
+        final Throwable thrown = catchThrowable(
+                () -> api.listFileConflictsForPullRequest("workspace", "repo_slug", 3_000_000_000L, null));
+
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("request");
+        BitbucketApiTestClients.verifyNoRequest(transport);
     }
 
     @ParameterizedTest
     @ValueSource(strings = {"", " "})
-    void getFileConflictsForPullRequest_shouldRefuse_whenAPathVariableIsBlank(final String value) throws Exception {
+    void listFileConflictsForPullRequest_shouldRefuse_whenAPathVariableIsBlank(final String value) throws Exception {
         final BitbucketPullRequestsApi api = api();
 
         final Throwable thrown =
-                catchThrowable(() -> api.getFileConflictsForPullRequest(value, "repo_slug", 3_000_000_000L));
+                catchThrowable(() -> api.listFileConflictsForPullRequest(value, "repo_slug", 3_000_000_000L));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("workspace");
         BitbucketApiTestClients.verifyNoRequest(transport);
@@ -1587,56 +1601,63 @@ class BitbucketPullRequestsApiTest {
     }
 
     @Test
-    void getDiffStatForPullRequest_shouldReturnTheLocation_whenResponseIsARedirect() throws Exception {
+    void listDiffStatsForPullRequest_shouldReturnTheFirstPage_whenCalledWithTheDefaults() throws Exception {
         when(transport.execute(any()))
-                .thenReturn(response(302, null, "Location", "https://bitbucket.example.test/files/1"));
+                .thenReturn(response(
+                        200, FileUtils.readString(BitbucketPaginatedDiffStats.class, "paginated-diff-stats.json")));
 
-        final URI location = api().getDiffStatForPullRequest("workspace", "repo_slug", 3_000_000_000L);
-
-        assertThat(location).hasToString("https://bitbucket.example.test/files/1");
-    }
-
-    @Test
-    void getDiffStatForPullRequest_shouldWriteTheBytes_whenResponseIsOk() throws Exception {
-        when(transport.stream(any())).thenReturn(HttpStreamResponse.buffered(response(200, "abc")));
-        final ByteArrayOutputStream out = new ByteArrayOutputStream();
-
-        final long written = api().getDiffStatForPullRequest("workspace", "repo_slug", 3_000_000_000L, out);
-
-        final ArgumentCaptor<HttpRequest> captured = ArgumentCaptor.forClass(HttpRequest.class);
-        verify(transport).stream(captured.capture());
+        final BitbucketPage<BitbucketDiffStat> page =
+                api().listDiffStatsForPullRequest("workspace", "repo_slug", 3_000_000_000L);
+        final HttpRequest request = BitbucketApiTestClients.singleRequest(transport);
 
         assertSoftly(softly -> {
-            softly.assertThat(written).isEqualTo(3L);
-            softly.assertThat(out).hasToString("abc");
-            softly.assertThat(captured.getValue().headers().get("Accept")).contains("*/*");
+            softly.assertThat(page.items())
+                    .containsExactlyElementsOf(
+                            CommonCatalogFixtures.paginatedDiffStats().values());
+            softly.assertThat(BitbucketApiTestClients.line(request))
+                    .isEqualTo("GET /2.0/repositories/workspace/repo_slug/pullrequests/3000000000/diffstat");
+            softly.assertThat(request.uri()).hasParameter("pagelen", "100");
         });
     }
 
     @Test
-    void getDiffStatForPullRequest_shouldWriteTheFile_whenTheTargetIsAPath(@TempDir final Path directory)
-            throws Exception {
-        when(transport.stream(any())).thenReturn(HttpStreamResponse.buffered(response(200, "abc")));
-        final Path target = directory.resolve("download.bin");
+    void listDiffStatsForPullRequest_shouldReturnTheFirstPage_whenAPageRequestIsGiven() throws Exception {
+        when(transport.execute(any()))
+                .thenReturn(response(
+                        200, FileUtils.readString(BitbucketPaginatedDiffStats.class, "paginated-diff-stats.json")));
 
-        final Path written = api().getDiffStatForPullRequest("workspace", "repo_slug", 3_000_000_000L, target);
-
-        final ArgumentCaptor<HttpRequest> captured = ArgumentCaptor.forClass(HttpRequest.class);
-        verify(transport).stream(captured.capture());
+        final BitbucketPage<BitbucketDiffStat> page = api().listDiffStatsForPullRequest(
+                        "workspace", "repo_slug", 3_000_000_000L, BitbucketPageRequest.byPage(2));
+        final HttpRequest request = BitbucketApiTestClients.singleRequest(transport);
 
         assertSoftly(softly -> {
-            softly.assertThat(written).hasContent("abc");
-            softly.assertThat(captured.getValue().headers().get("Accept")).contains("*/*");
+            softly.assertThat(page.items())
+                    .containsExactlyElementsOf(
+                            CommonCatalogFixtures.paginatedDiffStats().values());
+            softly.assertThat(BitbucketApiTestClients.line(request))
+                    .isEqualTo("GET /2.0/repositories/workspace/repo_slug/pullrequests/3000000000/diffstat");
+            softly.assertThat(request.uri()).hasParameter("pagelen", "2");
         });
+    }
+
+    @Test
+    void listDiffStatsForPullRequest_shouldRefuseNull_whenRequestIsNull() throws Exception {
+        final BitbucketPullRequestsApi api = api();
+
+        final Throwable thrown =
+                catchThrowable(() -> api.listDiffStatsForPullRequest("workspace", "repo_slug", 3_000_000_000L, null));
+
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("request");
+        BitbucketApiTestClients.verifyNoRequest(transport);
     }
 
     @ParameterizedTest
     @ValueSource(strings = {"", " "})
-    void getDiffStatForPullRequest_shouldRefuse_whenAPathVariableIsBlank(final String value) throws Exception {
+    void listDiffStatsForPullRequest_shouldRefuse_whenAPathVariableIsBlank(final String value) throws Exception {
         final BitbucketPullRequestsApi api = api();
 
         final Throwable thrown =
-                catchThrowable(() -> api.getDiffStatForPullRequest(value, "repo_slug", 3_000_000_000L));
+                catchThrowable(() -> api.listDiffStatsForPullRequest(value, "repo_slug", 3_000_000_000L));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("workspace");
         BitbucketApiTestClients.verifyNoRequest(transport);
@@ -1647,7 +1668,7 @@ class BitbucketPullRequestsApiTest {
         when(transport.execute(any()))
                 .thenReturn(response(200, FileUtils.readString(BitbucketPullRequest.class, "pull-request.json")));
 
-        final Optional<BitbucketPullRequest> result = api().mergePullRequest(
+        final HttpResult<BitbucketPullRequest> result = api().mergePullRequest(
                         "workspace",
                         "repo_slug",
                         3_000_000_000L,
@@ -1655,7 +1676,7 @@ class BitbucketPullRequestsApiTest {
         final HttpRequest request = BitbucketApiTestClients.singleRequest(transport);
 
         assertSoftly(softly -> {
-            softly.assertThat(result).contains(CommonCatalogFixtures.pullRequest());
+            softly.assertThat(result.value()).contains(CommonCatalogFixtures.pullRequest());
             softly.assertThat(BitbucketApiTestClients.line(request))
                     .isEqualTo("POST /2.0/repositories/workspace/repo_slug/pullrequests/3000000000/merge");
             softly.assertThat(BitbucketApiTestClients.bodyText(request)).contains("\"type\":");
@@ -1677,16 +1698,20 @@ class BitbucketPullRequestsApiTest {
     }
 
     @Test
-    void mergePullRequest_shouldReturnEmpty_whenResponseIsNoContent() throws Exception {
-        when(transport.execute(any())).thenReturn(response(204, null));
+    void mergePullRequest_shouldReturnTheLocation_whenTheRequestIsOnlyAccepted() throws Exception {
+        when(transport.execute(any()))
+                .thenReturn(response(202, "\"\"", "Location", "https://bitbucket.example.test/tasks/1"));
 
-        final Optional<BitbucketPullRequest> result = api().mergePullRequest(
+        final HttpResult<BitbucketPullRequest> result = api().mergePullRequest(
                         "workspace",
                         "repo_slug",
                         3_000_000_000L,
                         PullRequestsCatalogFixtures.mergePullRequestPayload());
 
-        assertThat(result).isEmpty();
+        assertSoftly(softly -> {
+            softly.assertThat(result.value()).isEmpty();
+            softly.assertThat(result.response().header("Location")).contains("https://bitbucket.example.test/tasks/1");
+        });
     }
 
     @Test
@@ -1746,11 +1771,12 @@ class BitbucketPullRequestsApiTest {
         when(transport.execute(any()))
                 .thenReturn(response(200, FileUtils.readString(BitbucketPullRequest.class, "pull-request.json")));
 
-        final Optional<BitbucketPullRequest> result = api().mergePullRequest("workspace", "repo_slug", 3_000_000_000L);
+        final HttpResult<BitbucketPullRequest> result =
+                api().mergePullRequest("workspace", "repo_slug", 3_000_000_000L);
         final HttpRequest request = BitbucketApiTestClients.singleRequest(transport);
 
         assertSoftly(softly -> {
-            softly.assertThat(result).contains(CommonCatalogFixtures.pullRequest());
+            softly.assertThat(result.value()).contains(CommonCatalogFixtures.pullRequest());
             softly.assertThat(BitbucketApiTestClients.line(request))
                     .isEqualTo("POST /2.0/repositories/workspace/repo_slug/pullrequests/3000000000/merge");
             softly.assertThat(BitbucketApiTestClients.bodyText(request)).isEmpty();
@@ -1767,12 +1793,17 @@ class BitbucketPullRequestsApiTest {
     }
 
     @Test
-    void mergePullRequestWithoutBody_shouldReturnEmpty_whenResponseIsNoContent() throws Exception {
-        when(transport.execute(any())).thenReturn(response(204, null));
+    void mergePullRequestWithoutBody_shouldReturnTheLocation_whenTheRequestIsOnlyAccepted() throws Exception {
+        when(transport.execute(any()))
+                .thenReturn(response(202, "\"\"", "Location", "https://bitbucket.example.test/tasks/1"));
 
-        final Optional<BitbucketPullRequest> result = api().mergePullRequest("workspace", "repo_slug", 3_000_000_000L);
+        final HttpResult<BitbucketPullRequest> result =
+                api().mergePullRequest("workspace", "repo_slug", 3_000_000_000L);
 
-        assertThat(result).isEmpty();
+        assertSoftly(softly -> {
+            softly.assertThat(result.value()).isEmpty();
+            softly.assertThat(result.response().header("Location")).contains("https://bitbucket.example.test/tasks/1");
+        });
     }
 
     @Test

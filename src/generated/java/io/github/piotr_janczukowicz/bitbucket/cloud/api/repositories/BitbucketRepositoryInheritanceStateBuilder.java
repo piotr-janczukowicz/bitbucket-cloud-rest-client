@@ -6,8 +6,8 @@ import java.util.Map;
 @Generated
 public final class BitbucketRepositoryInheritanceStateBuilder {
 
-    private String type;
-    private Map<String, Object> overrideSettings;
+    private Boolean defaultMergeStrategy;
+    private Boolean branchingModel;
     private Map<String, Object> additionalProperties;
 
     private BitbucketRepositoryInheritanceStateBuilder() {}
@@ -18,18 +18,18 @@ public final class BitbucketRepositoryInheritanceStateBuilder {
 
     public static BitbucketRepositoryInheritanceStateBuilder builder(final BitbucketRepositoryInheritanceState from) {
         return new BitbucketRepositoryInheritanceStateBuilder()
-                .type(from.type())
-                .overrideSettings(from.overrideSettings())
+                .defaultMergeStrategy(from.defaultMergeStrategy())
+                .branchingModel(from.branchingModel())
                 .additionalProperties(from.additionalProperties());
     }
 
-    public BitbucketRepositoryInheritanceStateBuilder type(final String type) {
-        this.type = type;
+    public BitbucketRepositoryInheritanceStateBuilder defaultMergeStrategy(final Boolean defaultMergeStrategy) {
+        this.defaultMergeStrategy = defaultMergeStrategy;
         return this;
     }
 
-    public BitbucketRepositoryInheritanceStateBuilder overrideSettings(final Map<String, Object> overrideSettings) {
-        this.overrideSettings = overrideSettings;
+    public BitbucketRepositoryInheritanceStateBuilder branchingModel(final Boolean branchingModel) {
+        this.branchingModel = branchingModel;
         return this;
     }
 
@@ -39,6 +39,6 @@ public final class BitbucketRepositoryInheritanceStateBuilder {
     }
 
     public BitbucketRepositoryInheritanceState build() {
-        return new BitbucketRepositoryInheritanceState(type, overrideSettings, additionalProperties);
+        return new BitbucketRepositoryInheritanceState(defaultMergeStrategy, branchingModel, additionalProperties);
     }
 }

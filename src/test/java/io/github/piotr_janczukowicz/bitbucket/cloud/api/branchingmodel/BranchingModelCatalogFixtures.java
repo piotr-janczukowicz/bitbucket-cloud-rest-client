@@ -1,6 +1,7 @@
 package io.github.piotr_janczukowicz.bitbucket.cloud.api.branchingmodel;
 
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.CommonCatalogFixtures;
+import io.github.piotr_janczukowicz.json.OptionalNull;
 import java.util.List;
 import java.util.Map;
 
@@ -65,7 +66,7 @@ public final class BranchingModelCatalogFixtures {
     public static BitbucketBranchingModelSettingsDevelopment branchingModelSettingsDevelopment() {
         return BitbucketBranchingModelSettingsDevelopmentBuilder.builder()
                 .isValid(true)
-                .name("name")
+                .name(OptionalNull.of("name"))
                 .useMainbranch(true)
                 .build();
     }
@@ -86,7 +87,7 @@ public final class BranchingModelCatalogFixtures {
     public static BitbucketBranchingModelSettingsProduction branchingModelSettingsProduction() {
         return BitbucketBranchingModelSettingsProductionBuilder.builder()
                 .isValid(true)
-                .name("name")
+                .name(OptionalNull.of("name"))
                 .useMainbranch(true)
                 .enabled(true)
                 .build();

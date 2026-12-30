@@ -19,6 +19,7 @@ class BitbucketCreateRepositoryPipelineScheduleTargetTest {
 
     private static Stream<Arguments> requiredComponents() {
         return Stream.of(
+                Arguments.of("type", valid().type(null)),
                 Arguments.of("selector", valid().selector(null)),
                 Arguments.of("refName", valid().refName(null)),
                 Arguments.of("refType", valid().refType(null)));

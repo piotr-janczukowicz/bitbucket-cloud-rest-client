@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.annotation.Generated;
 public final class BitbucketSearchCodeConfigBuilder {
 
     private Integer maxResults;
-    private BitbucketSearchCodeConfigSearchMode searchMode;
 
     private BitbucketSearchCodeConfigBuilder() {}
 
@@ -16,8 +15,7 @@ public final class BitbucketSearchCodeConfigBuilder {
 
     public static BitbucketSearchCodeConfigBuilder builder(final BitbucketSearchCodeConfig from) {
         return new BitbucketSearchCodeConfigBuilder()
-                .maxResults(from.maxResults())
-                .searchMode(from.searchMode());
+                .maxResults(from.maxResults());
     }
 
     public BitbucketSearchCodeConfigBuilder maxResults(final Integer maxResults) {
@@ -25,12 +23,7 @@ public final class BitbucketSearchCodeConfigBuilder {
         return this;
     }
 
-    public BitbucketSearchCodeConfigBuilder searchMode(final BitbucketSearchCodeConfigSearchMode searchMode) {
-        this.searchMode = searchMode;
-        return this;
-    }
-
     public BitbucketSearchCodeConfig build() {
-        return new BitbucketSearchCodeConfig(maxResults, searchMode);
+        return new BitbucketSearchCodeConfig(maxResults);
     }
 }

@@ -96,15 +96,4 @@ class BitbucketPullRequestCommentInlineTest {
 
         assertThat(thrown).isNull();
     }
-
-    @Test
-    void constructor_shouldRefuseNull_whenPathIsNull() {
-        final BitbucketPullRequestCommentInlineBuilder builder = BitbucketPullRequestCommentInlineBuilder.builder(
-                        CommonCatalogFixtures.pullRequestCommentInline())
-                .path(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("path");
-    }
 }

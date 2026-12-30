@@ -13,6 +13,7 @@ import org.jspecify.annotations.Nullable;
 public record BitbucketPipelineStepStatePending(
         @Nullable String type,
         @Nullable BitbucketPipelineStepStatePendingName name,
+        @Nullable BitbucketPipelineStepStatePendingStage stage,
         @JsonAnyGetter @JsonAnySetter Map<String, Object> additionalProperties)
         implements BitbucketPipelineStepState {
     public BitbucketPipelineStepStatePending {

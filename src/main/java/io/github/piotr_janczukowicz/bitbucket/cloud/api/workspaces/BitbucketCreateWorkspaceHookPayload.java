@@ -33,6 +33,7 @@ public record BitbucketCreateWorkspaceHookPayload(
         @Nullable Boolean secretSet,
         @Nullable String secret,
         @Nullable BitbucketWebhooksSubscriptionLinks links,
+        @Nullable Boolean skipCertVerification,
         @JsonAnyGetter @JsonAnySetter Map<String, Object> additionalProperties) {
     private static final String PARAM_EVENTS = "events";
 
@@ -48,7 +49,8 @@ public record BitbucketCreateWorkspaceHookPayload(
             PARAM_EVENTS,
             "secret_set",
             "secret",
-            "links");
+            "links",
+            "skip_cert_verification");
 
     public BitbucketCreateWorkspaceHookPayload {
         events = ListUtils.copy(requireUniqueItems(rejectEmpty(events, PARAM_EVENTS), PARAM_EVENTS));
@@ -72,6 +74,7 @@ public record BitbucketCreateWorkspaceHookPayload(
         return "BitbucketCreateWorkspaceHookPayload[type=" + type + ", uuid=" + uuid + ", url=" + url + ", description="
                 + description + ", subjectType=" + subjectType + ", subject=" + subject + ", active=" + active
                 + ", createdAt=" + createdAt + ", events=" + events + ", secretSet=" + secretSet
-                + ", secret=<redacted>, links=" + links + ", additionalProperties=" + additionalProperties + "]";
+                + ", secret=<redacted>, links=" + links + ", skipCertVerification=" + skipCertVerification
+                + ", additionalProperties=" + additionalProperties + "]";
     }
 }

@@ -769,14 +769,16 @@ public final class BitbucketWorkspacesApi extends BitbucketResourceApi {
      * Get workspace system gpg public key ({@code GET /workspaces/{workspace}/settings/gpg/public-key}).
      *
      * @param workspace the workspace
-     * @return the text of the body
+     * @return the resource, or empty when Bitbucket answers 404
      * @throws IllegalArgumentException if {@code workspace} is blank
      * @throws IOException if the transport fails
      * @throws BitbucketApiException if the response is unsuccessful
      */
-    public String getWorkspaceSystemGpgPublicKey(final String workspace) throws IOException {
+    public Optional<BitbucketGetWorkspaceSystemGpgPublicKeyResponse> getWorkspaceSystemGpgPublicKey(
+            final String workspace) throws IOException {
         requireNotBlank(workspace, PARAM_WORKSPACE);
-        return fetchText(
-                get(GET_WORKSPACE_SYSTEM_GPG_PUBLIC_KEY, workspace).withHeader("Accept", "text/plain, */*;q=0.1"));
+        return caller.find(
+                get(GET_WORKSPACE_SYSTEM_GPG_PUBLIC_KEY, workspace),
+                BitbucketGetWorkspaceSystemGpgPublicKeyResponse.class);
     }
 }

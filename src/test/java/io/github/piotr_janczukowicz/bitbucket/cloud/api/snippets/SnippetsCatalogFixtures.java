@@ -15,7 +15,15 @@ public final class SnippetsCatalogFixtures {
     public static BitbucketCreateSnippetCommentPayload createSnippetCommentPayload() {
         return BitbucketCreateSnippetCommentPayloadBuilder.builder()
                 .type("type")
-                .links(snippetCommentLinks())
+                .id(3_000_000_000L)
+                .createdOn(Instant.parse("2026-01-01T00:00:00Z"))
+                .updatedOn(Instant.parse("2026-01-01T00:00:00Z"))
+                .content(CommonCatalogFixtures.snippetCommentContent())
+                .user(CommonCatalogFixtures.account())
+                .deleted(true)
+                .parent(CommonCatalogFixtures.snippetComment())
+                .inline(CommonCatalogFixtures.snippetCommentInline())
+                .links(CommonCatalogFixtures.snippetCommentLinks())
                 .snippet(CommonCatalogFixtures.snippet())
                 .additionalProperties(Map.of())
                 .build();
@@ -32,6 +40,7 @@ public final class SnippetsCatalogFixtures {
                 .owner(CommonCatalogFixtures.account())
                 .creator(CommonCatalogFixtures.account())
                 .isPrivate(true)
+                .files(Map.of("key", CommonCatalogFixtures.snippetFile()))
                 .additionalProperties(Map.of())
                 .build();
     }
@@ -47,6 +56,7 @@ public final class SnippetsCatalogFixtures {
                 .owner(CommonCatalogFixtures.account())
                 .creator(CommonCatalogFixtures.account())
                 .isPrivate(true)
+                .files(Map.of("key", CommonCatalogFixtures.snippetFile()))
                 .additionalProperties(Map.of())
                 .build();
     }
@@ -74,7 +84,7 @@ public final class SnippetsCatalogFixtures {
                 .pagelen(1)
                 .next("next")
                 .previous("previous")
-                .values(List.of(snippetComment()))
+                .values(List.of(CommonCatalogFixtures.snippetComment()))
                 .build();
     }
 
@@ -100,36 +110,6 @@ public final class SnippetsCatalogFixtures {
                 .build();
     }
 
-    public static BitbucketSnippetComment snippetComment() {
-        return BitbucketSnippetCommentBuilder.builder()
-                .type("type")
-                .links(snippetCommentLinks())
-                .snippet(CommonCatalogFixtures.snippet())
-                .additionalProperties(Map.of())
-                .build();
-    }
-
-    public static BitbucketSnippetCommentLinks snippetCommentLinks() {
-        return BitbucketSnippetCommentLinksBuilder.builder()
-                .self(snippetCommentLinksSelf())
-                .html(snippetCommentLinksHtml())
-                .build();
-    }
-
-    public static BitbucketSnippetCommentLinksHtml snippetCommentLinksHtml() {
-        return BitbucketSnippetCommentLinksHtmlBuilder.builder()
-                .href("href")
-                .name("name")
-                .build();
-    }
-
-    public static BitbucketSnippetCommentLinksSelf snippetCommentLinksSelf() {
-        return BitbucketSnippetCommentLinksSelfBuilder.builder()
-                .href("href")
-                .name("name")
-                .build();
-    }
-
     public static BitbucketUpdatePreviousRevisionOfSnippetPayload updatePreviousRevisionOfSnippetPayload() {
         return BitbucketUpdatePreviousRevisionOfSnippetPayloadBuilder.builder()
                 .type("type")
@@ -141,6 +121,7 @@ public final class SnippetsCatalogFixtures {
                 .owner(CommonCatalogFixtures.account())
                 .creator(CommonCatalogFixtures.account())
                 .isPrivate(true)
+                .files(Map.of("key", CommonCatalogFixtures.snippetFile()))
                 .additionalProperties(Map.of())
                 .build();
     }
@@ -148,7 +129,15 @@ public final class SnippetsCatalogFixtures {
     public static BitbucketUpdateSnippetCommentPayload updateSnippetCommentPayload() {
         return BitbucketUpdateSnippetCommentPayloadBuilder.builder()
                 .type("type")
-                .links(snippetCommentLinks())
+                .id(3_000_000_000L)
+                .createdOn(Instant.parse("2026-01-01T00:00:00Z"))
+                .updatedOn(Instant.parse("2026-01-01T00:00:00Z"))
+                .content(CommonCatalogFixtures.snippetCommentContent())
+                .user(CommonCatalogFixtures.account())
+                .deleted(true)
+                .parent(CommonCatalogFixtures.snippetComment())
+                .inline(CommonCatalogFixtures.snippetCommentInline())
+                .links(CommonCatalogFixtures.snippetCommentLinks())
                 .snippet(CommonCatalogFixtures.snippet())
                 .additionalProperties(Map.of())
                 .build();
@@ -165,6 +154,7 @@ public final class SnippetsCatalogFixtures {
                 .owner(CommonCatalogFixtures.account())
                 .creator(CommonCatalogFixtures.account())
                 .isPrivate(true)
+                .files(Map.of("key", CommonCatalogFixtures.snippetFile()))
                 .additionalProperties(Map.of())
                 .build();
     }

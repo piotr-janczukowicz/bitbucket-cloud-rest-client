@@ -8,6 +8,7 @@ public final class BitbucketPipelineStepStatePendingBuilder {
 
     private String type;
     private BitbucketPipelineStepStatePendingName name;
+    private BitbucketPipelineStepStatePendingStage stage;
     private Map<String, Object> additionalProperties;
 
     private BitbucketPipelineStepStatePendingBuilder() {}
@@ -20,6 +21,7 @@ public final class BitbucketPipelineStepStatePendingBuilder {
         return new BitbucketPipelineStepStatePendingBuilder()
                 .type(from.type())
                 .name(from.name())
+                .stage(from.stage())
                 .additionalProperties(from.additionalProperties());
     }
 
@@ -33,12 +35,17 @@ public final class BitbucketPipelineStepStatePendingBuilder {
         return this;
     }
 
+    public BitbucketPipelineStepStatePendingBuilder stage(final BitbucketPipelineStepStatePendingStage stage) {
+        this.stage = stage;
+        return this;
+    }
+
     public BitbucketPipelineStepStatePendingBuilder additionalProperties(final Map<String, Object> additionalProperties) {
         this.additionalProperties = additionalProperties;
         return this;
     }
 
     public BitbucketPipelineStepStatePending build() {
-        return new BitbucketPipelineStepStatePending(type, name, additionalProperties);
+        return new BitbucketPipelineStepStatePending(type, name, stage, additionalProperties);
     }
 }

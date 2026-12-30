@@ -31,6 +31,7 @@ public final class BitbucketPullRequestBuilder {
     private List<BitbucketParticipant> participants;
     private Boolean draft;
     private Boolean queued;
+    private String description;
     private Map<String, Object> additionalProperties;
 
     private BitbucketPullRequestBuilder() {}
@@ -64,6 +65,7 @@ public final class BitbucketPullRequestBuilder {
                 .participants(from.participants())
                 .draft(from.draft())
                 .queued(from.queued())
+                .description(from.description())
                 .additionalProperties(from.additionalProperties());
     }
 
@@ -182,12 +184,17 @@ public final class BitbucketPullRequestBuilder {
         return this;
     }
 
+    public BitbucketPullRequestBuilder description(final String description) {
+        this.description = description;
+        return this;
+    }
+
     public BitbucketPullRequestBuilder additionalProperties(final Map<String, Object> additionalProperties) {
         this.additionalProperties = additionalProperties;
         return this;
     }
 
     public BitbucketPullRequest build() {
-        return new BitbucketPullRequest(type, links, id, title, rendered, summary, state, author, source, destination, mergeCommit, commentCount, taskCount, closeSourceBranch, closedBy, reason, createdOn, updatedOn, closedOn, reviewers, participants, draft, queued, additionalProperties);
+        return new BitbucketPullRequest(type, links, id, title, rendered, summary, state, author, source, destination, mergeCommit, commentCount, taskCount, closeSourceBranch, closedBy, reason, createdOn, updatedOn, closedOn, reviewers, participants, draft, queued, description, additionalProperties);
     }
 }

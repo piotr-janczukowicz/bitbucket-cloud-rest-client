@@ -8,7 +8,10 @@
       "completed_on": "2026-01-01T00:00:00Z",
       "state": {
         "type": "pipeline_step_state_pending",
-        "name": "PENDING"
+        "name": "PENDING",
+        "stage": {
+          "name": "PAUSED"
+        }
       },
       "image": {
         "name": "name",
@@ -27,7 +30,8 @@
           "name": "name",
           "command": "command"
         }
-      ]
+      ],
+      "name": "name"
     }
   ],
   "size": 1,

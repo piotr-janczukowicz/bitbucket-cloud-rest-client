@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
 @JsonSubTypes({
+    @JsonSubTypes.Type(value = BitbucketSnippetComment.class, name = "snippet_comment"),
     @JsonSubTypes.Type(value = BitbucketPullRequestComment.class, name = "pullrequest_comment"),
     @JsonSubTypes.Type(value = BitbucketCommitComment.class, name = "commit_comment")
 })
@@ -14,4 +15,4 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
         visible = true,
         defaultImpl = BitbucketCommentUnknown.class)
 public sealed interface BitbucketComment
-        permits BitbucketPullRequestComment, BitbucketCommitComment, BitbucketCommentUnknown {}
+        permits BitbucketSnippetComment, BitbucketPullRequestComment, BitbucketCommitComment, BitbucketCommentUnknown {}

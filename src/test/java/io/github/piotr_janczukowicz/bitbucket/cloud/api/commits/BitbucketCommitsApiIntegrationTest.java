@@ -12,8 +12,14 @@ import io.github.piotr_janczukowicz.bitbucket.client.BitbucketClient;
 import io.github.piotr_janczukowicz.bitbucket.client.exception.BitbucketNotFoundException;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommit;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommitComment;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketDiffStat;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketFileConflict;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedChangeset;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedChangesetBuilder;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedDiffStats;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedDiffStatsBuilder;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedFileConflicts;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedFileConflictsBuilder;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketParticipant;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.CommonCatalogFixtures;
 import io.github.piotr_janczukowicz.bitbucket.test.BitbucketApiStubSupport;
@@ -552,7 +558,7 @@ class BitbucketCommitsApiIntegrationTest {
     @Test
     void listDiffStatsBetweenCommits_shouldReadTheOnlyPage_whenTheBodyNamesNoNextPage() throws Exception {
         final BitbucketPaginatedDiffStats page = BitbucketPaginatedDiffStatsBuilder.builder(
-                        CommitsCatalogFixtures.paginatedDiffStats())
+                        CommonCatalogFixtures.paginatedDiffStats())
                 .next(null)
                 .build();
         HTTP.stub(
@@ -580,7 +586,7 @@ class BitbucketCommitsApiIntegrationTest {
         final String next =
                 BitbucketApiStubSupport.baseUrl(HTTP) + "/2.0/repositories/workspace/repo_slug/diffstat/spec?page=2";
         final BitbucketPaginatedDiffStats last = BitbucketPaginatedDiffStatsBuilder.builder(
-                        CommitsCatalogFixtures.paginatedDiffStats())
+                        CommonCatalogFixtures.paginatedDiffStats())
                 .next(null)
                 .build();
         final BitbucketPaginatedDiffStats first =
@@ -605,7 +611,7 @@ class BitbucketCommitsApiIntegrationTest {
     @Test
     void listFileConflictsBetweenCommits_shouldReadTheOnlyPage_whenTheBodyNamesNoNextPage() throws Exception {
         final BitbucketPaginatedFileConflicts page = BitbucketPaginatedFileConflictsBuilder.builder(
-                        CommitsCatalogFixtures.paginatedFileConflicts())
+                        CommonCatalogFixtures.paginatedFileConflicts())
                 .next(null)
                 .build();
         HTTP.stub(
@@ -628,7 +634,7 @@ class BitbucketCommitsApiIntegrationTest {
         final String next = BitbucketApiStubSupport.baseUrl(HTTP)
                 + "/2.0/repositories/workspace/repo_slug/file-conflicts/spec?page=2";
         final BitbucketPaginatedFileConflicts last = BitbucketPaginatedFileConflictsBuilder.builder(
-                        CommitsCatalogFixtures.paginatedFileConflicts())
+                        CommonCatalogFixtures.paginatedFileConflicts())
                 .next(null)
                 .build();
         final BitbucketPaginatedFileConflicts first =

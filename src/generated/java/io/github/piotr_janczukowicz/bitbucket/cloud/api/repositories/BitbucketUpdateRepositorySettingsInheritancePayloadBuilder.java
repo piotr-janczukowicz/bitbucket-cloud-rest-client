@@ -6,8 +6,8 @@ import java.util.Map;
 @Generated
 public final class BitbucketUpdateRepositorySettingsInheritancePayloadBuilder {
 
-    private String type;
-    private Map<String, Object> overrideSettings;
+    private Boolean defaultMergeStrategy;
+    private Boolean branchingModel;
     private Map<String, Object> additionalProperties;
 
     private BitbucketUpdateRepositorySettingsInheritancePayloadBuilder() {}
@@ -18,18 +18,18 @@ public final class BitbucketUpdateRepositorySettingsInheritancePayloadBuilder {
 
     public static BitbucketUpdateRepositorySettingsInheritancePayloadBuilder builder(final BitbucketUpdateRepositorySettingsInheritancePayload from) {
         return new BitbucketUpdateRepositorySettingsInheritancePayloadBuilder()
-                .type(from.type())
-                .overrideSettings(from.overrideSettings())
+                .defaultMergeStrategy(from.defaultMergeStrategy())
+                .branchingModel(from.branchingModel())
                 .additionalProperties(from.additionalProperties());
     }
 
-    public BitbucketUpdateRepositorySettingsInheritancePayloadBuilder type(final String type) {
-        this.type = type;
+    public BitbucketUpdateRepositorySettingsInheritancePayloadBuilder defaultMergeStrategy(final Boolean defaultMergeStrategy) {
+        this.defaultMergeStrategy = defaultMergeStrategy;
         return this;
     }
 
-    public BitbucketUpdateRepositorySettingsInheritancePayloadBuilder overrideSettings(final Map<String, Object> overrideSettings) {
-        this.overrideSettings = overrideSettings;
+    public BitbucketUpdateRepositorySettingsInheritancePayloadBuilder branchingModel(final Boolean branchingModel) {
+        this.branchingModel = branchingModel;
         return this;
     }
 
@@ -39,6 +39,6 @@ public final class BitbucketUpdateRepositorySettingsInheritancePayloadBuilder {
     }
 
     public BitbucketUpdateRepositorySettingsInheritancePayload build() {
-        return new BitbucketUpdateRepositorySettingsInheritancePayload(type, overrideSettings, additionalProperties);
+        return new BitbucketUpdateRepositorySettingsInheritancePayload(defaultMergeStrategy, branchingModel, additionalProperties);
     }
 }

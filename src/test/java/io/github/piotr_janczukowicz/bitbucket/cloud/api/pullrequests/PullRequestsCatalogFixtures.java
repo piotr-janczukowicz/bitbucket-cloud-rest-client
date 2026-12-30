@@ -21,7 +21,7 @@ public final class PullRequestsCatalogFixtures {
                 .content(CommonCatalogFixtures.pullRequestCommentContent())
                 .user(CommonCatalogFixtures.account())
                 .deleted(true)
-                .parent(CommonCatalogFixtures.pullRequestComment())
+                .parent(CommonCatalogFixtures.snippetComment())
                 .inline(CommonCatalogFixtures.pullRequestCommentInline())
                 .links(CommonCatalogFixtures.pullRequestCommentLinks())
                 .pullrequest(CommonCatalogFixtures.pullRequest())
@@ -56,6 +56,7 @@ public final class PullRequestsCatalogFixtures {
                 .participants(List.of(CommonCatalogFixtures.participant()))
                 .draft(true)
                 .queued(true)
+                .description("description")
                 .additionalProperties(Map.of())
                 .build();
     }
@@ -67,7 +68,7 @@ public final class PullRequestsCatalogFixtures {
     public static BitbucketCreatePullRequestTaskPayload createPullRequestTaskPayload() {
         return BitbucketCreatePullRequestTaskPayloadBuilder.builder()
                 .content(createPullRequestTaskContent())
-                .comment(CommonCatalogFixtures.pullRequestComment())
+                .comment(CommonCatalogFixtures.snippetComment())
                 .pending(true)
                 .build();
     }
@@ -281,7 +282,7 @@ public final class PullRequestsCatalogFixtures {
                 .resolvedOn(Instant.parse("2026-01-01T00:00:00Z"))
                 .resolvedBy(CommonCatalogFixtures.account())
                 .links(pullRequestCommentTaskLinks())
-                .comment(CommonCatalogFixtures.pullRequestComment())
+                .comment(CommonCatalogFixtures.snippetComment())
                 .build();
     }
 
@@ -354,7 +355,7 @@ public final class PullRequestsCatalogFixtures {
                 .content(CommonCatalogFixtures.pullRequestCommentContent())
                 .user(CommonCatalogFixtures.account())
                 .deleted(true)
-                .parent(CommonCatalogFixtures.pullRequestComment())
+                .parent(CommonCatalogFixtures.snippetComment())
                 .inline(CommonCatalogFixtures.pullRequestCommentInline())
                 .links(CommonCatalogFixtures.pullRequestCommentLinks())
                 .pullrequest(CommonCatalogFixtures.pullRequest())
@@ -389,6 +390,7 @@ public final class PullRequestsCatalogFixtures {
                 .participants(List.of(CommonCatalogFixtures.participant()))
                 .draft(true)
                 .queued(true)
+                .description("description")
                 .additionalProperties(Map.of())
                 .build();
     }

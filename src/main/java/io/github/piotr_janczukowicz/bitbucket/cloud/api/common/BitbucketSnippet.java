@@ -20,11 +20,13 @@ public record BitbucketSnippet(
         @Nullable BitbucketAccount owner,
         @Nullable BitbucketAccount creator,
         @Nullable Boolean isPrivate,
+        @Nullable Map<String, BitbucketSnippetFile> files,
         @JsonAnyGetter @JsonAnySetter Map<String, Object> additionalProperties) {
     private static final Set<String> NAMED_KEYS =
-            Set.of("type", "id", "title", "scm", "created_on", "updated_on", "owner", "creator", "is_private");
+            Set.of("type", "id", "title", "scm", "created_on", "updated_on", "owner", "creator", "is_private", "files");
 
     public BitbucketSnippet {
+        files = MapUtils.copy(files);
         additionalProperties = MapUtils.orEmpty(additionalProperties);
         for (final String key : additionalProperties.keySet()) {
             if (NAMED_KEYS.contains(key)) {

@@ -104,6 +104,7 @@ public final class PipelinesCatalogFixtures {
 
     public static BitbucketCreateRepositoryPipelineScheduleTarget createRepositoryPipelineScheduleTarget() {
         return BitbucketCreateRepositoryPipelineScheduleTargetBuilder.builder()
+                .type(BitbucketCreateRepositoryPipelineScheduleTargetType.PIPELINE_REF_TARGET)
                 .selector(CommonCatalogFixtures.pipelineSelector())
                 .refName("ref_name")
                 .refType(BitbucketCreateRepositoryPipelineScheduleTargetRefType.BRANCH)
@@ -469,6 +470,7 @@ public final class PipelinesCatalogFixtures {
                 .image(pipelineImage())
                 .setupCommands(List.of(pipelineCommand()))
                 .scriptCommands(List.of(pipelineCommand()))
+                .name("name")
                 .additionalProperties(Map.of())
                 .build();
     }
@@ -552,6 +554,14 @@ public final class PipelinesCatalogFixtures {
         return BitbucketPipelineStepStatePendingBuilder.builder()
                 .type("pipeline_step_state_pending")
                 .name(BitbucketPipelineStepStatePendingName.PENDING)
+                .stage(pipelineStepStatePendingStage())
+                .additionalProperties(Map.of())
+                .build();
+    }
+
+    public static BitbucketPipelineStepStatePendingStage pipelineStepStatePendingStage() {
+        return BitbucketPipelineStepStatePendingStageBuilder.builder()
+                .name(BitbucketPipelineStepStatePendingStageName.PAUSED)
                 .additionalProperties(Map.of())
                 .build();
     }

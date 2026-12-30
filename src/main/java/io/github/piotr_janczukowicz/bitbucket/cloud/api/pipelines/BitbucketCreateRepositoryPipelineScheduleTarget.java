@@ -7,10 +7,12 @@ import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPipeline
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record BitbucketCreateRepositoryPipelineScheduleTarget(
+        BitbucketCreateRepositoryPipelineScheduleTargetType type,
         BitbucketPipelineSelector selector,
         String refName,
         BitbucketCreateRepositoryPipelineScheduleTargetRefType refType) {
     public BitbucketCreateRepositoryPipelineScheduleTarget {
+        requireNonNull(type, "type");
         requireNonNull(selector, "selector");
         requireNonNull(refName, "refName");
         requireNonNull(refType, "refType");

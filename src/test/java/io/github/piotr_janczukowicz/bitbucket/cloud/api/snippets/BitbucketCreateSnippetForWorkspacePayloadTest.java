@@ -3,6 +3,8 @@ package io.github.piotr_janczukowicz.bitbucket.cloud.api.snippets;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippetFile;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.CommonCatalogFixtures;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.HashMap;
 import java.util.Map;
@@ -10,6 +12,21 @@ import org.junit.jupiter.api.Test;
 
 @UnitTest
 class BitbucketCreateSnippetForWorkspacePayloadTest {
+
+    @Test
+    void constructor_shouldCopyFiles_whenSourceChanges() {
+        final Map<String, BitbucketSnippetFile> source =
+                new HashMap<>(Map.of("key", CommonCatalogFixtures.snippetFile()));
+        final BitbucketCreateSnippetForWorkspacePayload value =
+                BitbucketCreateSnippetForWorkspacePayloadBuilder.builder(
+                                SnippetsCatalogFixtures.createSnippetForWorkspacePayload())
+                        .files(source)
+                        .build();
+
+        source.clear();
+
+        assertThat(value.files()).isEqualTo(Map.of("key", CommonCatalogFixtures.snippetFile()));
+    }
 
     @Test
     void constructor_shouldKeepANullValue_whenAdditionalPropertiesHasOne() {

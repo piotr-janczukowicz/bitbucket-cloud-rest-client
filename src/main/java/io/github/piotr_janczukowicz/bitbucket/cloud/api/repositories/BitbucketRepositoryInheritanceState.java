@@ -10,14 +10,12 @@ import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record BitbucketRepositoryInheritanceState(
-        @Nullable String type,
-
-        @Nullable Map<String, Object> overrideSettings,
+        @Nullable Boolean defaultMergeStrategy,
+        @Nullable Boolean branchingModel,
         @JsonAnyGetter @JsonAnySetter Map<String, Object> additionalProperties) {
-    private static final Set<String> NAMED_KEYS = Set.of("type", "override_settings");
+    private static final Set<String> NAMED_KEYS = Set.of("default_merge_strategy", "branching_model");
 
     public BitbucketRepositoryInheritanceState {
-        overrideSettings = MapUtils.deepCopy(overrideSettings);
         additionalProperties = MapUtils.orEmpty(additionalProperties);
         for (final String key : additionalProperties.keySet()) {
             if (NAMED_KEYS.contains(key)) {

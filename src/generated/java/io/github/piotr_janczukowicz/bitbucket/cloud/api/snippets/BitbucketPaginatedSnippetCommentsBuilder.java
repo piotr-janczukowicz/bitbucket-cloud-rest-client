@@ -1,6 +1,7 @@
 package io.github.piotr_janczukowicz.bitbucket.cloud.api.snippets;
 
 import io.github.piotr_janczukowicz.annotation.Generated;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippetComment;
 import java.util.List;
 
 @Generated

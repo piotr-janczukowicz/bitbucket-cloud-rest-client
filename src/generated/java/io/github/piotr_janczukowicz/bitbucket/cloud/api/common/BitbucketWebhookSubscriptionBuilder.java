@@ -20,6 +20,7 @@ public final class BitbucketWebhookSubscriptionBuilder {
     private Boolean secretSet;
     private String secret;
     private BitbucketWebhooksSubscriptionLinks links;
+    private Boolean skipCertVerification;
     private Map<String, Object> additionalProperties;
 
     private BitbucketWebhookSubscriptionBuilder() {}
@@ -42,6 +43,7 @@ public final class BitbucketWebhookSubscriptionBuilder {
                 .secretSet(from.secretSet())
                 .secret(from.secret())
                 .links(from.links())
+                .skipCertVerification(from.skipCertVerification())
                 .additionalProperties(from.additionalProperties());
     }
 
@@ -105,12 +107,17 @@ public final class BitbucketWebhookSubscriptionBuilder {
         return this;
     }
 
+    public BitbucketWebhookSubscriptionBuilder skipCertVerification(final Boolean skipCertVerification) {
+        this.skipCertVerification = skipCertVerification;
+        return this;
+    }
+
     public BitbucketWebhookSubscriptionBuilder additionalProperties(final Map<String, Object> additionalProperties) {
         this.additionalProperties = additionalProperties;
         return this;
     }
 
     public BitbucketWebhookSubscription build() {
-        return new BitbucketWebhookSubscription(type, uuid, url, description, subjectType, subject, active, createdAt, events, secretSet, secret, links, additionalProperties);
+        return new BitbucketWebhookSubscription(type, uuid, url, description, subjectType, subject, active, createdAt, events, secretSet, secret, links, skipCertVerification, additionalProperties);
     }
 }

@@ -184,6 +184,20 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenDiffStatIsCopied() {
+        final BitbucketDiffStat fixture = CommonCatalogFixtures.diffStat();
+
+        assertThat(BitbucketDiffStatBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenFileConflictIsCopied() {
+        final BitbucketFileConflict fixture = CommonCatalogFixtures.fileConflict();
+
+        assertThat(BitbucketFileConflictBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenGroupIsCopied() {
         final BitbucketGroup fixture = CommonCatalogFixtures.group();
 
@@ -273,6 +287,21 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenPaginatedDiffStatsIsCopied() {
+        final BitbucketPaginatedDiffStats fixture = CommonCatalogFixtures.paginatedDiffStats();
+
+        assertThat(BitbucketPaginatedDiffStatsBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenPaginatedFileConflictsIsCopied() {
+        final BitbucketPaginatedFileConflicts fixture = CommonCatalogFixtures.paginatedFileConflicts();
+
+        assertThat(BitbucketPaginatedFileConflictsBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenPaginatedPullRequestsIsCopied() {
         final BitbucketPaginatedPullRequests fixture = CommonCatalogFixtures.paginatedPullRequests();
 
@@ -333,6 +362,14 @@ class CommonCatalogFixturesTest {
         final BitbucketPipelineError fixture = CommonCatalogFixtures.pipelineError();
 
         assertThat(BitbucketPipelineErrorBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenPipelinePullRequestTargetIsCopied() {
+        final BitbucketPipelinePullRequestTarget fixture = CommonCatalogFixtures.pipelinePullRequestTarget();
+
+        assertThat(BitbucketPipelinePullRequestTargetBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
     }
 
     @Test
@@ -838,6 +875,60 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenSnippetCommentIsCopied() {
+        final BitbucketSnippetComment fixture = CommonCatalogFixtures.snippetComment();
+
+        assertThat(BitbucketSnippetCommentBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSnippetCommentContentIsCopied() {
+        final BitbucketSnippetCommentContent fixture = CommonCatalogFixtures.snippetCommentContent();
+
+        assertThat(BitbucketSnippetCommentContentBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSnippetCommentInlineIsCopied() {
+        final BitbucketSnippetCommentInline fixture = CommonCatalogFixtures.snippetCommentInline();
+
+        assertThat(BitbucketSnippetCommentInlineBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSnippetCommentLinksIsCopied() {
+        final BitbucketSnippetCommentLinks fixture = CommonCatalogFixtures.snippetCommentLinks();
+
+        assertThat(BitbucketSnippetCommentLinksBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSnippetCommentLinksCodeIsCopied() {
+        final BitbucketSnippetCommentLinksCode fixture = CommonCatalogFixtures.snippetCommentLinksCode();
+
+        assertThat(BitbucketSnippetCommentLinksCodeBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSnippetCommentLinksHtmlIsCopied() {
+        final BitbucketSnippetCommentLinksHtml fixture = CommonCatalogFixtures.snippetCommentLinksHtml();
+
+        assertThat(BitbucketSnippetCommentLinksHtmlBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSnippetCommentLinksSelfIsCopied() {
+        final BitbucketSnippetCommentLinksSelf fixture = CommonCatalogFixtures.snippetCommentLinksSelf();
+
+        assertThat(BitbucketSnippetCommentLinksSelfBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenSnippetCommitIsCopied() {
         final BitbucketSnippetCommit fixture = CommonCatalogFixtures.snippetCommit();
 
@@ -880,6 +971,36 @@ class CommonCatalogFixturesTest {
         final BitbucketSnippetCommitSummary fixture = CommonCatalogFixtures.snippetCommitSummary();
 
         assertThat(BitbucketSnippetCommitSummaryBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSnippetFileIsCopied() {
+        final BitbucketSnippetFile fixture = CommonCatalogFixtures.snippetFile();
+
+        assertThat(BitbucketSnippetFileBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSnippetFileLinksIsCopied() {
+        final BitbucketSnippetFileLinks fixture = CommonCatalogFixtures.snippetFileLinks();
+
+        assertThat(BitbucketSnippetFileLinksBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSnippetFileLinksHtmlIsCopied() {
+        final BitbucketSnippetFileLinksHtml fixture = CommonCatalogFixtures.snippetFileLinksHtml();
+
+        assertThat(BitbucketSnippetFileLinksHtmlBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenSnippetFileLinksSelfIsCopied() {
+        final BitbucketSnippetFileLinksSelf fixture = CommonCatalogFixtures.snippetFileLinksSelf();
+
+        assertThat(BitbucketSnippetFileLinksSelfBuilder.builder(fixture).build())
                 .isEqualTo(fixture);
     }
 

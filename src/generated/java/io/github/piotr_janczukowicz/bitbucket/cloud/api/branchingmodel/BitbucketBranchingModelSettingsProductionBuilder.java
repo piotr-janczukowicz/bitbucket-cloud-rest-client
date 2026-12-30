@@ -1,12 +1,13 @@
 package io.github.piotr_janczukowicz.bitbucket.cloud.api.branchingmodel;
 
 import io.github.piotr_janczukowicz.annotation.Generated;
+import io.github.piotr_janczukowicz.json.OptionalNull;
 
 @Generated
 public final class BitbucketBranchingModelSettingsProductionBuilder {
 
     private Boolean isValid;
-    private String name;
+    private OptionalNull<String> name;
     private Boolean useMainbranch;
     private Boolean enabled;
 
@@ -29,7 +30,7 @@ public final class BitbucketBranchingModelSettingsProductionBuilder {
         return this;
     }
 
-    public BitbucketBranchingModelSettingsProductionBuilder name(final String name) {
+    public BitbucketBranchingModelSettingsProductionBuilder name(final OptionalNull<String> name) {
         this.name = name;
         return this;
     }

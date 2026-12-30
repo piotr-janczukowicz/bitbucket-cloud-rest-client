@@ -12,47 +12,6 @@ import org.junit.jupiter.api.Test;
 class BitbucketUpdateRepositorySettingsInheritancePayloadTest {
 
     @Test
-    void constructor_shouldLeaveOverrideSettingsNull_whenOverrideSettingsIsNull() {
-        final BitbucketUpdateRepositorySettingsInheritancePayload value =
-                BitbucketUpdateRepositorySettingsInheritancePayloadBuilder.builder(
-                                RepositoriesCatalogFixtures.updateRepositorySettingsInheritancePayload())
-                        .overrideSettings(null)
-                        .build();
-
-        assertThat(value.overrideSettings()).isNull();
-    }
-
-    @Test
-    void constructor_shouldKeepANullValue_whenOverrideSettingsHasOne() {
-        final Map<String, Object> values = new HashMap<>();
-        values.put("k", null);
-
-        final BitbucketUpdateRepositorySettingsInheritancePayload value =
-                BitbucketUpdateRepositorySettingsInheritancePayloadBuilder.builder(
-                                RepositoriesCatalogFixtures.updateRepositorySettingsInheritancePayload())
-                        .overrideSettings(values)
-                        .build();
-
-        assertThat(value.overrideSettings()).containsEntry("k", null);
-    }
-
-    @Test
-    void constructor_shouldCopyOverrideSettings_whenSourceChanges() {
-        final Map<String, Object> nested = new HashMap<>(Map.of("key", "value"));
-        final Map<String, Object> source = new HashMap<>(Map.of("key", nested));
-        final BitbucketUpdateRepositorySettingsInheritancePayload value =
-                BitbucketUpdateRepositorySettingsInheritancePayloadBuilder.builder(
-                                RepositoriesCatalogFixtures.updateRepositorySettingsInheritancePayload())
-                        .overrideSettings(source)
-                        .build();
-
-        source.clear();
-        nested.clear();
-
-        assertThat(value.overrideSettings()).isEqualTo(Map.of("key", Map.of("key", "value")));
-    }
-
-    @Test
     void constructor_shouldKeepANullValue_whenAdditionalPropertiesHasOne() {
         final Map<String, Object> values = new HashMap<>();
         values.put("k", null);
@@ -94,14 +53,14 @@ class BitbucketUpdateRepositorySettingsInheritancePayloadTest {
     }
 
     @Test
-    void constructor_shouldRefuseANamedKey_whenAdditionalPropertiesHoldsType() {
+    void constructor_shouldRefuseANamedKey_whenAdditionalPropertiesHoldsDefaultMergeStrategy() {
         final BitbucketUpdateRepositorySettingsInheritancePayloadBuilder builder =
                 BitbucketUpdateRepositorySettingsInheritancePayloadBuilder.builder(
                                 RepositoriesCatalogFixtures.updateRepositorySettingsInheritancePayload())
-                        .additionalProperties(Map.of("type", "value"));
+                        .additionalProperties(Map.of("default_merge_strategy", "value"));
 
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("type");
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("default_merge_strategy");
     }
 }

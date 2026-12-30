@@ -96,15 +96,4 @@ class BitbucketCommitCommentInlineTest {
 
         assertThat(thrown).isNull();
     }
-
-    @Test
-    void constructor_shouldRefuseNull_whenPathIsNull() {
-        final BitbucketCommitCommentInlineBuilder builder = BitbucketCommitCommentInlineBuilder.builder(
-                        CommonCatalogFixtures.commitCommentInline())
-                .path(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("path");
-    }
 }

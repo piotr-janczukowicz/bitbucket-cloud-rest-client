@@ -17,6 +17,26 @@ class WorkspacesCatalogFixturesTest {
     }
 
     @Test
+    void builder_shouldEqualTheFixture_whenGetWorkspaceSystemGpgPublicKeyResponseIsCopied() {
+        final BitbucketGetWorkspaceSystemGpgPublicKeyResponse fixture =
+                WorkspacesCatalogFixtures.getWorkspaceSystemGpgPublicKeyResponse();
+
+        assertThat(BitbucketGetWorkspaceSystemGpgPublicKeyResponseBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenGetWorkspaceSystemGpgPublicKeyResponseValueIsCopied() {
+        final BitbucketGetWorkspaceSystemGpgPublicKeyResponseValue fixture =
+                WorkspacesCatalogFixtures.getWorkspaceSystemGpgPublicKeyResponseValue();
+
+        assertThat(BitbucketGetWorkspaceSystemGpgPublicKeyResponseValueBuilder.builder(fixture)
+                        .build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
     void builder_shouldEqualTheFixture_whenListAllRepositoryPermissionsForWorkspaceFilterIsCopied() {
         final BitbucketListAllRepositoryPermissionsForWorkspaceFilter fixture =
                 WorkspacesCatalogFixtures.listAllRepositoryPermissionsForWorkspaceFilter();

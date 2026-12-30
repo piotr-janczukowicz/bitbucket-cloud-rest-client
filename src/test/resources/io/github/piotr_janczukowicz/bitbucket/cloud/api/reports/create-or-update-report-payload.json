@@ -14,9 +14,7 @@
     {
       "type": "BOOLEAN",
       "title": "title",
-      "value": {
-        "key": "value"
-      }
+      "value": "text"
     }
   ],
   "created_on": "2026-01-01T00:00:00Z",

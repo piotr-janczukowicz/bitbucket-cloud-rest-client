@@ -61,4 +61,11 @@ class ReportsCatalogFixturesTest {
 
         assertThat(BitbucketReportDataBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenReportDataValueLinkIsCopied() {
+        final BitbucketReportDataValueLink fixture = ReportsCatalogFixtures.reportDataValueLink();
+
+        assertThat(BitbucketReportDataValueLinkBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
 }

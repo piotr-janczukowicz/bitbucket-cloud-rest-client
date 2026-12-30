@@ -85,36 +85,6 @@ class SnippetsCatalogFixturesTest {
     }
 
     @Test
-    void builder_shouldEqualTheFixture_whenSnippetCommentIsCopied() {
-        final BitbucketSnippetComment fixture = SnippetsCatalogFixtures.snippetComment();
-
-        assertThat(BitbucketSnippetCommentBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenSnippetCommentLinksIsCopied() {
-        final BitbucketSnippetCommentLinks fixture = SnippetsCatalogFixtures.snippetCommentLinks();
-
-        assertThat(BitbucketSnippetCommentLinksBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenSnippetCommentLinksHtmlIsCopied() {
-        final BitbucketSnippetCommentLinksHtml fixture = SnippetsCatalogFixtures.snippetCommentLinksHtml();
-
-        assertThat(BitbucketSnippetCommentLinksHtmlBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void builder_shouldEqualTheFixture_whenSnippetCommentLinksSelfIsCopied() {
-        final BitbucketSnippetCommentLinksSelf fixture = SnippetsCatalogFixtures.snippetCommentLinksSelf();
-
-        assertThat(BitbucketSnippetCommentLinksSelfBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
     void builder_shouldEqualTheFixture_whenUpdatePreviousRevisionOfSnippetPayloadIsCopied() {
         final BitbucketUpdatePreviousRevisionOfSnippetPayload fixture =
                 SnippetsCatalogFixtures.updatePreviousRevisionOfSnippetPayload();

@@ -27,7 +27,24 @@ public final class WorkspacesCatalogFixtures {
                 .secretSet(true)
                 .secret("secret")
                 .links(CommonCatalogFixtures.webhooksSubscriptionLinks())
+                .skipCertVerification(true)
                 .additionalProperties(Map.of())
+                .build();
+    }
+
+    public static BitbucketGetWorkspaceSystemGpgPublicKeyResponse getWorkspaceSystemGpgPublicKeyResponse() {
+        return BitbucketGetWorkspaceSystemGpgPublicKeyResponseBuilder.builder()
+                .values(List.of(getWorkspaceSystemGpgPublicKeyResponseValue()))
+                .build();
+    }
+
+    public static BitbucketGetWorkspaceSystemGpgPublicKeyResponseValue getWorkspaceSystemGpgPublicKeyResponseValue() {
+        return BitbucketGetWorkspaceSystemGpgPublicKeyResponseValueBuilder.builder()
+                .type("type")
+                .key("key")
+                .fingerprint("fingerprint")
+                .createdOn(Instant.parse("2026-01-01T00:00:00Z"))
+                .expiresOn(Instant.parse("2026-01-01T00:00:00Z"))
                 .build();
     }
 
@@ -106,10 +123,7 @@ public final class WorkspacesCatalogFixtures {
     }
 
     public static BitbucketSearchCodeConfig searchCodeConfig() {
-        return BitbucketSearchCodeConfigBuilder.builder()
-                .maxResults(1)
-                .searchMode(BitbucketSearchCodeConfigSearchMode.LEXICAL)
-                .build();
+        return BitbucketSearchCodeConfigBuilder.builder().maxResults(1).build();
     }
 
     public static BitbucketSearchCodePagination searchCodePagination() {
@@ -211,6 +225,7 @@ public final class WorkspacesCatalogFixtures {
                 .secretSet(true)
                 .secret("secret")
                 .links(CommonCatalogFixtures.webhooksSubscriptionLinks())
+                .skipCertVerification(true)
                 .additionalProperties(Map.of())
                 .build();
     }
@@ -261,6 +276,7 @@ public final class WorkspacesCatalogFixtures {
                 .links(workspaceMembershipLinks())
                 .user(CommonCatalogFixtures.account())
                 .workspace(CommonCatalogFixtures.workspace())
+                .permission(BitbucketWorkspaceMembershipPermission.OWNER)
                 .additionalProperties(Map.of())
                 .build();
     }

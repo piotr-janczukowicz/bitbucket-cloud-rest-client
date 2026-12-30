@@ -5,7 +5,8 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
 @JsonSubTypes({
     @JsonSubTypes.Type(value = BitbucketPipelineRefTarget.class, name = "pipeline_ref_target"),
-    @JsonSubTypes.Type(value = BitbucketPipelineCommitTarget.class, name = "pipeline_commit_target")
+    @JsonSubTypes.Type(value = BitbucketPipelineCommitTarget.class, name = "pipeline_commit_target"),
+    @JsonSubTypes.Type(value = BitbucketPipelinePullRequestTarget.class, name = "pipeline_pullrequest_target")
 })
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
@@ -14,4 +15,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
         visible = true,
         defaultImpl = BitbucketPipelineTargetUnknown.class)
 public sealed interface BitbucketPipelineTarget
-        permits BitbucketPipelineRefTarget, BitbucketPipelineCommitTarget, BitbucketPipelineTargetUnknown {}
+        permits BitbucketPipelineRefTarget,
+                BitbucketPipelineCommitTarget,
+                BitbucketPipelinePullRequestTarget,
+                BitbucketPipelineTargetUnknown {}

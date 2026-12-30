@@ -43,7 +43,7 @@ public record BitbucketReportAnnotation(
             "updated_on");
 
     public BitbucketReportAnnotation {
-        requireAtLeast(line, 1, "line");
+        requireAtLeast(line, 0, "line");
         additionalProperties = MapUtils.orEmpty(additionalProperties);
         for (final String key : additionalProperties.keySet()) {
             if (NAMED_KEYS.contains(key)) {

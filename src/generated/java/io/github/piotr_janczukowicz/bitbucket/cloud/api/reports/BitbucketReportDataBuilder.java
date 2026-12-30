@@ -1,14 +1,13 @@
 package io.github.piotr_janczukowicz.bitbucket.cloud.api.reports;
 
 import io.github.piotr_janczukowicz.annotation.Generated;
-import java.util.Map;
 
 @Generated
 public final class BitbucketReportDataBuilder {
 
     private BitbucketReportDataType type;
     private String title;
-    private Map<String, Object> value;
+    private BitbucketReportDataValue value;
 
     private BitbucketReportDataBuilder() {}
 
@@ -33,7 +32,7 @@ public final class BitbucketReportDataBuilder {
         return this;
     }
 
-    public BitbucketReportDataBuilder value(final Map<String, Object> value) {
+    public BitbucketReportDataBuilder value(final BitbucketReportDataValue value) {
         this.value = value;
         return this;
     }

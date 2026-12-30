@@ -12,6 +12,19 @@ import org.junit.jupiter.api.Test;
 class BitbucketSnippetTest {
 
     @Test
+    void constructor_shouldCopyFiles_whenSourceChanges() {
+        final Map<String, BitbucketSnippetFile> source =
+                new HashMap<>(Map.of("key", CommonCatalogFixtures.snippetFile()));
+        final BitbucketSnippet value = BitbucketSnippetBuilder.builder(CommonCatalogFixtures.snippet())
+                .files(source)
+                .build();
+
+        source.clear();
+
+        assertThat(value.files()).isEqualTo(Map.of("key", CommonCatalogFixtures.snippetFile()));
+    }
+
+    @Test
     void constructor_shouldKeepANullValue_whenAdditionalPropertiesHasOne() {
         final Map<String, Object> values = new HashMap<>();
         values.put("k", null);

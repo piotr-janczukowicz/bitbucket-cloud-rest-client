@@ -15,6 +15,7 @@ public record BitbucketWorkspaceMembership(
         @Nullable BitbucketWorkspaceMembershipLinks links,
         @Nullable BitbucketAccount user,
         @Nullable BitbucketWorkspace workspace,
+        @Nullable BitbucketWorkspaceMembershipPermission permission,
         @JsonAnyGetter @JsonAnySetter Map<String, Object> additionalProperties) {
     public BitbucketWorkspaceMembership {
         additionalProperties = MapUtils.orEmpty(additionalProperties);

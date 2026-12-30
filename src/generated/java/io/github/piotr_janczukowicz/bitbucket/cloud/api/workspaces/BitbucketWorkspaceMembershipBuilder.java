@@ -12,6 +12,7 @@ public final class BitbucketWorkspaceMembershipBuilder {
     private BitbucketWorkspaceMembershipLinks links;
     private BitbucketAccount user;
     private BitbucketWorkspace workspace;
+    private BitbucketWorkspaceMembershipPermission permission;
     private Map<String, Object> additionalProperties;
 
     private BitbucketWorkspaceMembershipBuilder() {}
@@ -26,6 +27,7 @@ public final class BitbucketWorkspaceMembershipBuilder {
                 .links(from.links())
                 .user(from.user())
                 .workspace(from.workspace())
+                .permission(from.permission())
                 .additionalProperties(from.additionalProperties());
     }
 
@@ -49,12 +51,17 @@ public final class BitbucketWorkspaceMembershipBuilder {
         return this;
     }
 
+    public BitbucketWorkspaceMembershipBuilder permission(final BitbucketWorkspaceMembershipPermission permission) {
+        this.permission = permission;
+        return this;
+    }
+
     public BitbucketWorkspaceMembershipBuilder additionalProperties(final Map<String, Object> additionalProperties) {
         this.additionalProperties = additionalProperties;
         return this;
     }
 
     public BitbucketWorkspaceMembership build() {
-        return new BitbucketWorkspaceMembership(type, links, user, workspace, additionalProperties);
+        return new BitbucketWorkspaceMembership(type, links, user, workspace, permission, additionalProperties);
     }
 }

@@ -13,16 +13,22 @@ import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommentR
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommit;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommitStatus;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketDefaultReviewerAndType;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketDiffStat;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketFileConflict;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedAccounts;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedChangeset;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedCommitStatuses;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedDefaultReviewerAndType;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedDiffStats;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedFileConflicts;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedPullRequests;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketParticipant;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPullRequest;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPullRequestComment;
 import io.github.piotr_janczukowicz.bitbucket.pagination.BitbucketPage;
 import io.github.piotr_janczukowicz.bitbucket.pagination.BitbucketPageRequest;
+import io.github.piotr_janczukowicz.http.HttpStatus;
+import io.github.piotr_janczukowicz.http.client.HttpResult;
 import io.github.piotr_janczukowicz.json.JsonTypes;
 import io.github.piotr_janczukowicz.uri.PathTemplate;
 import java.io.IOException;
@@ -36,11 +42,9 @@ public final class BitbucketPullRequestsApi extends BitbucketResourceApi {
     private static final String ACCEPT_ANY = "*/*";
     private static final String PARAM_ACCEPT = "Accept";
     private static final String PARAM_FILTER = "filter";
-    private static final String PARAM_OUT = "out";
     private static final String PARAM_PAYLOAD = "payload";
     private static final String PARAM_REPOSLUG = "repoSlug";
     private static final String PARAM_REQUEST = "request";
-    private static final String PARAM_TARGET = "target";
     private static final String PARAM_TARGETUSERNAME = "targetUsername";
     private static final String PARAM_WORKSPACE = "workspace";
     private static final PathTemplate LIST_PULL_REQUESTS_FOR_COMMIT =
@@ -69,13 +73,13 @@ public final class BitbucketPullRequestsApi extends BitbucketResourceApi {
             "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/comments/{comment_id}/resolve");
     private static final PathTemplate LIST_COMMITS_ON_PULL_REQUEST =
             PathTemplate.of("/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/commits");
-    private static final PathTemplate GET_FILE_CONFLICTS_FOR_PULL_REQUEST =
+    private static final PathTemplate LIST_FILE_CONFLICTS_FOR_PULL_REQUEST =
             PathTemplate.of("/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/conflicts");
     private static final PathTemplate DECLINE_PULL_REQUEST =
             PathTemplate.of("/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/decline");
     private static final PathTemplate GET_PULL_REQUEST_DIFF =
             PathTemplate.of("/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/diff");
-    private static final PathTemplate GET_DIFF_STAT_FOR_PULL_REQUEST =
+    private static final PathTemplate LIST_DIFF_STATS_FOR_PULL_REQUEST =
             PathTemplate.of("/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/diffstat");
     private static final PathTemplate MERGE_PULL_REQUEST =
             PathTemplate.of("/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/merge");
@@ -136,6 +140,17 @@ public final class BitbucketPullRequestsApi extends BitbucketResourceApi {
             BitbucketPaginatedChangeset::values,
             BitbucketPaginatedChangeset::next,
             BitbucketPaginatedChangeset::size);
+    private static final BitbucketListSpec<BitbucketFileConflict> PAGINATED_FILE_CONFLICTS_PAGE_SPEC =
+            BitbucketListSpec.cloud(
+                    JsonTypes.of(BitbucketPaginatedFileConflicts.class),
+                    BitbucketPaginatedFileConflicts::values,
+                    BitbucketPaginatedFileConflicts::next,
+                    BitbucketPaginatedFileConflicts::size);
+    private static final BitbucketListSpec<BitbucketDiffStat> PAGINATED_DIFF_STATS_PAGE_SPEC = BitbucketListSpec.cloud(
+            JsonTypes.of(BitbucketPaginatedDiffStats.class),
+            BitbucketPaginatedDiffStats::values,
+            BitbucketPaginatedDiffStats::next,
+            BitbucketPaginatedDiffStats::size);
     private static final BitbucketListSpec<BitbucketCommitStatus> PAGINATED_COMMIT_STATUSES_PAGE_SPEC =
             BitbucketListSpec.cloud(
                     JsonTypes.of(BitbucketPaginatedCommitStatuses.class),
@@ -991,74 +1006,50 @@ public final class BitbucketPullRequestsApi extends BitbucketResourceApi {
     }
 
     /**
-     * Get file conflicts for pull request ({@code GET
+     * List file conflicts for pull request ({@code GET
      * /repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/conflicts}).
      *
      * @param workspace the workspace
      * @param repoSlug the repo slug
      * @param pullRequestId the pull request id
-     * @return the location Bitbucket redirects to
+     * @return the first page; the others are requested when they are asked for
      * @throws IllegalArgumentException if {@code workspace} or {@code repoSlug} is blank
      * @throws IOException if the transport fails
      * @throws BitbucketApiException if the response is unsuccessful
      */
-    public URI getFileConflictsForPullRequest(final String workspace, final String repoSlug, final long pullRequestId)
-            throws IOException {
-        requireNotBlank(workspace, PARAM_WORKSPACE);
-        requireNotBlank(repoSlug, PARAM_REPOSLUG);
-        return caller.location(get(GET_FILE_CONFLICTS_FOR_PULL_REQUEST, workspace, repoSlug, pullRequestId));
+    public BitbucketPage<BitbucketFileConflict> listFileConflictsForPullRequest(
+            final String workspace, final String repoSlug, final long pullRequestId) throws IOException {
+        return listFileConflictsForPullRequest(workspace, repoSlug, pullRequestId, BitbucketPageRequest.byPage());
     }
 
     /**
-     * Get file conflicts for pull request ({@code GET
+     * List file conflicts for pull request ({@code GET
      * /repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/conflicts}).
      *
      * @param workspace the workspace
      * @param repoSlug the repo slug
      * @param pullRequestId the pull request id
-     * @param out the stream to write the content to
-     * @return the number of bytes written
+     * @param request the page to start at
+     * @return the first page; the others are requested when they are asked for
      * @throws IllegalArgumentException if {@code workspace} or {@code repoSlug} is blank
-     * @throws NullPointerException if {@code out} is {@code null}
+     * @throws NullPointerException if {@code request} is {@code null}
      * @throws IOException if the transport fails
      * @throws BitbucketApiException if the response is unsuccessful
      */
-    public long getFileConflictsForPullRequest(
-            final String workspace, final String repoSlug, final long pullRequestId, final OutputStream out)
+    public BitbucketPage<BitbucketFileConflict> listFileConflictsForPullRequest(
+            final String workspace, final String repoSlug, final long pullRequestId, final BitbucketPageRequest request)
             throws IOException {
         requireNotBlank(workspace, PARAM_WORKSPACE);
         requireNotBlank(repoSlug, PARAM_REPOSLUG);
-        requireNonNull(out, PARAM_OUT);
-        return caller.download(
-                get(GET_FILE_CONFLICTS_FOR_PULL_REQUEST, workspace, repoSlug, pullRequestId)
-                        .withHeader(PARAM_ACCEPT, ACCEPT_ANY),
-                out);
-    }
-
-    /**
-     * Get file conflicts for pull request ({@code GET
-     * /repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/conflicts}).
-     *
-     * @param workspace the workspace
-     * @param repoSlug the repo slug
-     * @param pullRequestId the pull request id
-     * @param target the file to write the content to
-     * @return the file that was written
-     * @throws IllegalArgumentException if {@code workspace} or {@code repoSlug} is blank
-     * @throws NullPointerException if {@code target} is {@code null}
-     * @throws IOException if the transport fails
-     * @throws BitbucketApiException if the response is unsuccessful
-     */
-    public Path getFileConflictsForPullRequest(
-            final String workspace, final String repoSlug, final long pullRequestId, final Path target)
-            throws IOException {
-        requireNotBlank(workspace, PARAM_WORKSPACE);
-        requireNotBlank(repoSlug, PARAM_REPOSLUG);
-        requireNonNull(target, PARAM_TARGET);
-        return caller.download(
-                get(GET_FILE_CONFLICTS_FOR_PULL_REQUEST, workspace, repoSlug, pullRequestId)
-                        .withHeader(PARAM_ACCEPT, ACCEPT_ANY),
-                target);
+        requireNonNull(request, PARAM_REQUEST);
+        return list(
+                LIST_FILE_CONFLICTS_FOR_PULL_REQUEST,
+                Map.of(),
+                request,
+                PAGINATED_FILE_CONFLICTS_PAGE_SPEC,
+                workspace,
+                repoSlug,
+                pullRequestId);
     }
 
     /**
@@ -1115,7 +1106,7 @@ public final class BitbucketPullRequestsApi extends BitbucketResourceApi {
             throws IOException {
         requireNotBlank(workspace, PARAM_WORKSPACE);
         requireNotBlank(repoSlug, PARAM_REPOSLUG);
-        requireNonNull(out, PARAM_OUT);
+        requireNonNull(out, "out");
         return caller.download(
                 get(GET_PULL_REQUEST_DIFF, workspace, repoSlug, pullRequestId).withHeader(PARAM_ACCEPT, ACCEPT_ANY),
                 out);
@@ -1139,81 +1130,57 @@ public final class BitbucketPullRequestsApi extends BitbucketResourceApi {
             throws IOException {
         requireNotBlank(workspace, PARAM_WORKSPACE);
         requireNotBlank(repoSlug, PARAM_REPOSLUG);
-        requireNonNull(target, PARAM_TARGET);
+        requireNonNull(target, "target");
         return caller.download(
                 get(GET_PULL_REQUEST_DIFF, workspace, repoSlug, pullRequestId).withHeader(PARAM_ACCEPT, ACCEPT_ANY),
                 target);
     }
 
     /**
-     * Get diff stat for pull request ({@code GET
+     * List diff stats for pull request ({@code GET
      * /repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/diffstat}).
      *
      * @param workspace the workspace
      * @param repoSlug the repo slug
      * @param pullRequestId the pull request id
-     * @return the location Bitbucket redirects to
+     * @return the first page; the others are requested when they are asked for
      * @throws IllegalArgumentException if {@code workspace} or {@code repoSlug} is blank
      * @throws IOException if the transport fails
      * @throws BitbucketApiException if the response is unsuccessful
      */
-    public URI getDiffStatForPullRequest(final String workspace, final String repoSlug, final long pullRequestId)
-            throws IOException {
-        requireNotBlank(workspace, PARAM_WORKSPACE);
-        requireNotBlank(repoSlug, PARAM_REPOSLUG);
-        return caller.location(get(GET_DIFF_STAT_FOR_PULL_REQUEST, workspace, repoSlug, pullRequestId));
+    public BitbucketPage<BitbucketDiffStat> listDiffStatsForPullRequest(
+            final String workspace, final String repoSlug, final long pullRequestId) throws IOException {
+        return listDiffStatsForPullRequest(workspace, repoSlug, pullRequestId, BitbucketPageRequest.byPage());
     }
 
     /**
-     * Get diff stat for pull request ({@code GET
+     * List diff stats for pull request ({@code GET
      * /repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/diffstat}).
      *
      * @param workspace the workspace
      * @param repoSlug the repo slug
      * @param pullRequestId the pull request id
-     * @param out the stream to write the content to
-     * @return the number of bytes written
+     * @param request the page to start at
+     * @return the first page; the others are requested when they are asked for
      * @throws IllegalArgumentException if {@code workspace} or {@code repoSlug} is blank
-     * @throws NullPointerException if {@code out} is {@code null}
+     * @throws NullPointerException if {@code request} is {@code null}
      * @throws IOException if the transport fails
      * @throws BitbucketApiException if the response is unsuccessful
      */
-    public long getDiffStatForPullRequest(
-            final String workspace, final String repoSlug, final long pullRequestId, final OutputStream out)
+    public BitbucketPage<BitbucketDiffStat> listDiffStatsForPullRequest(
+            final String workspace, final String repoSlug, final long pullRequestId, final BitbucketPageRequest request)
             throws IOException {
         requireNotBlank(workspace, PARAM_WORKSPACE);
         requireNotBlank(repoSlug, PARAM_REPOSLUG);
-        requireNonNull(out, PARAM_OUT);
-        return caller.download(
-                get(GET_DIFF_STAT_FOR_PULL_REQUEST, workspace, repoSlug, pullRequestId)
-                        .withHeader(PARAM_ACCEPT, ACCEPT_ANY),
-                out);
-    }
-
-    /**
-     * Get diff stat for pull request ({@code GET
-     * /repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/diffstat}).
-     *
-     * @param workspace the workspace
-     * @param repoSlug the repo slug
-     * @param pullRequestId the pull request id
-     * @param target the file to write the content to
-     * @return the file that was written
-     * @throws IllegalArgumentException if {@code workspace} or {@code repoSlug} is blank
-     * @throws NullPointerException if {@code target} is {@code null}
-     * @throws IOException if the transport fails
-     * @throws BitbucketApiException if the response is unsuccessful
-     */
-    public Path getDiffStatForPullRequest(
-            final String workspace, final String repoSlug, final long pullRequestId, final Path target)
-            throws IOException {
-        requireNotBlank(workspace, PARAM_WORKSPACE);
-        requireNotBlank(repoSlug, PARAM_REPOSLUG);
-        requireNonNull(target, PARAM_TARGET);
-        return caller.download(
-                get(GET_DIFF_STAT_FOR_PULL_REQUEST, workspace, repoSlug, pullRequestId)
-                        .withHeader(PARAM_ACCEPT, ACCEPT_ANY),
-                target);
+        requireNonNull(request, PARAM_REQUEST);
+        return list(
+                LIST_DIFF_STATS_FOR_PULL_REQUEST,
+                Map.of(),
+                request,
+                PAGINATED_DIFF_STATS_PAGE_SPEC,
+                workspace,
+                repoSlug,
+                pullRequestId);
     }
 
     /**
@@ -1223,13 +1190,14 @@ public final class BitbucketPullRequestsApi extends BitbucketResourceApi {
      * @param repoSlug the repo slug
      * @param pullRequestId the pull request id
      * @param payload the request body
-     * @return the resource, or empty when Bitbucket answers with no body
+     * @return the response and its value, which is empty when Bitbucket only accepted the request (HTTP 202); the
+     *     {@code Location} header of the response then names where to ask for the outcome
      * @throws IllegalArgumentException if {@code workspace} or {@code repoSlug} is blank
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails
      * @throws BitbucketApiException if the response is unsuccessful
      */
-    public Optional<BitbucketPullRequest> mergePullRequest(
+    public HttpResult<BitbucketPullRequest> mergePullRequest(
             final String workspace,
             final String repoSlug,
             final long pullRequestId,
@@ -1246,13 +1214,14 @@ public final class BitbucketPullRequestsApi extends BitbucketResourceApi {
      * @param pullRequestId the pull request id
      * @param payload the request body
      * @param filter the optional query parameters
-     * @return the resource, or empty when Bitbucket answers with no body
+     * @return the response and its value, which is empty when Bitbucket only accepted the request (HTTP 202); the
+     *     {@code Location} header of the response then names where to ask for the outcome
      * @throws IllegalArgumentException if {@code workspace} or {@code repoSlug} is blank
      * @throws NullPointerException if {@code payload} or {@code filter} is {@code null}
      * @throws IOException if the transport fails
      * @throws BitbucketApiException if the response is unsuccessful
      */
-    public Optional<BitbucketPullRequest> mergePullRequest(
+    public HttpResult<BitbucketPullRequest> mergePullRequest(
             final String workspace,
             final String repoSlug,
             final long pullRequestId,
@@ -1263,12 +1232,13 @@ public final class BitbucketPullRequestsApi extends BitbucketResourceApi {
         requireNotBlank(repoSlug, PARAM_REPOSLUG);
         requireNonNull(payload, PARAM_PAYLOAD);
         requireNonNull(filter, PARAM_FILTER);
-        return caller.fetchOptional(
+        return caller.fetchWithResponseExcept(
                 caller.json(
                         post(MERGE_PULL_REQUEST, workspace, repoSlug, pullRequestId)
                                 .withQuery(filter.toQueryParameters()),
                         payload),
-                BitbucketPullRequest.class);
+                BitbucketPullRequest.class,
+                HttpStatus.ACCEPTED);
     }
 
     /**
@@ -1277,12 +1247,13 @@ public final class BitbucketPullRequestsApi extends BitbucketResourceApi {
      * @param workspace the workspace
      * @param repoSlug the repo slug
      * @param pullRequestId the pull request id
-     * @return the resource, or empty when Bitbucket answers with no body
+     * @return the response and its value, which is empty when Bitbucket only accepted the request (HTTP 202); the
+     *     {@code Location} header of the response then names where to ask for the outcome
      * @throws IllegalArgumentException if {@code workspace} or {@code repoSlug} is blank
      * @throws IOException if the transport fails
      * @throws BitbucketApiException if the response is unsuccessful
      */
-    public Optional<BitbucketPullRequest> mergePullRequest(
+    public HttpResult<BitbucketPullRequest> mergePullRequest(
             final String workspace, final String repoSlug, final long pullRequestId) throws IOException {
         return mergePullRequest(workspace, repoSlug, pullRequestId, BitbucketMergePullRequestFilter.empty());
     }
@@ -1294,13 +1265,14 @@ public final class BitbucketPullRequestsApi extends BitbucketResourceApi {
      * @param repoSlug the repo slug
      * @param pullRequestId the pull request id
      * @param filter the optional query parameters
-     * @return the resource, or empty when Bitbucket answers with no body
+     * @return the response and its value, which is empty when Bitbucket only accepted the request (HTTP 202); the
+     *     {@code Location} header of the response then names where to ask for the outcome
      * @throws IllegalArgumentException if {@code workspace} or {@code repoSlug} is blank
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the transport fails
      * @throws BitbucketApiException if the response is unsuccessful
      */
-    public Optional<BitbucketPullRequest> mergePullRequest(
+    public HttpResult<BitbucketPullRequest> mergePullRequest(
             final String workspace,
             final String repoSlug,
             final long pullRequestId,
@@ -1309,9 +1281,10 @@ public final class BitbucketPullRequestsApi extends BitbucketResourceApi {
         requireNotBlank(workspace, PARAM_WORKSPACE);
         requireNotBlank(repoSlug, PARAM_REPOSLUG);
         requireNonNull(filter, PARAM_FILTER);
-        return caller.fetchOptional(
+        return caller.fetchWithResponseExcept(
                 post(MERGE_PULL_REQUEST, workspace, repoSlug, pullRequestId).withQuery(filter.toQueryParameters()),
-                BitbucketPullRequest.class);
+                BitbucketPullRequest.class,
+                HttpStatus.ACCEPTED);
     }
 
     /**
@@ -1423,7 +1396,7 @@ public final class BitbucketPullRequestsApi extends BitbucketResourceApi {
             throws IOException {
         requireNotBlank(workspace, PARAM_WORKSPACE);
         requireNotBlank(repoSlug, PARAM_REPOSLUG);
-        requireNonNull(out, PARAM_OUT);
+        requireNonNull(out, "out");
         return caller.download(
                 get(GET_PATCH_FOR_PULL_REQUEST, workspace, repoSlug, pullRequestId)
                         .withHeader(PARAM_ACCEPT, ACCEPT_ANY),
@@ -1449,7 +1422,7 @@ public final class BitbucketPullRequestsApi extends BitbucketResourceApi {
             throws IOException {
         requireNotBlank(workspace, PARAM_WORKSPACE);
         requireNotBlank(repoSlug, PARAM_REPOSLUG);
-        requireNonNull(target, PARAM_TARGET);
+        requireNonNull(target, "target");
         return caller.download(
                 get(GET_PATCH_FOR_PULL_REQUEST, workspace, repoSlug, pullRequestId)
                         .withHeader(PARAM_ACCEPT, ACCEPT_ANY),

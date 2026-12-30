@@ -10,7 +10,11 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.bitbucket.client.exception.BitbucketNotFoundException;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommit;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketCommitComment;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketDiffStat;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketFileConflict;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedChangeset;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedDiffStats;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedFileConflicts;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketParticipant;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.CommonCatalogFixtures;
 import io.github.piotr_janczukowicz.bitbucket.pagination.BitbucketPage;
@@ -913,7 +917,7 @@ class BitbucketCommitsApiTest {
         assertSoftly(softly -> {
             softly.assertThat(page.items())
                     .containsExactlyElementsOf(
-                            CommitsCatalogFixtures.paginatedDiffStats().values());
+                            CommonCatalogFixtures.paginatedDiffStats().values());
             softly.assertThat(BitbucketApiTestClients.line(request))
                     .isEqualTo("GET /2.0/repositories/workspace/repo_slug/diffstat/spec");
             softly.assertThat(request.uri()).hasParameter("pagelen", "100");
@@ -933,7 +937,7 @@ class BitbucketCommitsApiTest {
         assertSoftly(softly -> {
             softly.assertThat(page.items())
                     .containsExactlyElementsOf(
-                            CommitsCatalogFixtures.paginatedDiffStats().values());
+                            CommonCatalogFixtures.paginatedDiffStats().values());
             softly.assertThat(BitbucketApiTestClients.line(request))
                     .isEqualTo("GET /2.0/repositories/workspace/repo_slug/diffstat/spec");
             softly.assertThat(request.uri()).hasParameter("pagelen", "100");
@@ -954,7 +958,7 @@ class BitbucketCommitsApiTest {
         assertSoftly(softly -> {
             softly.assertThat(page.items())
                     .containsExactlyElementsOf(
-                            CommitsCatalogFixtures.paginatedDiffStats().values());
+                            CommonCatalogFixtures.paginatedDiffStats().values());
             softly.assertThat(BitbucketApiTestClients.line(request))
                     .isEqualTo("GET /2.0/repositories/workspace/repo_slug/diffstat/spec");
             softly.assertThat(request.uri()).hasParameter("pagelen", "2");
@@ -978,7 +982,7 @@ class BitbucketCommitsApiTest {
         assertSoftly(softly -> {
             softly.assertThat(page.items())
                     .containsExactlyElementsOf(
-                            CommitsCatalogFixtures.paginatedDiffStats().values());
+                            CommonCatalogFixtures.paginatedDiffStats().values());
             softly.assertThat(BitbucketApiTestClients.line(request))
                     .isEqualTo("GET /2.0/repositories/workspace/repo_slug/diffstat/spec");
             softly.assertThat(request.uri()).hasParameter("pagelen", "2");
@@ -1033,7 +1037,7 @@ class BitbucketCommitsApiTest {
         assertSoftly(softly -> {
             softly.assertThat(page.items())
                     .containsExactlyElementsOf(
-                            CommitsCatalogFixtures.paginatedFileConflicts().values());
+                            CommonCatalogFixtures.paginatedFileConflicts().values());
             softly.assertThat(BitbucketApiTestClients.line(request))
                     .isEqualTo("GET /2.0/repositories/workspace/repo_slug/file-conflicts/spec");
             softly.assertThat(request.uri()).hasParameter("pagelen", "100");
@@ -1054,7 +1058,7 @@ class BitbucketCommitsApiTest {
         assertSoftly(softly -> {
             softly.assertThat(page.items())
                     .containsExactlyElementsOf(
-                            CommitsCatalogFixtures.paginatedFileConflicts().values());
+                            CommonCatalogFixtures.paginatedFileConflicts().values());
             softly.assertThat(BitbucketApiTestClients.line(request))
                     .isEqualTo("GET /2.0/repositories/workspace/repo_slug/file-conflicts/spec");
             softly.assertThat(request.uri()).hasParameter("pagelen", "2");

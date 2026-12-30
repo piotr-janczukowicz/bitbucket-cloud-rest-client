@@ -19,6 +19,7 @@ public record BitbucketPipelineStep(
         @Nullable BitbucketPipelineImage image,
         @Nullable List<BitbucketPipelineCommand> setupCommands,
         @Nullable List<BitbucketPipelineCommand> scriptCommands,
+        @Nullable String name,
         @JsonAnyGetter @JsonAnySetter Map<String, Object> additionalProperties) {
     public BitbucketPipelineStep {
         additionalProperties = MapUtils.orEmpty(additionalProperties);

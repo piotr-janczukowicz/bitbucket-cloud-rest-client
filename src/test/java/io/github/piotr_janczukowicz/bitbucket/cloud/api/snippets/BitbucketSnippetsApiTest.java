@@ -12,6 +12,7 @@ import io.github.piotr_janczukowicz.bitbucket.client.exception.BitbucketNotFound
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketAccount;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedAccounts;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippet;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippetComment;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippetCommit;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.CommonCatalogFixtures;
 import io.github.piotr_janczukowicz.bitbucket.pagination.BitbucketPage;
@@ -653,7 +654,7 @@ class BitbucketSnippetsApiTest {
         final HttpRequest request = BitbucketApiTestClients.singleRequest(transport);
 
         assertSoftly(softly -> {
-            softly.assertThat(result).isEqualTo(SnippetsCatalogFixtures.snippetComment());
+            softly.assertThat(result).isEqualTo(CommonCatalogFixtures.snippetComment());
             softly.assertThat(BitbucketApiTestClients.line(request))
                     .isEqualTo("POST /2.0/snippets/workspace/encoded_id/comments");
             softly.assertThat(BitbucketApiTestClients.bodyText(request)).contains("\"type\":");
@@ -703,7 +704,7 @@ class BitbucketSnippetsApiTest {
         final HttpRequest request = BitbucketApiTestClients.singleRequest(transport);
 
         assertSoftly(softly -> {
-            softly.assertThat(result).contains(SnippetsCatalogFixtures.snippetComment());
+            softly.assertThat(result).contains(CommonCatalogFixtures.snippetComment());
             softly.assertThat(BitbucketApiTestClients.line(request))
                     .isEqualTo("GET /2.0/snippets/workspace/encoded_id/comments/3000000000");
             softly.assertThat(BitbucketApiTestClients.bodyText(request)).isEmpty();
@@ -744,7 +745,7 @@ class BitbucketSnippetsApiTest {
         final HttpRequest request = BitbucketApiTestClients.singleRequest(transport);
 
         assertSoftly(softly -> {
-            softly.assertThat(result).isEqualTo(SnippetsCatalogFixtures.snippetComment());
+            softly.assertThat(result).isEqualTo(CommonCatalogFixtures.snippetComment());
             softly.assertThat(BitbucketApiTestClients.line(request))
                     .isEqualTo("PUT /2.0/snippets/workspace/encoded_id/comments/3000000000");
             softly.assertThat(BitbucketApiTestClients.bodyText(request)).contains("\"type\":");

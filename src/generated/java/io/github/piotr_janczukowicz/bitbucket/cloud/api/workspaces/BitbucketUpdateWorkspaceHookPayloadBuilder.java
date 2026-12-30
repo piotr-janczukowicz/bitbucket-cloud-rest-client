@@ -24,6 +24,7 @@ public final class BitbucketUpdateWorkspaceHookPayloadBuilder {
     private Boolean secretSet;
     private String secret;
     private BitbucketWebhooksSubscriptionLinks links;
+    private Boolean skipCertVerification;
     private Map<String, Object> additionalProperties;
 
     private BitbucketUpdateWorkspaceHookPayloadBuilder() {}
@@ -46,6 +47,7 @@ public final class BitbucketUpdateWorkspaceHookPayloadBuilder {
                 .secretSet(from.secretSet())
                 .secret(from.secret())
                 .links(from.links())
+                .skipCertVerification(from.skipCertVerification())
                 .additionalProperties(from.additionalProperties());
     }
 
@@ -109,12 +111,17 @@ public final class BitbucketUpdateWorkspaceHookPayloadBuilder {
         return this;
     }
 
+    public BitbucketUpdateWorkspaceHookPayloadBuilder skipCertVerification(final Boolean skipCertVerification) {
+        this.skipCertVerification = skipCertVerification;
+        return this;
+    }
+
     public BitbucketUpdateWorkspaceHookPayloadBuilder additionalProperties(final Map<String, Object> additionalProperties) {
         this.additionalProperties = additionalProperties;
         return this;
     }
 
     public BitbucketUpdateWorkspaceHookPayload build() {
-        return new BitbucketUpdateWorkspaceHookPayload(type, uuid, url, description, subjectType, subject, active, createdAt, events, secretSet, secret, links, additionalProperties);
+        return new BitbucketUpdateWorkspaceHookPayload(type, uuid, url, description, subjectType, subject, active, createdAt, events, secretSet, secret, links, skipCertVerification, additionalProperties);
     }
 }

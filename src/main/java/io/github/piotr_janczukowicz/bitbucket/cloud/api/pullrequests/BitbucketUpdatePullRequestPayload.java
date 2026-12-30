@@ -46,6 +46,7 @@ public record BitbucketUpdatePullRequestPayload(
         @Nullable List<BitbucketParticipant> participants,
         @Nullable Boolean draft,
         @Nullable Boolean queued,
+        @Nullable String description,
         @JsonAnyGetter @JsonAnySetter Map<String, Object> additionalProperties) {
     private static final Set<String> NAMED_KEYS = Set.of(
             "type",
@@ -70,7 +71,8 @@ public record BitbucketUpdatePullRequestPayload(
             "reviewers",
             "participants",
             "draft",
-            "queued");
+            "queued",
+            "description");
 
     public BitbucketUpdatePullRequestPayload {
         requireAtLeast(commentCount, 0, "commentCount");

@@ -16,6 +16,7 @@ public final class BitbucketPipelineStepBuilder {
     private BitbucketPipelineImage image;
     private List<BitbucketPipelineCommand> setupCommands;
     private List<BitbucketPipelineCommand> scriptCommands;
+    private String name;
     private Map<String, Object> additionalProperties;
 
     private BitbucketPipelineStepBuilder() {}
@@ -34,6 +35,7 @@ public final class BitbucketPipelineStepBuilder {
                 .image(from.image())
                 .setupCommands(from.setupCommands())
                 .scriptCommands(from.scriptCommands())
+                .name(from.name())
                 .additionalProperties(from.additionalProperties());
     }
 
@@ -77,12 +79,17 @@ public final class BitbucketPipelineStepBuilder {
         return this;
     }
 
+    public BitbucketPipelineStepBuilder name(final String name) {
+        this.name = name;
+        return this;
+    }
+
     public BitbucketPipelineStepBuilder additionalProperties(final Map<String, Object> additionalProperties) {
         this.additionalProperties = additionalProperties;
         return this;
     }
 
     public BitbucketPipelineStep build() {
-        return new BitbucketPipelineStep(type, uuid, startedOn, completedOn, state, image, setupCommands, scriptCommands, additionalProperties);
+        return new BitbucketPipelineStep(type, uuid, startedOn, completedOn, state, image, setupCommands, scriptCommands, name, additionalProperties);
     }
 }

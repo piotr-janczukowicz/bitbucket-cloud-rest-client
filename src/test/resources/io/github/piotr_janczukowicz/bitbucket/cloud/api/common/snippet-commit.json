@@ -292,6 +292,20 @@
       "display_name": "display_name",
       "uuid": "uuid"
     },
-    "is_private": true
+    "is_private": true,
+    "files": {
+      "key": {
+        "links": {
+          "self": {
+            "href": "href",
+            "name": "name"
+          },
+          "html": {
+            "href": "href",
+            "name": "name"
+          }
+        }
+      }
+    }
   }
 }

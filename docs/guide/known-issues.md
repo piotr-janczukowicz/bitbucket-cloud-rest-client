@@ -5,9 +5,9 @@ Places where the published API description is wrong or ambiguous, and what this 
 ## `addon`
 
 - **Where:** `BitbucketAddonApi` (`getConnectAddonClientKey()`)
-  - **The API description:** Diffs, patches, pipeline logs, the system GPG public key and an app's client key are described as text, but their answers declare no content.
+  - **The API description:** Diffs, patches, pipeline logs and an app's client key are described as text, but their answers declare no content.
   - **This library:** These methods return the answer as a `String`.
-  - **You see:** Read the diff, patch, log or key as text.
+  - **You see:** Read the diff, patch, log or client key as text.
 
 - **Where:** `BitbucketAddonApi` (`updateInstalledApp()`)
   - **The API description:** Updating an app installation is described with an optional body that holds a new descriptor or a descriptor URL, but no request body is declared.
@@ -26,6 +26,16 @@ Places where the published API description is wrong or ambiguous, and what this 
   - **This library:** Both methods take a branching model settings payload; the settings left out stay unchanged.
   - **You see:** Pass only the parts of the branching model to change.
 
+- **Where:** `BitbucketBranchingModelSettingsDevelopment` (`name`), `BitbucketBranchingModelSettingsProduction` (`name`)
+  - **The API description:** The branch name in the settings of a branching model is described as never null, while the server sends null when the setting follows the main branch.
+  - **This library:** The name may be null in an answer, and an update can send it as an explicit null.
+  - **You see:** To go back from a named branch to the main branch, send `OptionalNull.ofNull()` as the name together with `useMainbranch` set to true. Bitbucket Cloud refuses the change with a 400 when the name is left out.
+
+- **Where:** `BitbucketProjectBranchingModelDevelopment` (`name`), `BitbucketProjectBranchingModelProduction` (`name`)
+  - **The API description:** The branch name in the branching model of a project is described as never null, while the server sends null when the setting follows the main branch.
+  - **This library:** The name may be null in an answer.
+  - **You see:** Check the name for null: it means that the setting follows the main branch.
+
 ## `branchrestrictions`
 
 - **Where:** `BitbucketBranchRestriction` (`type`), `BitbucketCreateBranchRestrictionRulePayload` (`type`), `BitbucketUpdateBranchRestrictionRulePayload` (`type`)
@@ -41,9 +51,9 @@ Places where the published API description is wrong or ambiguous, and what this 
   - **You see:** Take the id of a new comment from what the create returns instead of searching the comment list.
 
 - **Where:** `BitbucketCommitsApi` (`getDiffBetweenCommits()`, `getPatchBetweenCommits()`)
-  - **The API description:** Diffs, patches, pipeline logs, the system GPG public key and an app's client key are described as text, but their answers declare no content.
+  - **The API description:** Diffs, patches, pipeline logs and an app's client key are described as text, but their answers declare no content.
   - **This library:** These methods return the answer as a `String`.
-  - **You see:** Read the diff, patch, log or key as text.
+  - **You see:** Read the diff, patch, log or client key as text.
 
 - **Where:** `BitbucketCommitsApi` (`getDiffBetweenCommits()`, `listDiffStatsBetweenCommits()`)
   - **The API description:** The path filter of the diff and the diffstat can be repeated in words, but is declared as one value.
@@ -55,7 +65,7 @@ Places where the published API description is wrong or ambiguous, and what this 
   - **This library:** The GET lists take a filter of include, exclude and path; the POST lists take the url-encoded form of include and exclude as a raw `HttpBody`.
   - **You see:** List the commits of some refs but not others, and send long ref lists in the POST form.
 
-- **Where:** `BitbucketCreateCommitCommentPayload` (`type`), `BitbucketFileConflict` (`type`), `BitbucketUpdateCommitCommentPayload` (`type`)
+- **Where:** `BitbucketCreateCommitCommentPayload` (`type`), `BitbucketUpdateCommitCommentPayload` (`type`)
   - **The API description:** Most resources are described as requiring a `type` field, though a request does not need to send it and some answers leave it out.
   - **This library:** The `type` field of these records is optional.
   - **You see:** Build a payload without setting its type; an answer without a type still reads.
@@ -69,7 +79,7 @@ Places where the published API description is wrong or ambiguous, and what this 
 
 ## `common`
 
-- **Where:** `BitbucketAccount` (`type`), `BitbucketAuthor` (`type`), `BitbucketCommit` (`type`), `BitbucketCommitComment` (`type`), `BitbucketCommitStatus` (`type`), `BitbucketCommitter` (`type`), `BitbucketGroup` (`type`), `BitbucketMergeQueue` (`type`), `BitbucketParticipant` (`type`), `BitbucketPipeline` (`type`), `BitbucketPipelineCommitTarget` (`type`), `BitbucketPipelineError` (`type`), `BitbucketPipelineRefTarget` (`type`), `BitbucketPipelineSelector` (`type`), `BitbucketPipelineStateCompleted` (`type`), `BitbucketPipelineStateCompletedError` (`type`), `BitbucketPipelineStateCompletedExpired` (`type`), `BitbucketPipelineStateCompletedFailed` (`type`), `BitbucketPipelineStateCompletedStopped` (`type`), `BitbucketPipelineStateCompletedSuccessful` (`type`), `BitbucketPipelineStateInProgress` (`type`), `BitbucketPipelineStateInProgressPaused` (`type`), `BitbucketPipelineStateInProgressRunning` (`type`), `BitbucketPipelineStatePending` (`type`), `BitbucketPipelineTriggerManual` (`type`), `BitbucketPipelineTriggerPush` (`type`), `BitbucketPipelineVariable` (`type`), `BitbucketPipelinesLinksSectionHref` (`type`), `BitbucketPipelinesPipelineLinks` (`type`), `BitbucketProject` (`type`), `BitbucketPullRequest` (`type`), `BitbucketPullRequestComment` (`type`), `BitbucketRepository` (`type`), `BitbucketSnippet` (`type`), `BitbucketSnippetCommit` (`type`), `BitbucketTeam` (`type`), `BitbucketUser` (`type`), `BitbucketWebhookSubscription` (`type`), `BitbucketWorkspace` (`type`)
+- **Where:** `BitbucketAccount` (`type`), `BitbucketAuthor` (`type`), `BitbucketCommit` (`type`), `BitbucketCommitComment` (`type`), `BitbucketCommitStatus` (`type`), `BitbucketCommitter` (`type`), `BitbucketFileConflict` (`type`), `BitbucketGroup` (`type`), `BitbucketMergeQueue` (`type`), `BitbucketParticipant` (`type`), `BitbucketPipeline` (`type`), `BitbucketPipelineCommitTarget` (`type`), `BitbucketPipelineError` (`type`), `BitbucketPipelineRefTarget` (`type`), `BitbucketPipelineSelector` (`type`), `BitbucketPipelineStateCompleted` (`type`), `BitbucketPipelineStateCompletedError` (`type`), `BitbucketPipelineStateCompletedExpired` (`type`), `BitbucketPipelineStateCompletedFailed` (`type`), `BitbucketPipelineStateCompletedStopped` (`type`), `BitbucketPipelineStateCompletedSuccessful` (`type`), `BitbucketPipelineStateInProgress` (`type`), `BitbucketPipelineStateInProgressPaused` (`type`), `BitbucketPipelineStateInProgressRunning` (`type`), `BitbucketPipelineStatePending` (`type`), `BitbucketPipelineTriggerManual` (`type`), `BitbucketPipelineTriggerPush` (`type`), `BitbucketPipelineVariable` (`type`), `BitbucketPipelinesLinksSectionHref` (`type`), `BitbucketPipelinesPipelineLinks` (`type`), `BitbucketProject` (`type`), `BitbucketPullRequest` (`type`), `BitbucketPullRequestComment` (`type`), `BitbucketRepository` (`type`), `BitbucketSnippet` (`type`), `BitbucketSnippetComment` (`type`), `BitbucketSnippetCommit` (`type`), `BitbucketTeam` (`type`), `BitbucketUser` (`type`), `BitbucketWebhookSubscription` (`type`), `BitbucketWorkspace` (`type`)
   - **The API description:** Most resources are described as requiring a `type` field, though a request does not need to send it and some answers leave it out.
   - **This library:** The `type` field of these records is optional.
   - **You see:** Build a payload without setting its type; an answer without a type still reads.
@@ -78,6 +88,11 @@ Places where the published API description is wrong or ambiguous, and what this 
   - **The API description:** A ref, and so a branch and a tag, is described as requiring its `type`, though the server creates a tag from a body without it.
   - **This library:** The `type` of a branch, a tag and a tag payload is optional.
   - **You see:** Create a tag from its name and target without setting its type.
+
+- **Where:** `BitbucketCommitCommentInline` (`path`), `BitbucketPullRequestCommentInline` (`path`), `BitbucketSnippetCommentInline` (`path`)
+  - **The API description:** The position of a comment in a file is described with a path that is always there, while the activity log of a pull request sends an empty position.
+  - **This library:** The path of a comment's position may be absent.
+  - **You see:** The activity log of a pull request with a comment on a line can be read. Check the path for null; set it when you create a comment on a file.
 
 - **Where:** `BitbucketCommitFile` (`attributes`, `type`)
   - **The API description:** A commit file is described as requiring a `type` and as carrying one attribute, while the server sends a list of attributes.
@@ -89,15 +104,45 @@ Places where the published API description is wrong or ambiguous, and what this 
   - **This library:** The page holds commits.
   - **You see:** Read each entry of a commit list as a commit, with its repository and participants.
 
+- **Where:** `BitbucketPipelinePullRequestTarget`
+  - **The API description:** A pipeline for a pull request is described in the text of the create call only: no schema declares its target.
+  - **This library:** The pull request target is one of the kinds of pipeline target, with the source, the destination, their commits, the pull request and the selector.
+  - **You see:** Read the pull request of a pipeline from its target, or start a pipeline for a pull request by sending the target with its type `pipeline_pullrequest_target`.
+
+- **Where:** `BitbucketPipelineSelector` (`type`)
+  - **The API description:** The type of a pipeline selector is described without `pull-requests`, though the text of the create call sends it.
+  - **This library:** The selector type has a constant for `pull-requests`.
+  - **You see:** Select a pipeline definition of the pull requests section with `PULL_REQUESTS`.
+
 - **Where:** `BitbucketRef`
   - **The API description:** A ref is described as one object with a `type`, and the branch and the tag extend it without naming the `type` value of each.
   - **This library:** A ref is a union of the branch and the tag, told apart by `type`.
   - **You see:** A ref read from a page is a branch or a tag; an unknown `type` reads as the union's unknown branch.
 
+- **Where:** `BitbucketRepository` (`workspace`)
+  - **The API description:** A repository is described without its workspace, which the text of the fork operation asks for and the server sends.
+  - **This library:** A repository carries its workspace.
+  - **You see:** Set `workspace` with its slug when you fork a repository.
+
+- **Where:** `BitbucketSnippet` (`files`)
+  - **The API description:** A snippet is described without its files.
+  - **This library:** A snippet carries its files by name, each with the links to its contents and its web page.
+  - **You see:** List the files of a snippet without reading its commits.
+
 - **Where:** `BitbucketSnippet` (`id`)
   - **The API description:** The id of a snippet is described as a non-negative integer, while its example and the path of a snippet have a text id.
   - **This library:** The id is a `String`.
   - **You see:** Pass the id of a snippet as it is to the methods that take an encoded id.
+
+- **Where:** `BitbucketSnippetComment` (`content`, `created_on`, `deleted`, `id`, `parent`, `updated_on`, `user`)
+  - **The API description:** A snippet comment is described without its text, author, dates and parent, while it has the fields of the other comments.
+  - **This library:** A snippet comment is a comment, and its payloads take the comment fields.
+  - **You see:** Read the text and author of a snippet comment, and set `content.raw` and `parent.id` on a new one.
+
+- **Where:** `BitbucketWebhookSubscription` (`skip_cert_verification`)
+  - **The API description:** The answer for a webhook holds `skip_cert_verification`, which the spec does not describe.
+  - **This library:** `skipCertVerification` says whether Bitbucket delivers to an address whose certificate it cannot verify.
+  - **You see:** Send the value that the webhook has when you update another field: Bitbucket Cloud sets it to false when an update leaves it out.
 
 - **Where:** `BitbucketWebhookSubscription` (`subject`)
   - **The API description:** The subject of a webhook subscription is described as the bare base object, though it is the repository or the workspace the hook belongs to.
@@ -169,6 +214,21 @@ Places where the published API description is wrong or ambiguous, and what this 
   - **This library:** The `type` field of these records is optional.
   - **You see:** Build a payload without setting its type; an answer without a type still reads.
 
+- **Where:** `BitbucketCreateRepositoryPipelineScheduleTarget` (`type`)
+  - **The API description:** The target of a new pipeline schedule is described without its type, while the server refuses a schedule without it.
+  - **This library:** The target takes its type.
+  - **You see:** Set the type to `PIPELINE_REF_TARGET` when you create a schedule.
+
+- **Where:** `BitbucketPipelineStep` (`name`)
+  - **The API description:** A pipeline step is described without its name.
+  - **This library:** A pipeline step carries its name.
+  - **You see:** Tell the steps of a pipeline apart by name.
+
+- **Where:** `BitbucketPipelineStepStatePending` (`stage`)
+  - **The API description:** The stage of a pending step is described in the text of the resume call only: the pending state declares no such property.
+  - **This library:** The pending state of a step carries its stage. The names `PAUSED` and `HALTED` have constants, and any other name reads as `UNRECOGNIZED`.
+  - **You see:** A pending step can be resumed when the name of its stage is `PAUSED` or `HALTED`.
+
 - **Where:** `BitbucketPipelinesApi` (`createRepositoryRunner()`, `createWorkspaceRunner()`, `updateRepositoryRunner()`, `updateWorkspaceRunner()`)
   - **The API description:** Creating and updating a pipelines runner declares no request body, though the runner is what the call creates or changes.
   - **This library:** The four methods take a runner payload: its name, labels and state.
@@ -180,9 +240,9 @@ Places where the published API description is wrong or ambiguous, and what this 
   - **You see:** Read the issuer and key URL from the configuration and verify tokens with the keys.
 
 - **Where:** `BitbucketPipelinesApi` (`getPipelineContainerLog()`, `getPipelineStepLogForRepository()`)
-  - **The API description:** Diffs, patches, pipeline logs, the system GPG public key and an app's client key are described as text, but their answers declare no content.
+  - **The API description:** Diffs, patches, pipeline logs and an app's client key are described as text, but their answers declare no content.
   - **This library:** These methods return the answer as a `String`.
-  - **You see:** Read the diff, patch, log or key as text.
+  - **You see:** Read the diff, patch, log or client key as text.
 
 - **Where:** `BitbucketPipelinesApi` (`getPipelineTestReportTestCaseReasons()`, `getPipelineTestReportTestCases()`, `getPipelineTestReports()`)
   - **The API description:** The downloads, the pipeline test reports and the email addresses of the current user are described in words, but their answers declare no content.
@@ -202,6 +262,11 @@ Places where the published API description is wrong or ambiguous, and what this 
   - **The API description:** Most resources are described as requiring a `type` field, though a request does not need to send it and some answers leave it out.
   - **This library:** The `type` field of these records is optional.
   - **You see:** Build a payload without setting its type; an answer without a type still reads.
+
+- **Where:** `BitbucketCreatePullRequestPayload` (`description`), `BitbucketUpdatePullRequestPayload` (`description`)
+  - **The API description:** The description of a pull request is explained in the text of the operation and missing in the schema.
+  - **This library:** A pull request takes its description.
+  - **You see:** Set `description` when you create or change a pull request.
 
 - **Where:** `BitbucketPullRequestCommentTask` (`creator`)
   - **The API description:** A pull request task extends a task, but each level closes its object to other properties, and the required creator is never null, while the server sends null for some tasks.
@@ -223,6 +288,11 @@ Places where the published API description is wrong or ambiguous, and what this 
   - **This library:** `listCommitsOnPullRequest()` returns a page of commits.
   - **You see:** Walk the commits of the pull request page by page.
 
+- **Where:** `BitbucketPullRequestsApi` (`listDiffStatsForPullRequest()`, `listFileConflictsForPullRequest()`)
+  - **The API description:** The changed files and the file conflicts of a pull request are described only as a redirect to the comparison of its commits.
+  - **This library:** `listDiffStatsForPullRequest()` and `listFileConflictsForPullRequest()` follow the redirect and return a page of the items.
+  - **You see:** Walk the changed files or the conflicts of a pull request page by page.
+
 - **Where:** `BitbucketPullRequestsApi` (`listPullRequestComments()`)
   - **The API description:** Four lists are described with a filter expression or a sort order that they do not declare.
   - **This library:** Their filter takes `q`, `sort` or both.
@@ -232,6 +302,11 @@ Places where the published API description is wrong or ambiguous, and what this 
   - **The API description:** The pull request lists take several states, a filter expression and a sort order in words, but declare a single state only.
   - **This library:** The filter takes a list of states, `q` and `sort`.
   - **You see:** List the pull requests of several states at once, filtered and sorted by the server.
+
+- **Where:** `BitbucketPullRequestsApi` (`mergePullRequest()`)
+  - **The API description:** Merging a pull request is described as answering 202 with the address of the merge task, but the answer declares no `Location` header.
+  - **This library:** `mergePullRequest()` returns the response and the merged pull request, which is absent when Bitbucket only accepted the merge.
+  - **You see:** Read the address of the merge task from the `Location` header when the value is empty.
 
 ## `refs`
 
@@ -247,17 +322,37 @@ Places where the published API description is wrong or ambiguous, and what this 
 
 ## `reports`
 
+- **Where:** `BitbucketCreateOrUpdateAnnotationPayload` (`line`), `BitbucketReportAnnotation` (`line`)
+  - **The API description:** The line of a report's annotation is described as at least 1, while the server also takes and returns 0.
+  - **This library:** The line may be 0.
+  - **You see:** An annotation that another tool stored with line 0 can be read. A negative line is refused.
+
 - **Where:** `BitbucketCreateOrUpdateAnnotationPayload` (`type`), `BitbucketCreateOrUpdateReportPayload` (`type`), `BitbucketReport` (`type`), `BitbucketReportAnnotation` (`type`)
   - **The API description:** Most resources are described as requiring a `type` field, though a request does not need to send it and some answers leave it out.
   - **This library:** The `type` field of these records is optional.
   - **You see:** Build a payload without setting its type; an answer without a type still reads.
 
+- **Where:** `BitbucketReportData` (`value`)
+  - **The API description:** The value of a report data field is described as an object, while it is text, a number, a boolean or an object depending on the type of the field.
+  - **This library:** The value is a union of text, a number, a boolean and a link with a text and an address.
+  - **You see:** Give the value as the branch that fits the type of the field.
+
 ## `repositories`
 
-- **Where:** `BitbucketCreateRepositoryForkPayload` (`type`), `BitbucketCreateRepositoryPayload` (`type`), `BitbucketRepositoryInheritanceState` (`type`), `BitbucketUpdateRepositoryPayload` (`type`)
+- **Where:** `BitbucketCreateRepositoryForkPayload` (`type`), `BitbucketCreateRepositoryPayload` (`type`), `BitbucketUpdateRepositoryPayload` (`type`)
   - **The API description:** Most resources are described as requiring a `type` field, though a request does not need to send it and some answers leave it out.
   - **This library:** The `type` field of these records is optional.
   - **You see:** Build a payload without setting its type; an answer without a type still reads.
+
+- **Where:** `BitbucketCreateRepositoryForkPayload` (`workspace`)
+  - **The API description:** A repository is described without its workspace, which the text of the fork operation asks for and the server sends.
+  - **This library:** A repository carries its workspace.
+  - **You see:** Set `workspace` with its slug when you fork a repository.
+
+- **Where:** `BitbucketCreateRepositoryHookPayload` (`skip_cert_verification`), `BitbucketUpdateRepositoryHookPayload` (`skip_cert_verification`)
+  - **The API description:** The answer for a webhook holds `skip_cert_verification`, which the spec does not describe.
+  - **This library:** `skipCertVerification` says whether Bitbucket delivers to an address whose certificate it cannot verify.
+  - **You see:** Send the value that the webhook has when you update another field: Bitbucket Cloud sets it to false when an update leaves it out.
 
 - **Where:** `BitbucketRepositoriesApi` (`createRepositoryHook()`, `updateRepositoryHook()`)
   - **The API description:** Creating and updating a webhook is described with a JSON body of the subscription's fields, but no request body is declared.
@@ -267,11 +362,21 @@ Places where the published API description is wrong or ambiguous, and what this 
 - **Where:** `BitbucketRepositoriesApi` (`updateRepositorySettingsInheritance()`)
   - **The API description:** Setting whether a repository inherits its project's settings declares no request body.
   - **This library:** `updateRepositorySettingsInheritance()` takes the inheritance state the read of the same settings answers.
-  - **You see:** Pass the settings the repository overrides.
+  - **You see:** Pass the inheritance flags of the repository's settings.
+
+- **Where:** `BitbucketRepositoryInheritanceState` (`branching_model`, `default_merge_strategy`), `BitbucketUpdateRepositorySettingsInheritancePayload` (`branching_model`, `default_merge_strategy`)
+  - **The API description:** The inheritance state is described with a `type` and an `override_settings` object, while the server reads and takes one boolean per setting and refuses other keys.
+  - **This library:** The state and its update payload have `defaultMergeStrategy` and `branchingModel`.
+  - **You see:** Read and set the flag of each setting as a boolean.
 
 ## `snippets`
 
-- **Where:** `BitbucketCreateSnippetCommentPayload` (`type`), `BitbucketCreateSnippetForWorkspacePayload` (`type`), `BitbucketCreateSnippetPayload` (`type`), `BitbucketSnippetComment` (`type`), `BitbucketUpdateSnippetCommentPayload` (`type`)
+- **Where:** `BitbucketCreateSnippetCommentPayload` (`content`, `parent`), `BitbucketUpdateSnippetCommentPayload` (`content`, `parent`)
+  - **The API description:** A snippet comment is described without its text, author, dates and parent, while it has the fields of the other comments.
+  - **This library:** A snippet comment is a comment, and its payloads take the comment fields.
+  - **You see:** Read the text and author of a snippet comment, and set `content.raw` and `parent.id` on a new one.
+
+- **Where:** `BitbucketCreateSnippetCommentPayload` (`type`), `BitbucketCreateSnippetForWorkspacePayload` (`type`), `BitbucketCreateSnippetPayload` (`type`), `BitbucketUpdateSnippetCommentPayload` (`type`)
   - **The API description:** Most resources are described as requiring a `type` field, though a request does not need to send it and some answers leave it out.
   - **This library:** The `type` field of these records is optional.
   - **You see:** Build a payload without setting its type; an answer without a type still reads.
@@ -282,9 +387,9 @@ Places where the published API description is wrong or ambiguous, and what this 
   - **You see:** To create a snippet with files, pass a form with one `file` field per file; `title` and `is_private` are text fields.
 
 - **Where:** `BitbucketSnippetsApi` (`getSnippetChangesBetweenVersions()`, `getSnippetPatchBetweenVersions()`)
-  - **The API description:** Diffs, patches, pipeline logs, the system GPG public key and an app's client key are described as text, but their answers declare no content.
+  - **The API description:** Diffs, patches, pipeline logs and an app's client key are described as text, but their answers declare no content.
   - **This library:** These methods return the answer as a `String`.
-  - **You see:** Read the diff, patch, log or key as text.
+  - **You see:** Read the diff, patch, log or client key as text.
 
 - **Where:** `BitbucketSnippetsApi` (`getSnippetRawFileAtRevision()`)
   - **The API description:** Reading a snippet file at a revision is described as answering the file's raw contents, but the answer declares no content.
@@ -339,10 +444,20 @@ Places where the published API description is wrong or ambiguous, and what this 
 
 ## `workspaces`
 
+- **Where:** `BitbucketCreateWorkspaceHookPayload` (`skip_cert_verification`), `BitbucketUpdateWorkspaceHookPayload` (`skip_cert_verification`)
+  - **The API description:** The answer for a webhook holds `skip_cert_verification`, which the spec does not describe.
+  - **This library:** `skipCertVerification` says whether Bitbucket delivers to an address whose certificate it cannot verify.
+  - **You see:** Send the value that the webhook has when you update another field: Bitbucket Cloud sets it to false when an update leaves it out.
+
 - **Where:** `BitbucketWorkspaceAccess` (`type`), `BitbucketWorkspaceBase` (`type`), `BitbucketWorkspaceMembership` (`type`)
   - **The API description:** Most resources are described as requiring a `type` field, though a request does not need to send it and some answers leave it out.
   - **This library:** The `type` field of these records is optional.
   - **You see:** Build a payload without setting its type; an answer without a type still reads.
+
+- **Where:** `BitbucketWorkspaceMembership` (`permission`)
+  - **The API description:** A workspace membership is described without the permission of the user.
+  - **This library:** A workspace membership carries the permission as an enum, and any other value reads as `UNRECOGNIZED`.
+  - **You see:** Read the role of a user in the workspace from the membership.
 
 - **Where:** `BitbucketWorkspacesApi` (`createWorkspaceHook()`, `updateWorkspaceHook()`)
   - **The API description:** Creating and updating a webhook is described with a JSON body of the subscription's fields, but no request body is declared.
@@ -350,9 +465,9 @@ Places where the published API description is wrong or ambiguous, and what this 
   - **You see:** Build the webhook to create or the fields to change and pass it to the method.
 
 - **Where:** `BitbucketWorkspacesApi` (`getWorkspaceSystemGpgPublicKey()`)
-  - **The API description:** Diffs, patches, pipeline logs, the system GPG public key and an app's client key are described as text, but their answers declare no content.
-  - **This library:** These methods return the answer as a `String`.
-  - **You see:** Read the diff, patch, log or key as text.
+  - **The API description:** The answer with the system GPG public keys declares no content; Bitbucket sends a JSON object with a list of keys.
+  - **This library:** `getWorkspaceSystemGpgPublicKey()` returns the keys with their fingerprint and dates.
+  - **You see:** Read each key from the list; there are two during a key rotation.
 
 - **Where:** `BitbucketWorkspacesApi` (`listUsersInWorkspace()`, `listWorkspacesForCurrentUser()`)
   - **The API description:** Four lists are described with a filter expression or a sort order that they do not declare.

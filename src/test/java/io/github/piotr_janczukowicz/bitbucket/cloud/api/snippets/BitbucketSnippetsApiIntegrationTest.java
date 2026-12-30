@@ -14,6 +14,7 @@ import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketAccount;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedAccounts;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedAccountsBuilder;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippet;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippetComment;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippetCommit;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.CommonCatalogFixtures;
 import io.github.piotr_janczukowicz.bitbucket.test.BitbucketApiStubSupport;
@@ -396,7 +397,7 @@ class BitbucketSnippetsApiIntegrationTest {
         final BitbucketSnippetComment result = call(api -> api.createSnippetComment(
                 "workspace", "encoded_id", SnippetsCatalogFixtures.createSnippetCommentPayload()));
 
-        assertThat(result).isEqualTo(SnippetsCatalogFixtures.snippetComment());
+        assertThat(result).isEqualTo(CommonCatalogFixtures.snippetComment());
         HTTP.verifyRequested(POST, "/2.0/snippets/workspace/encoded_id/comments");
         HTTP.verifyBody(
                 POST,
@@ -428,7 +429,7 @@ class BitbucketSnippetsApiIntegrationTest {
         final Optional<BitbucketSnippetComment> result =
                 call(api -> api.getSnippetComment("workspace", "encoded_id", 3_000_000_000L));
 
-        assertThat(result).contains(SnippetsCatalogFixtures.snippetComment());
+        assertThat(result).contains(CommonCatalogFixtures.snippetComment());
         HTTP.verifyRequested(GET, "/2.0/snippets/workspace/encoded_id/comments/3000000000");
         HTTP.verifyAbsentBody(GET, "/2.0/snippets/workspace/encoded_id/comments/3000000000");
     }
@@ -455,7 +456,7 @@ class BitbucketSnippetsApiIntegrationTest {
         final BitbucketSnippetComment result = call(api -> api.updateSnippetComment(
                 "workspace", "encoded_id", 3_000_000_000L, SnippetsCatalogFixtures.updateSnippetCommentPayload()));
 
-        assertThat(result).isEqualTo(SnippetsCatalogFixtures.snippetComment());
+        assertThat(result).isEqualTo(CommonCatalogFixtures.snippetComment());
         HTTP.verifyRequested(PUT, "/2.0/snippets/workspace/encoded_id/comments/3000000000");
         HTTP.verifyBody(
                 PUT,

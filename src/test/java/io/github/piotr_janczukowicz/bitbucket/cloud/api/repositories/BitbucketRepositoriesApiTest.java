@@ -921,7 +921,7 @@ class BitbucketRepositoriesApiTest {
         assertSoftly(softly -> {
             softly.assertThat(BitbucketApiTestClients.line(request))
                     .isEqualTo("PUT /2.0/repositories/workspace/repo_slug/override-settings");
-            softly.assertThat(BitbucketApiTestClients.bodyText(request)).contains("\"type\":");
+            softly.assertThat(BitbucketApiTestClients.bodyText(request)).contains("\"default_merge_strategy\":");
             softly.assertThat(request.headers().get("Content-Type")).contains("application/json");
         });
     }

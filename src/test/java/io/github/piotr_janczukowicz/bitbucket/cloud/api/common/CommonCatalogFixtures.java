@@ -103,7 +103,7 @@ public final class CommonCatalogFixtures {
                 .content(commitCommentContent())
                 .user(account())
                 .deleted(true)
-                .parent(pullRequestComment())
+                .parent(snippetComment())
                 .inline(commitCommentInline())
                 .links(commitCommentLinks())
                 .commit(commit())
@@ -232,6 +232,28 @@ public final class CommonCatalogFixtures {
                 .build();
     }
 
+    public static BitbucketDiffStat diffStat() {
+        return BitbucketDiffStatBuilder.builder()
+                .type("type")
+                .status(BitbucketDiffStatStatus.ADDED)
+                .linesAdded(1)
+                .linesRemoved(1)
+                .old(commitFile())
+                .newValue(commitFile())
+                .additionalProperties(Map.of())
+                .build();
+    }
+
+    public static BitbucketFileConflict fileConflict() {
+        return BitbucketFileConflictBuilder.builder()
+                .type("type")
+                .path("path")
+                .scenario(BitbucketFileConflictScenario.DELETE_MODIFY)
+                .message("message")
+                .additionalProperties(Map.of())
+                .build();
+    }
+
     public static BitbucketGroup group() {
         return BitbucketGroupBuilder.builder()
                 .type("type")
@@ -344,6 +366,28 @@ public final class CommonCatalogFixtures {
                 .build();
     }
 
+    public static BitbucketPaginatedDiffStats paginatedDiffStats() {
+        return BitbucketPaginatedDiffStatsBuilder.builder()
+                .size(1)
+                .page(1)
+                .pagelen(1)
+                .next("next")
+                .previous("previous")
+                .values(List.of(diffStat()))
+                .build();
+    }
+
+    public static BitbucketPaginatedFileConflicts paginatedFileConflicts() {
+        return BitbucketPaginatedFileConflictsBuilder.builder()
+                .size(1)
+                .page(1)
+                .pagelen(1)
+                .next("next")
+                .previous("previous")
+                .values(List.of(fileConflict()))
+                .build();
+    }
+
     public static BitbucketPaginatedPullRequests paginatedPullRequests() {
         return BitbucketPaginatedPullRequestsBuilder.builder()
                 .size(1)
@@ -427,6 +471,19 @@ public final class CommonCatalogFixtures {
                 .type("type")
                 .key("key")
                 .message("message")
+                .additionalProperties(Map.of())
+                .build();
+    }
+
+    public static BitbucketPipelinePullRequestTarget pipelinePullRequestTarget() {
+        return BitbucketPipelinePullRequestTargetBuilder.builder()
+                .type("pipeline_pullrequest_target")
+                .source("source")
+                .destination("destination")
+                .destinationCommit(commit())
+                .commit(commit())
+                .pullrequest(pullRequest())
+                .selector(pipelineSelector())
                 .additionalProperties(Map.of())
                 .build();
     }
@@ -639,6 +696,7 @@ public final class CommonCatalogFixtures {
                 .participants(List.of(participant()))
                 .draft(true)
                 .queued(true)
+                .description("description")
                 .additionalProperties(Map.of())
                 .build();
     }
@@ -652,6 +710,7 @@ public final class CommonCatalogFixtures {
                 .content(pullRequestCommentContent())
                 .user(account())
                 .deleted(true)
+                .parent(snippetComment())
                 .inline(pullRequestCommentInline())
                 .links(pullRequestCommentLinks())
                 .pullrequest(pullRequest())
@@ -889,6 +948,7 @@ public final class CommonCatalogFixtures {
                 .forkPolicy(BitbucketRepositoryForkPolicy.ALLOW_FORKS)
                 .enforcedSignedCommits(true)
                 .project(project())
+                .workspace(workspace())
                 .additionalProperties(Map.of())
                 .build();
     }
@@ -999,7 +1059,71 @@ public final class CommonCatalogFixtures {
                 .owner(account())
                 .creator(account())
                 .isPrivate(true)
+                .files(Map.of("key", snippetFile()))
                 .additionalProperties(Map.of())
+                .build();
+    }
+
+    public static BitbucketSnippetComment snippetComment() {
+        return BitbucketSnippetCommentBuilder.builder()
+                .type("snippet_comment")
+                .id(3_000_000_000L)
+                .createdOn(Instant.parse("2026-01-01T00:00:00Z"))
+                .updatedOn(Instant.parse("2026-01-01T00:00:00Z"))
+                .content(snippetCommentContent())
+                .user(account())
+                .deleted(true)
+                .inline(snippetCommentInline())
+                .links(snippetCommentLinks())
+                .snippet(snippet())
+                .additionalProperties(Map.of())
+                .build();
+    }
+
+    public static BitbucketSnippetCommentContent snippetCommentContent() {
+        return BitbucketSnippetCommentContentBuilder.builder()
+                .raw("raw")
+                .markup(BitbucketSnippetCommentContentMarkup.MARKDOWN)
+                .html("html")
+                .build();
+    }
+
+    public static BitbucketSnippetCommentInline snippetCommentInline() {
+        return BitbucketSnippetCommentInlineBuilder.builder()
+                .from(1)
+                .to(1)
+                .startFrom(1)
+                .startTo(1)
+                .path("path")
+                .build();
+    }
+
+    public static BitbucketSnippetCommentLinks snippetCommentLinks() {
+        return BitbucketSnippetCommentLinksBuilder.builder()
+                .self(snippetCommentLinksSelf())
+                .html(snippetCommentLinksHtml())
+                .code(snippetCommentLinksCode())
+                .build();
+    }
+
+    public static BitbucketSnippetCommentLinksCode snippetCommentLinksCode() {
+        return BitbucketSnippetCommentLinksCodeBuilder.builder()
+                .href("href")
+                .name("name")
+                .build();
+    }
+
+    public static BitbucketSnippetCommentLinksHtml snippetCommentLinksHtml() {
+        return BitbucketSnippetCommentLinksHtmlBuilder.builder()
+                .href("href")
+                .name("name")
+                .build();
+    }
+
+    public static BitbucketSnippetCommentLinksSelf snippetCommentLinksSelf() {
+        return BitbucketSnippetCommentLinksSelfBuilder.builder()
+                .href("href")
+                .name("name")
                 .build();
     }
 
@@ -1053,6 +1177,34 @@ public final class CommonCatalogFixtures {
                 .raw("raw")
                 .markup(BitbucketSnippetCommitSummaryMarkup.MARKDOWN)
                 .html("html")
+                .build();
+    }
+
+    public static BitbucketSnippetFile snippetFile() {
+        return BitbucketSnippetFileBuilder.builder()
+                .links(snippetFileLinks())
+                .additionalProperties(Map.of())
+                .build();
+    }
+
+    public static BitbucketSnippetFileLinks snippetFileLinks() {
+        return BitbucketSnippetFileLinksBuilder.builder()
+                .self(snippetFileLinksSelf())
+                .html(snippetFileLinksHtml())
+                .build();
+    }
+
+    public static BitbucketSnippetFileLinksHtml snippetFileLinksHtml() {
+        return BitbucketSnippetFileLinksHtmlBuilder.builder()
+                .href("href")
+                .name("name")
+                .build();
+    }
+
+    public static BitbucketSnippetFileLinksSelf snippetFileLinksSelf() {
+        return BitbucketSnippetFileLinksSelfBuilder.builder()
+                .href("href")
+                .name("name")
                 .build();
     }
 
@@ -1155,6 +1307,7 @@ public final class CommonCatalogFixtures {
                 .secretSet(true)
                 .secret("secret")
                 .links(webhooksSubscriptionLinks())
+                .skipCertVerification(true)
                 .additionalProperties(Map.of())
                 .build();
     }

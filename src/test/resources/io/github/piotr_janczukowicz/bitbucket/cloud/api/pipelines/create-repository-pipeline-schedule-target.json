@@ -1,4 +1,5 @@
 {
+  "type": "pipeline_ref_target",
   "selector": {
     "type": "branches",
     "pattern": "pattern"

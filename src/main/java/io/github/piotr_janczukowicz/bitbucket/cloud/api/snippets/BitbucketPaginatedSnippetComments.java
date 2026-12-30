@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireAtLeast;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireUniqueItems;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippetComment;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 

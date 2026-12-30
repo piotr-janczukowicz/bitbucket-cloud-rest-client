@@ -6,8 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public record BitbucketSearchCodeConfig(
-        @Nullable Integer maxResults, @Nullable BitbucketSearchCodeConfigSearchMode searchMode) {
+public record BitbucketSearchCodeConfig(@Nullable Integer maxResults) {
     public BitbucketSearchCodeConfig {
         requireBetween(maxResults, 1, 100, "maxResults");
     }

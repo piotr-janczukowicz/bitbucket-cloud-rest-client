@@ -37,6 +37,7 @@ public final class RepositoriesCatalogFixtures {
                 .enforcedSignedCommits(true)
                 .project(CommonCatalogFixtures.project())
                 .mainbranch(CommonCatalogFixtures.branch())
+                .workspace(CommonCatalogFixtures.workspace())
                 .additionalProperties(Map.of())
                 .build();
     }
@@ -55,6 +56,7 @@ public final class RepositoriesCatalogFixtures {
                 .secretSet(true)
                 .secret("secret")
                 .links(CommonCatalogFixtures.webhooksSubscriptionLinks())
+                .skipCertVerification(true)
                 .additionalProperties(Map.of())
                 .build();
     }
@@ -81,6 +83,7 @@ public final class RepositoriesCatalogFixtures {
                 .enforcedSignedCommits(true)
                 .project(CommonCatalogFixtures.project())
                 .mainbranch(CommonCatalogFixtures.branch())
+                .workspace(CommonCatalogFixtures.workspace())
                 .additionalProperties(Map.of())
                 .build();
     }
@@ -174,8 +177,8 @@ public final class RepositoriesCatalogFixtures {
 
     public static BitbucketRepositoryInheritanceState repositoryInheritanceState() {
         return BitbucketRepositoryInheritanceStateBuilder.builder()
-                .type("type")
-                .overrideSettings(Map.of("key", "value"))
+                .defaultMergeStrategy(true)
+                .branchingModel(true)
                 .additionalProperties(Map.of())
                 .build();
     }
@@ -232,6 +235,7 @@ public final class RepositoriesCatalogFixtures {
                 .secretSet(true)
                 .secret("secret")
                 .links(CommonCatalogFixtures.webhooksSubscriptionLinks())
+                .skipCertVerification(true)
                 .additionalProperties(Map.of())
                 .build();
     }
@@ -258,14 +262,15 @@ public final class RepositoriesCatalogFixtures {
                 .enforcedSignedCommits(true)
                 .project(CommonCatalogFixtures.project())
                 .mainbranch(CommonCatalogFixtures.branch())
+                .workspace(CommonCatalogFixtures.workspace())
                 .additionalProperties(Map.of())
                 .build();
     }
 
     public static BitbucketUpdateRepositorySettingsInheritancePayload updateRepositorySettingsInheritancePayload() {
         return BitbucketUpdateRepositorySettingsInheritancePayloadBuilder.builder()
-                .type("type")
-                .overrideSettings(Map.of("key", "value"))
+                .defaultMergeStrategy(true)
+                .branchingModel(true)
                 .additionalProperties(Map.of())
                 .build();
     }

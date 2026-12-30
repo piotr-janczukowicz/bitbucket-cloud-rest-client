@@ -6,8 +6,7 @@
     }
   },
   "config": {
-    "max_results": 1,
-    "search_mode": "LEXICAL"
+    "max_results": 1
   },
   "request_id": "request_id",
   "pagination": {

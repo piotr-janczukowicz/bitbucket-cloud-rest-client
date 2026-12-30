@@ -2,7 +2,6 @@ package io.github.piotr_janczukowicz.bitbucket.cloud.api.common;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.rejectEmpty;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireMaxLength;
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireUniqueItems;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
@@ -29,9 +28,8 @@ public record BitbucketWebhookSubscription(
         @Nullable Boolean secretSet,
         @Nullable String secret,
         @Nullable BitbucketWebhooksSubscriptionLinks links,
+        @Nullable Boolean skipCertVerification,
         @JsonAnyGetter @JsonAnySetter Map<String, Object> additionalProperties) {
-    private static final String PARAM_EVENTS = "events";
-
     private static final Set<String> NAMED_KEYS = Set.of(
             "type",
             "uuid",
@@ -41,13 +39,14 @@ public record BitbucketWebhookSubscription(
             "subject",
             "active",
             "created_at",
-            PARAM_EVENTS,
+            "events",
             "secret_set",
             "secret",
-            "links");
+            "links",
+            "skip_cert_verification");
 
     public BitbucketWebhookSubscription {
-        events = ListUtils.copy(requireUniqueItems(rejectEmpty(events, PARAM_EVENTS), PARAM_EVENTS));
+        events = ListUtils.copy(rejectEmpty(events, "events"));
         requireMaxLength(secret, 128, "secret");
         additionalProperties = MapUtils.orEmpty(additionalProperties);
         for (final String key : additionalProperties.keySet()) {
@@ -68,6 +67,7 @@ public record BitbucketWebhookSubscription(
         return "BitbucketWebhookSubscription[type=" + type + ", uuid=" + uuid + ", url=" + url + ", description="
                 + description + ", subjectType=" + subjectType + ", subject=" + subject + ", active=" + active
                 + ", createdAt=" + createdAt + ", events=" + events + ", secretSet=" + secretSet
-                + ", secret=<redacted>, links=" + links + ", additionalProperties=" + additionalProperties + "]";
+                + ", secret=<redacted>, links=" + links + ", skipCertVerification=" + skipCertVerification
+                + ", additionalProperties=" + additionalProperties + "]";
     }
 }

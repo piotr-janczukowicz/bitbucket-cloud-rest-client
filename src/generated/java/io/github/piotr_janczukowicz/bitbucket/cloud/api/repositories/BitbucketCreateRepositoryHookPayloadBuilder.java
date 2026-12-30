@@ -24,6 +24,7 @@ public final class BitbucketCreateRepositoryHookPayloadBuilder {
     private Boolean secretSet;
     private String secret;
     private BitbucketWebhooksSubscriptionLinks links;
+    private Boolean skipCertVerification;
     private Map<String, Object> additionalProperties;
 
     private BitbucketCreateRepositoryHookPayloadBuilder() {}
@@ -46,6 +47,7 @@ public final class BitbucketCreateRepositoryHookPayloadBuilder {
                 .secretSet(from.secretSet())
                 .secret(from.secret())
                 .links(from.links())
+                .skipCertVerification(from.skipCertVerification())
                 .additionalProperties(from.additionalProperties());
     }
 
@@ -109,12 +111,17 @@ public final class BitbucketCreateRepositoryHookPayloadBuilder {
         return this;
     }
 
+    public BitbucketCreateRepositoryHookPayloadBuilder skipCertVerification(final Boolean skipCertVerification) {
+        this.skipCertVerification = skipCertVerification;
+        return this;
+    }
+
     public BitbucketCreateRepositoryHookPayloadBuilder additionalProperties(final Map<String, Object> additionalProperties) {
         this.additionalProperties = additionalProperties;
         return this;
     }
 
     public BitbucketCreateRepositoryHookPayload build() {
-        return new BitbucketCreateRepositoryHookPayload(type, uuid, url, description, subjectType, subject, active, createdAt, events, secretSet, secret, links, additionalProperties);
+        return new BitbucketCreateRepositoryHookPayload(type, uuid, url, description, subjectType, subject, active, createdAt, events, secretSet, secret, links, skipCertVerification, additionalProperties);
     }
 }

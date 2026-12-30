@@ -16,6 +16,7 @@ public final class BitbucketSnippetBuilder {
     private BitbucketAccount owner;
     private BitbucketAccount creator;
     private Boolean isPrivate;
+    private Map<String, BitbucketSnippetFile> files;
     private Map<String, Object> additionalProperties;
 
     private BitbucketSnippetBuilder() {}
@@ -35,6 +36,7 @@ public final class BitbucketSnippetBuilder {
                 .owner(from.owner())
                 .creator(from.creator())
                 .isPrivate(from.isPrivate())
+                .files(from.files())
                 .additionalProperties(from.additionalProperties());
     }
 
@@ -83,12 +85,17 @@ public final class BitbucketSnippetBuilder {
         return this;
     }
 
+    public BitbucketSnippetBuilder files(final Map<String, BitbucketSnippetFile> files) {
+        this.files = files;
+        return this;
+    }
+
     public BitbucketSnippetBuilder additionalProperties(final Map<String, Object> additionalProperties) {
         this.additionalProperties = additionalProperties;
         return this;
     }
 
     public BitbucketSnippet build() {
-        return new BitbucketSnippet(type, id, title, scm, createdOn, updatedOn, owner, creator, isPrivate, additionalProperties);
+        return new BitbucketSnippet(type, id, title, scm, createdOn, updatedOn, owner, creator, isPrivate, files, additionalProperties);
     }
 }

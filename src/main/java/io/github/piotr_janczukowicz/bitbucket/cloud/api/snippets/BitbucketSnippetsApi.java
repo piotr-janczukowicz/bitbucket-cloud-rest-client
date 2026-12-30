@@ -11,6 +11,7 @@ import io.github.piotr_janczukowicz.bitbucket.client.exception.BitbucketApiExcep
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketAccount;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketPaginatedAccounts;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippet;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippetComment;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketSnippetCommit;
 import io.github.piotr_janczukowicz.bitbucket.pagination.BitbucketPage;
 import io.github.piotr_janczukowicz.bitbucket.pagination.BitbucketPageRequest;

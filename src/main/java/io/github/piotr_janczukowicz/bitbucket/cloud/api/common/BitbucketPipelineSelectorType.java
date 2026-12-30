@@ -10,6 +10,7 @@ public enum BitbucketPipelineSelectorType {
     BOOKMARKS("bookmarks"),
     DEFAULT("default"),
     CUSTOM("custom"),
+    PULL_REQUESTS("pull-requests"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<BitbucketPipelineSelectorType> VALUE_INDEX =

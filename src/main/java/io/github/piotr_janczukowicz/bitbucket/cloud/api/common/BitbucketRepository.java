@@ -33,6 +33,7 @@ public record BitbucketRepository(
         @Nullable Boolean enforcedSignedCommits,
         @Nullable BitbucketProject project,
         @Nullable BitbucketBranch mainbranch,
+        @Nullable BitbucketWorkspace workspace,
         @JsonAnyGetter @JsonAnySetter Map<String, Object> additionalProperties)
         implements BitbucketWebhookSubscriptionSubject {
     private static final Set<String> NAMED_KEYS = Set.of(
@@ -55,7 +56,8 @@ public record BitbucketRepository(
             "fork_policy",
             "enforced_signed_commits",
             "project",
-            "mainbranch");
+            "mainbranch",
+            "workspace");
 
     public BitbucketRepository {
         additionalProperties = MapUtils.orEmpty(additionalProperties);

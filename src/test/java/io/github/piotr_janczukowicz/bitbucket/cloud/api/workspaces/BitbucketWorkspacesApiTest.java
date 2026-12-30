@@ -1243,19 +1243,34 @@ class BitbucketWorkspacesApiTest {
     }
 
     @Test
-    void getWorkspaceSystemGpgPublicKey_shouldReturnTheText_whenResponseIsOk() throws Exception {
-        when(transport.execute(any())).thenReturn(response(200, "echo hi"));
+    void getWorkspaceSystemGpgPublicKey_shouldReturnTheResource_whenResponseIsOk() throws Exception {
+        when(transport.execute(any()))
+                .thenReturn(response(
+                        200,
+                        FileUtils.readString(
+                                BitbucketGetWorkspaceSystemGpgPublicKeyResponse.class,
+                                "get-workspace-system-gpg-public-key-response.json")));
 
-        final String text = api().getWorkspaceSystemGpgPublicKey("workspace");
+        final Optional<BitbucketGetWorkspaceSystemGpgPublicKeyResponse> result =
+                api().getWorkspaceSystemGpgPublicKey("workspace");
         final HttpRequest request = BitbucketApiTestClients.singleRequest(transport);
 
         assertSoftly(softly -> {
-            softly.assertThat(text).isEqualTo("echo hi");
+            softly.assertThat(result).contains(WorkspacesCatalogFixtures.getWorkspaceSystemGpgPublicKeyResponse());
             softly.assertThat(BitbucketApiTestClients.line(request))
                     .isEqualTo("GET /2.0/workspaces/workspace/settings/gpg/public-key");
             softly.assertThat(BitbucketApiTestClients.bodyText(request)).isEmpty();
-            softly.assertThat(request.headers().get("Accept")).contains("text/plain, */*;q=0.1");
         });
+    }
+
+    @Test
+    void getWorkspaceSystemGpgPublicKey_shouldReturnEmpty_whenResponseIsNotFound() throws Exception {
+        when(transport.execute(any())).thenReturn(response(404, null));
+
+        final Optional<BitbucketGetWorkspaceSystemGpgPublicKeyResponse> result =
+                api().getWorkspaceSystemGpgPublicKey("workspace");
+
+        assertThat(result).isEmpty();
     }
 
     @ParameterizedTest

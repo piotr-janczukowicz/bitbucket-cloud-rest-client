@@ -8,6 +8,7 @@ import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketReposito
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketRepositoryForkPolicy;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketRepositoryLinks;
 import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketRepositoryScm;
+import io.github.piotr_janczukowicz.bitbucket.cloud.api.common.BitbucketWorkspace;
 import java.time.Instant;
 import java.util.Map;
 
@@ -34,6 +35,7 @@ public final class BitbucketCreateRepositoryForkPayloadBuilder {
     private Boolean enforcedSignedCommits;
     private BitbucketProject project;
     private BitbucketBranch mainbranch;
+    private BitbucketWorkspace workspace;
     private Map<String, Object> additionalProperties;
 
     private BitbucketCreateRepositoryForkPayloadBuilder() {}
@@ -64,6 +66,7 @@ public final class BitbucketCreateRepositoryForkPayloadBuilder {
                 .enforcedSignedCommits(from.enforcedSignedCommits())
                 .project(from.project())
                 .mainbranch(from.mainbranch())
+                .workspace(from.workspace())
                 .additionalProperties(from.additionalProperties());
     }
 
@@ -167,12 +170,17 @@ public final class BitbucketCreateRepositoryForkPayloadBuilder {
         return this;
     }
 
+    public BitbucketCreateRepositoryForkPayloadBuilder workspace(final BitbucketWorkspace workspace) {
+        this.workspace = workspace;
+        return this;
+    }
+
     public BitbucketCreateRepositoryForkPayloadBuilder additionalProperties(final Map<String, Object> additionalProperties) {
         this.additionalProperties = additionalProperties;
         return this;
     }
 
     public BitbucketCreateRepositoryForkPayload build() {
-        return new BitbucketCreateRepositoryForkPayload(type, links, uuid, fullName, isPrivate, parent, scm, owner, name, description, createdOn, updatedOn, size, language, hasIssues, hasWiki, forkPolicy, enforcedSignedCommits, project, mainbranch, additionalProperties);
+        return new BitbucketCreateRepositoryForkPayload(type, links, uuid, fullName, isPrivate, parent, scm, owner, name, description, createdOn, updatedOn, size, language, hasIssues, hasWiki, forkPolicy, enforcedSignedCommits, project, mainbranch, workspace, additionalProperties);
     }
 }
