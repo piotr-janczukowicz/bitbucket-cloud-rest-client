@@ -18,7 +18,7 @@
   <url>https://github.com/piotr-janczukowicz/bitbucket-cloud-rest-client</url>
 
   <properties>
-    <common-modules.version>12</common-modules.version>
+    <common-modules.version>13-SNAPSHOT</common-modules.version>
     <bitbucket-client.version>1</bitbucket-client.version>
     <junit.parallel.enabled>true</junit.parallel.enabled>
     <test.module.args>-Xmx3g --add-opens io.github.piotr_janczukowicz.bitbucketcloudrestclient/io.github.piotr_janczukowicz.bitbucket.test=common.util</test.module.args>
