@@ -140,4 +140,4 @@ This is an independent project. It is not affiliated with, endorsed by or sponso
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The API description this library follows is named in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
